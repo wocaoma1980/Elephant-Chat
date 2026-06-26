@@ -1,0 +1,53 @@
+@import '../main/header';
+
+#activitypopup{
+     
+     .table td, .table th{
+
+       font-weight: 300;
+       text-align:center;
+     }
+     .modal-dialog {
+      max-width: 900px;
+         }
+    .modal-content{
+       width:900px;
+      }
+      .modal-header{
+        border-bottom: 0px solid #dee2e6;
+        background:#fc0;
+        color:#fff;
+        h5{
+          font-size:12px;
+          padding:2px;
+        }
+        
+      }
+      .modal-body{
+        padding:0;
+      }
+      .infobox{
+        overflow-y: scroll;
+        overflow-x: hidden;
+        height:70vh;
+        img{
+            width:900px;
+        }
+      }
+      .activity-body{
+        width:90%;
+        margin:0 auto;
+         span{
+           color:#000;
+         }
+
+      }
+      .activity-text{
+        width:90%;
+        margin:0 auto;
+        color:#000;
+      }
+}
+
+
+@import '../main/footer';

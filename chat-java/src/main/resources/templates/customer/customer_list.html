@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <title>System Management</title>
+    <!-- Core theme CSS (includes Bootstrap)-->
+    <link href="css/styles.css" rel="stylesheet" />
+    <style>
+      .list-group-item {
+        position: relative;
+        display: block;
+        padding: 0.5rem 1rem;
+        color: #212529;
+        text-decoration: none;
+        background-color: #fff;
+        border: none !important;
+      }
+
+      .border-end {
+        border-right: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="d-flex" id="wrapper">
+      <!-- Sidebar-->
+      <div class="border-end bg-white" id="sidebar-wrapper">
+        <div class="sidebar-heading border-bottom bg-light">
+          在线客服系统 华龙客服
+        </div>
+        <div class="list-group list-group-flush">
+          <a
+            class="list-group-item list-group-item-action list-group-item-light p-3"
+            href="/quickreply_view/list"
+            >快速回复</a
+          >
+          <a
+            class="list-group-item list-group-item-action list-group-item-light p-3"
+            href="/questions/list"
+            >问题</a
+          >
+          <a
+            class="list-group-item list-group-item-action list-group-item-light p-3"
+            href="/user/list"
+            >客服用户名</a
+          >
+          <a
+            class="list-group-item list-group-item-action list-group-item-light p-3"
+            href="/system-title"
+            >系统标题</a
+          >
+          <a
+            class="list-group-item list-group-item-action list-group-item-light p-3"
+            href="/notebook-list"
+            >留言板</a
+          >
+          <a
+            class="list-group-item list-group-item-action list-group-item-light p-3 active"
+            href="/customers"
+            >分配客服</a
+          >
+          <a
+            class="list-group-item list-group-item-action list-group-item-light p-3"
+            href="/records"
+            >记录</a
+          >
+          <form th:action="@{/logout}" method="post">
+            <input
+              class="list-group-item list-group-item-action list-group-item-light p-3"
+              type="submit"
+              value="登出"
+            />
+          </form>
+        </div>
+      </div>
+      <!-- Page content wrapper-->
+      <div id="page-content-wrapper">
+        <!-- Page content-->
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="card">
+                <div class="card-header" style="color: #000000">
+                  <h4 class="card-title">
+                    客服分配
+                    <input
+                      style="float: right"
+                      type="text"
+                      name="search"
+                      id="search"
+                      placeholder="搜索..."
+                    />
+                  </h4>
+                </div>
+                <div class="card-body" id="name-list">
+                  <div class="table-responsive">
+                    <table class="table table-striped" id="chat">
+                      <thead style="color: #000000">
+                        <th>用户名</th>
+                        <th>客服</th>
+                        <th></th>
+                        <th>操作</th>
+                      </thead>
+                      <tbody id="tbody"></tbody>
+                    </table>
+                    <nav aria-label="Page navigation" class="paging">
+                      <ul class="pagination"></ul>
+                    </nav>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Bootstrap core JS-->
+    <!--<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>-->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"
+    />
+    <script src="https://cdn.staticfile.org/jquery/1.10.2/jquery.min.js"></script>
+    <script
+      type="text/javascript"
+      th:src="@{/webjars/bootstrap/js/bootstrap.min.js}"
+    ></script>
+    <!-- Core theme JS-->
+    <script src="js/scripts.js"></script>
+
+    <script th:inline="javascript">
+      var current_page = 1;
+      var last_page = 1;
+      var nameSearch = "";
+      customerUrl = [[${customerUrl}]];
+
+      getAllUser(1, nameSearch);
+
+      function getAllUser(pageNumber,username) {
+          var url = customerUrl+"?page="+pageNumber;
+          if(username){
+              url += "&username="+username;
+          }
+          if(pageNumber != 0 && pageNumber <= last_page){
+              $('#tbody').empty();
+              $('#tbody').append('<tr>' +
+                  '<td colspan="3" style="text-align: center"><span>Loading...</span></td>' +
+                  '</tr>');
+              $.ajax({
+                  type: "GET",
+                  dataType: "json",
+                  url: url,
+                  success: function (json) {
+                      current_page = json['current_page']? json['current_page'] : 1;
+                      last_page = json['last_page']? json['last_page'] : 1;
+                      $('#tbody').empty();
+                      if(json['data']) {
+                          $(json['data']).each(async function (index) {
+                              $('#tbody').append('<tr>' +
+                                  '<td>' + this.username + '</td>' +
+                                  '<td style="width:20%;">' + await getDropdownList(this.uid) + '</td>' +
+                                  // '<td><input id="'+this.uid+'" type="button" class="btn-sm btn-success" data-loading-text="<i class = \'fa fa-spinner fa-spin\'></i>" onclick="joinUserToCs(' + this.uid + ',\'' + this.username + '\')" value="提交"></td>' +
+                                  '<td></td>'+
+                                  '<td>' +
+                                  '<button type="button" id="'+this.uid+'btn" class="btn-sm btn-success" style="width:100px;" onclick="joinUserToCs(' + this.uid + ',\'' + this.username + '\')">提交</button>' +
+                                  '</td>' +
+                                  '</tr>'
+                              );
+                          });
+                      }else{
+                          $(json).each(async function (index) {
+                              $('#tbody').append('<tr>' +
+                                  '<td>' + this.username + '</td>' +
+                                  '<td style="width:20%;">' + await getDropdownList(this.uid) + '</td>' +
+                                  // '<td><input id="'+this.uid+'" type="button" class="btn-sm btn-success" data-loading-text="<i class = \'fa fa-spinner fa-spin\'></i>" onclick="joinUserToCs(' + this.uid + ',\'' + this.username + '\')" value="提交"></td>' +
+                                  '<td></td>'+
+                                  '<td>' +
+                                  '<button type="button" id="'+this.uid+'btn" class="btn-sm btn-success" style="width:100px;" onclick="joinUserToCs(' + this.uid + ',\'' + this.username + '\')">提交</button>' +
+                                  '</td>' +
+                                  '</tr>'
+                              );
+                          });
+                      }
+                      appendPagination();
+                  },
+                  error: function(XMLHttpRequest, textStatus, errorThrown) {
+                      console.log(textStatus);
+                  }
+              });
+          }
+      }
+      function joinUserToCs(uid, username) {
+          var datas = {};
+          datas["csId"] = $('#'+uid).find(":selected").val();
+          datas["customerName"] = username;
+          datas["customerId"] = "cus_"+uid;
+          // $('#'+uid+'btn').button('loading');
+          var $this = $('#'+uid+'btn');
+          var loadingText = "加载中";
+          $this.html(loadingText);
+          $this.prop('disabled', true);
+          $.ajax({
+              type: "POST",
+              dataType: "json",
+              url: "/createcsclient",
+              contentType: "application/json",
+              data:JSON.stringify(datas),
+              success: function (json) {
+                  setTimeout(function() {
+                      // $('#'+uid+'btn').button('reset');
+                      var originaltext = "提交";
+                      $this.html(originaltext);
+                      $this.prop('disabled', false);
+                  }, 1000);
+                  // console.log(json)
+              },
+              error: function(XMLHttpRequest, textStatus, errorThrown) {
+                  alert('请求失败: ' + textStatus );
+              }
+          })
+      }
+      // Pagination
+      function appendPagination() {
+          var next = current_page +1;
+          var prev = current_page -1;
+          $('.pagination').empty();
+          $('.pagination').append(
+              '  <li class="page-item" >' +
+              '     <button class="page-link" tabindex="-1" onclick="getAllUser('+1+','+nameSearch+')">First</button>' +
+              '  </li>'
+          );
+          if(current_page > 1){
+              console.log(current_page, current_page-1)
+              $('.pagination').append(
+                  '  <li class="page-item">' +
+                  '     <button class="page-link" tabindex="-1" onclick="getAllUser('+prev+','+nameSearch+')">Previous</button>' +
+                  '  </li>'
+              );
+          }
+          $('.pagination').append(
+              '  <li class="page-item" >' +
+              '     <span class="page-link" tabindex="-1" >'+current_page+'</span>' +
+              '  </li>'
+          );
+          if(current_page < last_page){
+              $('.pagination').append(
+                  '  <li class="page-item">' +
+                  '     <button class="page-link" tabindex="-1" onclick="getAllUser('+next+','+nameSearch+')">Next</button>' +
+                  '  </li>'
+              );
+          }
+          $('.pagination').append(
+              '  <li class="page-item" tabindex="-1">' +
+              '     <button class="page-link" tabindex="-1" onclick="getAllUser('+last_page+','+nameSearch+')">Last</button>' +
+              '  </li>'
+          );
+      }
+
+      async function getDropdownList(id) {
+
+          var csid = await getCsId("cus_" + id);
+
+          cusList = [[${cusList}]];
+          var selectList = '<select class="form-select" name="customer_service" id="' + id + '">';
+          selectList += '<option value="0">Please Select</option>';
+          $(cusList).each(function (index) {
+              if (this.rolesSet[0] && this.rolesSet[0].name != "MANAGER") {
+                  if(this.csid === csid) {
+                      selectList += '<option value="' + this.csid + '" selected>' + this.username + '</option>';
+                  }else{
+                      selectList += '<option value="' + this.csid + '">' + this.username + '</option>';
+                  }
+              }
+          })
+          selectList += '  </select>';
+          return selectList;
+      }
+
+      async function getCsId(customerId) {
+          var csid;
+          await $.ajax({
+              type: "GET",
+              dataType: "json",
+              url: "/csidbycustomerid/"+customerId,
+              contentType: "application/json",
+              success: function (json) {
+                  csid = json["csid"];
+              },
+              error: function(XMLHttpRequest, textStatus, errorThrown) {
+                  // alert('请求失败: ' + textStatus );
+              }
+          });
+          return csid;
+      }
+
+      //search data from table
+      $(document).ready(function(){
+          $('#search').keyup(function(){
+              search_table($(this).val());
+          });
+          function search_table(value){
+              nameSearch = value;
+              getAllUser(1,value);
+          }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,69 @@
+@import '../main/header';
+
+
+@import '../main/marquee';
+#content2{
+    background-color: #000;
+}
+#poromotion{
+    background-color: #000;
+        .card{
+            background-color: #fff;
+            border-radius: 10px;
+            .card-body{
+                padding: 2px !important;
+                width: 100%;
+                overflow: hidden;
+                max-height: 158px;
+                position: relative;
+            }
+            .card-footer{
+                padding: 1px !important;
+                border-top: unset !important;
+            }
+            .card-img-top{
+                border-radius: 10px;
+            }
+        }
+        .game-item{
+           
+            a{
+                display: none;
+                position: absolute;
+                top: 40%;
+                left: 50%;
+                transform: translateX(-50%);
+                font-size: 12px;
+                background-color: #43688d;
+                color: #fff;
+                text-decoration: none;
+                padding: 5px 10px;
+                border-radius: 5px;
+                z-index: 12;
+            }
+            &:hover{
+                a{
+                    display: block;
+                    &:hover{
+                        background-color: red;
+                    }
+                }
+                .card-body{
+                    &::after{
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        content: " ";
+                        background: rgba(2, 2, 2, 0.568);
+                        border-radius: 10px;
+                    }
+                }
+            }
+        }
+}
+
+
+@import '../main/footer';
+

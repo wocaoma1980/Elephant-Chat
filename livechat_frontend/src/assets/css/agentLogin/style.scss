@@ -1,0 +1,25 @@
+@import '../main/header';
+
+.body{
+    background-color: #4e73df;
+    background-image: linear-gradient(180deg,#4e73df 10%,#224abe 100%);
+    background-size: cover;
+    height: 100vh;
+    .card{
+        box-sizing: border-box;
+        top: 40%;
+        left: 50%;
+        transform: translate(-50%, -35%);
+    }
+    input{
+        height: 45px;
+    }
+    .btnColor{
+        background-color: #4e73df;
+        border-color: #4e73df;
+        color: white;
+        height: 45px;
+    }
+}
+@import '../main/footer';
+

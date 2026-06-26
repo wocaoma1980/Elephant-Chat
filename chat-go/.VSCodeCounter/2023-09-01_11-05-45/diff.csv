@@ -1,0 +1,8 @@
+"filename", "language", "JSON", "Go", "comment", "blank", "total"
+"/home/projects/kline_apigateway/handler/chatinputcheck.go", "Go", 0, 12, 9, 0, 21
+"/home/projects/kline_apigateway/handler/friendinputcheck.go", "Go", 0, 10, 3, 0, 13
+"/home/projects/kline_apigateway/handler/groupinputcheck.go", "Go", 0, 8, 0, 0, 8
+"/home/projects/kline_apigateway/handler/inputcheck.go", "Go", 0, 64, 0, 1, 65
+"/home/projects/kline_apigateway/resources/en.json", "JSON", 1, 0, 0, 0, 1
+"/home/projects/kline_apigateway/resources/zh.json", "JSON", 2, 0, 0, 0, 2
+"Total", "-", 3, 94, 12, 1, 110

@@ -1,0 +1,36 @@
+services:
+  chat-go:
+    build:
+      context: ../chat-go
+      dockerfile: Dockerfile
+    image: chat-go:latest
+    environment:
+      # Gateway runtime configuration
+      LOG_PATH: "gateway.log"
+      LOG_DIR: "/app/logs"
+      LOG_RETENTION_DAYS: "7"
+      LOG_MAX_SIZE_MB: "100"
+
+      # Redis (from infra stack)
+      REDIS_ADDR: "redis:6379"
+      REDIS_PASSWORD: "${REDIS_PASSWORD:-change-me}"
+      REDIS_DB: "8"
+      ROCKET_URL: "${ROCKET_URL}"
+      CHAT_DECRYPT_KEY_HEX: "${CHAT_DECRYPT_KEY_HEX:-}"
+      CHAT_DECRYPT_IV_HEX: "${CHAT_DECRYPT_IV_HEX:-}"
+
+    ports:
+      - "8865:8865"
+
+    volumes:
+      - ../chat-go/logs:/app/logs
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    networks: [backend]
+    restart: unless-stopped
+
+networks:
+  backend:
+    external: true
+    name: docker_backend

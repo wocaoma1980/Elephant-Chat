@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="#{main-title}"/>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.staticfile.org/jquery/1.10.2/jquery.min.js"></script>
+    <script th:inline="javascript">
+		
+        // window.addEventListener('beforeunload', function (e) {
+        //     fetch('/setInactive')
+        //         .then(res => res.json())
+        //         .then(console.log);
+        //     // e.preventDefault();
+        //     // for (var i = 0; i < 5000; i++) { }
+        //     e.returnValue = '';
+        // });
+
+        $(function (){
+            var customerid= [[${customerid}]];
+            var msg = $("#message-text");
+            var d = new Date();
+            $("#btn").click(function() {
+                sendajax('');
+                var c = $('#message-text').val();
+                var today = new Date();
+
+			// Current Date
+  			var date = today.getFullYear()+'-'+(today.getMonth()+1)+' '+today.getDate();
+
+			// Current Time
+  			var time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+  		
+			// Current Date and Time
+  			var dateTime = date+' '+time;
+  
+               $('.myself .message').html(c + "<br> <span class = 'time'>"+ dateTime +"</span>");
+               
+                $('#border-box').css('display', 'block');
+                $('#message-text').css('display', 'none');
+                current = $('#current');
+                current.text("0");
+                
+                $('#btn').css('display', 'none')
+                $('#the-count').css('display', 'none')
+                
+                return false;
+            });
+            function sendajax(message)
+            {
+				if (msg.val() || message != '') {
+                    sendMessage(message == ''? msg.val() : message, "message");
+                }
+
+            }
+            function sendMessage(message, type) {
+                $.ajax({
+                    type: "POST",
+                    dataType: "json",
+                    url: '/presend',
+                    contentType: "application/json",
+                    data:JSON.stringify({
+                        "uid": customerid,
+                        "content": message,
+                        
+                        "type": type,
+                    }),
+              })
+           }
+            if (window["WebSocket"]) {
+                var socketUrl = [[${socketUrl}]];
+                conn = new WebSocket(socketUrl.toString());
+                conn.onclose = function(evt) {
+                    setInactive();
+                }
+                // Equivalent to connection on
+                conn.onopen = function (ev) {
+                    conn.send(
+                        JSON.stringify({
+                            // The connection succeeds. The user ID is passed to the server
+                            uid: customerid
+                        })
+                    );
+                }
+                conn.onmessage = function(evt) {
+                    var obj = JSON.parse(evt.data);
+                    if(obj.message === "start"){
+                        location.replace("/client?uid="+customerid+"&touid="+obj.csid)
+                    }else if(obj.message === "kick"){
+                        location.replace("/");
+                    }
+                }
+            }
+
+            // Check Queue
+            $.ajax({
+                type: "GET",
+                dataType: "json",
+                url: "/checkqueue?customerid="+customerid,
+                success: function (json) {
+                    if(json.message === "Inactive"){
+                        location.replace("/");
+                    }
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(textStatus);
+                }
+            });
+
+            function setInactive(){
+                $.ajax({
+                    type: "GET",
+                    dataType: "json",
+                    url: '/setInactive',
+                    success: function (json) {
+                        console.log("Updated "+json);
+                    },
+                    error: function(XMLHttpRequest, textStatus, errorThrown) {
+                        console.log(textStatus);
+                    }
+                });
+            }
+            $('textarea').keyup(function() {
+    
+               var characterCount = $(this).val().length,
+               current = $('#current'),
+               maximum = $('#maximum'),
+               theCount = $('#the-count');
+      
+               current.text(characterCount);
+   
+    
+    /*This isn't entirely necessary, just playin around*/
+               if (characterCount < 70) {
+                  current.css('color', '#00ffff');
+                  }
+    if (characterCount > 70 && characterCount < 90) {
+         current.css('color', '#6d5555');
+    }
+    if (characterCount > 90 && characterCount < 100) {
+      current.css('color', '#793535');
+    }
+    if (characterCount > 100 && characterCount < 120) {
+      current.css('color', '#841c1c');
+    }
+    if (characterCount > 120 && characterCount < 139) {
+      current.css('color', '#8f0001');
+    }
+    
+    if (characterCount >= 140) {
+      maximum.css('color', '#8f0001');
+      current.css('color', '#8f0001');
+      theCount.css('font-weight','bold');
+    } else {
+      maximum.css('color','#666');
+      theCount.css('font-weight','normal');
+    }
+    
+        
+  });
+        });
+    </script>
+    <style>
+    html, body
+    {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+    }
+    
+    body
+    {
+        background-color: rgba(0, 0, 0, .9);
+        overflow: hidden;   /* 溢出隐藏， 去掉滚动条 */
+        /*border: 1px #6e5b4d solid;
+        border-radius: 50px;*/
+    }
+
+    .modal-content
+    {
+        width: 100%;
+        height: 100%;
+    }
+
+    .modal-header
+    {
+        border-bottom: 1px #6e5b4d solid;
+        height: 2.5rem;
+        padding-top: 10px;
+        background-color: black;
+    }
+
+    .modal-title
+    {
+        text-align: center;
+        color: #ffd478;
+        font-size: 1.5rem;
+        margin: 0;
+    }
+
+    #content
+    {
+        width: 100%;
+        height: calc( 100% - 2.5rem - 10px );
+        display: flex;
+    }
+    #content .left-menu
+    {
+        width: 50%;
+        border-right:1px solid  #6e5b4d;
+        text-align: center;
+        color: #ffd478;
+        padding-top: 4rem;
+        font-size: 1.5rem;
+    }
+    #content .left-menu img
+    {
+        width: 45%;
+    }
+    #content .rigth-menu
+    {
+        width: 50%;
+     
+    }
+    #content .rigth-menu ul
+    {
+        margin-top: 2rem;
+        padding: 0;
+        display: inline-block;
+        width: 100%;
+        padding-left: 50px;
+    }
+    #content .rigth-menu ul li
+    {
+        margin-top: 1.2rem;
+        list-style-type: none;
+        color: white;
+        font-size: 1.3rem;
+    }
+    #content .rigth-menu ul li label
+    {
+        color: #f4c463;
+    }
+    #content .rigth-menu ul li.second
+    {
+        /*margin-top: 4rem;*/
+        color: white;
+    }
+    #content .rigth-menu ul li.item,  .required
+    {
+        color: #ae2e2e;
+    }
+    #content .rigth-menu ul li.item.checked
+    {
+        color: #f4c463;
+    }
+    #content .rigth-menu ul li span.username
+    {
+        margin-left: 10px;
+        font-weight: bold;
+        color:#ffb005;
+    }
+
+    #footer{
+        text-align: right;
+    }
+    #footer .start
+    {
+        width: 46%;
+        height: 2rem;
+        background-image: linear-gradient(to right, #ffca6d, #f3913a);
+        color: black;
+        padding: 0 .7rem;
+        border: none;
+        border-radius: 20px;
+        font-size: 1.4rem;
+    } 
+    .wrapper {
+       max-width: 75%;
+      
+   }
+    #message-text{
+      margin-top: 50px;
+      width: 90%;
+      height: 150px;
+      border-radius: 5px;
+      outline: 1px solid #ffd478;
+   }
+   #border-box{
+	  display: none;
+	  margin-top: 50px;
+      width: 90%;
+      height: 100%;
+      border-radius: 5px;
+      outline: 1px solid #ffd478;
+   }
+   #message-text:disabled{
+	   background-color: #fff;
+   }
+   #the-count {
+      
+      padding: 0.1rem 0 0 0;
+      font-size: 0.875rem;
+      color: #00ffff;
+      width: 80%;
+      text-align: right;
+   }
+   #btn{
+      text-align: right;
+      background: none;
+      border: none;
+      border-radius: 17px;
+      padding: 0;
+      margin: 0;
+   }
+   
+  
+   #btn img{
+	   border-radius: 10px;
+   }
+   .submit_cover{
+	   width: 80%;
+	   text-align: right;
+	   margin-top: 15px;
+   }
+   
+   .message {
+    
+    border: 1px #302417 solid;
+    border-radius: 10px;
+    background-color: #302417;
+    padding: .3rem 2.5rem .3rem .6rem;
+    float: right;
+    background-image: url(../images/customer.png);
+    background-position: right;
+    background-repeat: no-repeat;
+    margin-top: 30px;
+    width: 90%;
+    word-wrap: break-word;
+    
+    
+    }
+    .myself {
+    text-align: right;
+    color: #ffd478;
+    clear: both;
+}
+.customer-service .message {
+    display: block;
+    border: 1px #2f2620 solid;
+    border-radius: 10px;
+    background-color: #2f2620;
+    padding: .3rem .6rem .3rem 2.5rem;
+    float: left;
+    background-image: url(../images/aksmall.jpg);
+    background-position: left;
+    background-repeat: no-repeat;
+    margin-top: 1em;
+    color: #ffd478;
+    
+    
+}
+    @media only screen and (max-width: 600px) {
+        #content .left-menu
+        {
+            width: 50%;
+            border-right:1px solid  #6e5b4d;
+            text-align: center;
+            color: #ffd478;
+            padding-top: 4rem;
+            font-size: 25px;
+        }
+    }
+   
+  </style>
+
+</head>
+<body>
+
+<div class="modal-content">
+    <!-- Modal Header -->
+    <header class="modal-header">
+        <h6 class="modal-title" th:text="#{main-header}"/>
+    </header>
+
+    <!-- Modal body -->
+    <div id="content">
+        <div class="left-menu">
+            <img src="images/akmain.jpg"></img>
+            <p th:text="#{group-name}"/>
+            <p th:text="#{about-system}"/>
+        </div>
+
+        <div class="rigth-menu">
+            <ul>
+                <li class="item checked">
+                    <span th:text="#{fore-queue}"/>
+                    <strong class="required" th:text="${countWaiting}"/>
+                    <span th:text="#{behind-queue}"/>
+                </li>
+                <li class="item checked">
+                    <span th:text="#{fore-queue1}"></span>
+                    <strong class="required" th:text="${countCs}"/>
+                    <span th:text="#{behind-queue1}"/>
+                </li>
+                <li th:text="#{wait-message}">
+<!--                    客服坐席忙。请耐心等待......-->
+                </li>
+               <div class="wrapper">
+                  <p class="lead emoji-picker-container" style="width: 100%;" id="text-paragraph">
+                     <textarea id="message-text" maxlength="300" data-emojiable="true" placeholder="客服： 请问您有什么需要的吗？" style="display:block"></textarea>
+                  </p> 
+                  <div id="border-box">
+                  	<div id = "chat-message">
+                  		<div class="myself">
+                  		    <span class = "message">
+                  		    
+                  		    <br>
+                  		    <span class = "time"> </span>
+                  		  </span>
+								  
+                  		</div>
+                        <div class="customer-service">
+                           <span class = "message">
+                              请稍等，我们会尽快回复您
+                           <br>
+                           <span class = "time"> </span>
+                         </span>
+                         
+                       </div>
+                  	</div>
+                  </div>
+                  <div id="the-count">
+                     <span id="current">0</span>
+                     <span id="maximum">/ 300</span>
+                  </div>
+                  <div class = "submit_cover">
+                  		<button type="button" id="btn" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                     	<img src="../images/button.png" />
+                  </button>
+                  </div>
+                  
+               </div>
+              
+            </ul>
+        </ul>
+    </div>
+
+</div>
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content mc" style="background-color: white;">
+        <div class="modal-header mh">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body mb">
+          <div class="success-icon">
+            <i class="bi bi-check2"></i>
+          </div>
+          <!-- <h5 class="modal-title mt" id="exampleModalLabel">Awesome!</h5> -->
+          <p style="font-size: 30px;">您的留言已成功发送！</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-gotit" data-bs-dismiss="modal">返回</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"></script>
+<style>
+.modal-header.mh{
+        background: #2dd284;
+        border: none;
+    }
+    .modal-title.mt{
+        padding: 40px 0 10px;
+    }
+    .success-icon{
+        text-align: center;
+        height: 100px;
+        line-height: 50px;
+        background: #2dd284;
+    }
+    .success-icon i{
+        color: #ffffff;
+        font-size: 50px;
+        border: 2px solid;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        line-height: 60px;
+        display: inline-block;
+    }
+    .modal-body.mb{
+        padding: 0;
+        text-align: center;
+    }
+    
+    .modal-body.mb p{
+        margin-bottom: 35px;
+    }
+    .modal-content{
+		background-color: black;
+	}
+    .modal-content.mc{
+        border: none;
+       
+    }
+    .btn-gotit{
+        color: #fff;
+        background-color: #2dd284;
+        border-color: #2dd284;
+    }
+    .btn-close{
+        filter: brightness(0) invert(1);
+    }
+    .btn-close:focus{
+        box-shadow: none;
+    }
+    .btn-check:focus+.btn, .btn:focus {
+        box-shadow: none;
+    } 
+ </style>

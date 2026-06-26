@@ -1,0 +1,116 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Docker: up (dev, full stack)",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File deploy/up.ps1 -Env dev",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Docker: up (qa, full stack)",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File deploy/up.ps1 -Env qa",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Docker: up (prod, full stack)",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File deploy/up.ps1 -Env prod",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Docker: up (dev, LocalSpring)",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File deploy/up.ps1 -Env dev -LocalSpring",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Docker: up (qa, LocalSpring)",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File deploy/up.ps1 -Env qa -LocalSpring",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Docker: up (prod, LocalSpring)",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File deploy/up.ps1 -Env prod -LocalSpring",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Spring: run-local (dev)",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File deploy/run-spring-local.ps1 -StackEnv dev",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Spring: run-local (qa)",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File deploy/run-spring-local.ps1 -StackEnv qa",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Spring: run-local (prod)",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File deploy/run-spring-local.ps1 -StackEnv prod",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "deploy: export VS Code Spring env (dev)",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File deploy/run-spring-local.ps1 -StackEnv dev -ExportLaunchEnv",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared",
+        "showReuseMessage": false,
+        "clear": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "deploy: export VS Code Spring env (qa)",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File deploy/run-spring-local.ps1 -StackEnv qa -ExportLaunchEnv",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared",
+        "showReuseMessage": false,
+        "clear": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "deploy: export VS Code Spring env (prod)",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File deploy/run-spring-local.ps1 -StackEnv prod -ExportLaunchEnv",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared",
+        "showReuseMessage": false,
+        "clear": false
+      },
+      "problemMatcher": []
+    }
+  ]
+}

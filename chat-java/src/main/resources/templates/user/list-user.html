@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <title>System Management</title>
+    <link href="css/styles.css" rel="stylesheet" />
+    <style>
+      #sidebar-wrapper .sidebar-heading {
+        padding: 0.875rem 1.25rem !important;
+        font-size: 1.2rem !important;
+      }
+
+      #sidebar-wrapper {
+        min-width: 12% !important;
+      }
+
+      .list-group-item {
+        position: relative;
+        display: block;
+        padding: 0.5rem 1rem;
+        color: #212529;
+        text-decoration: none;
+        background-color: #fff;
+        border: none !important;
+      }
+
+      .border-end {
+        border-right: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="d-flex" id="wrapper">
+      <!-- Sidebar-->
+      <div class="border-end bg-white" id="sidebar-wrapper">
+        <div class="sidebar-heading border-bottom bg-light" th:text="${username}">
+          
+        </div>
+        <div class="list-group list-group-flush">
+          <a
+            class="list-group-item list-group-item-action list-group-item-light p-3"
+            href="/quickreply_view/list" th:text="${quickreply}"
+            >
+            </a
+          >
+          <!-- <a
+            class="list-group-item list-group-item-action list-group-item-light p-3"
+            href="/questions/list"
+            >问题</a
+          > -->
+          <a
+            class="list-group-item list-group-item-action list-group-item-light p-3 active"
+            href="/user/list" th:text="${qrusername}"
+            ></a
+          >
+          <a
+            class="list-group-item list-group-item-action list-group-item-light p-3"
+            href="/system-title" th:text="${systemtitle}"
+            >
+            </a
+          >
+          
+          <!-- <a
+            class="list-group-item list-group-item-action list-group-item-light p-3"
+            href="/customers"
+            >分配客服</a
+          > -->
+          <a
+            class="list-group-item list-group-item-action list-group-item-light p-3"
+            href="/records" th:text="${record}"
+            ></a
+          >
+          <a class="list-group-item list-group-item-action list-group-item-light p-3 "
+          href="/manager/welcomepage" th:text="${welcomemessage}"></a>
+          
+          <form th:action="@{/logout}" method="post">
+            <input
+              class="list-group-item list-group-item-action list-group-item-light p-3"
+              type="submit"
+              th:value="${logout}"
+            />
+          </form>
+        </div>
+      </div>
+      <!-- Page content-->
+      <div class="container-fluid">
+        <a
+          href="/user/new"
+          class="btn btn-primary"
+          style="float: right; margin-top: 1em; margin-bottom: 1em"
+          >添加用户</a
+        >
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>用户名</th>
+              <th>是/否</th>
+              <th>实名</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="user:${users}">
+              <td th:text="${user.username}"></td>
+              <td th:text="${user.active==1?'是的':'不'}"></td>
+              <td th:text="${user.realname}"></td>
+              <td>
+                <a
+                  th:href="@{'/user/edit/' + ${user.csid}}"
+                  class="btn btn-outline-primary btn-sm"
+                >
+                  编辑
+                </a>
+                <a
+                  th:href="@{'/user/delete/' + ${user.csid}}"
+                  class="btn btn-outline-danger btn-sm"
+                >
+                  删除
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- Bootstrap core JS-->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"
+    />
+    <script src="https://cdn.staticfile.org/jquery/1.10.2/jquery.min.js"></script>
+    <script
+      type="text/javascript"
+      th:src="@{/webjars/bootstrap/js/bootstrap.min.js}"
+    ></script>
+  </body>
+</html>

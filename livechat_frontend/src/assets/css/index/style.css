@@ -1,0 +1,883 @@
+@font-face {
+  font-family: "PT Serif", serif;
+  src: url("~@/assets/fonts/PTSerif-Bold.ttf") format("truetype");
+  /* You can add more font files and formats here, such as woff or woff2 */
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #ADADAD;
+  font-family: "PT Serif", serif;
+}
+
+header #Nav1 {
+  background-color: black;
+}
+header #Nav1 .bootstrap-select:not([class*=col-]):not([class*=form-control]):not(.input-group-btn) {
+  width: 138px;
+}
+header #Nav1 .bootstrap-select img {
+  width: 25px;
+}
+header #Nav1 .bootstrap-select .btn-light {
+  color: #fff;
+  background-color: #212529;
+  border-color: gray;
+  border-radius: 20px;
+}
+header #Nav1 .bootstrap-select .btn-light:focus {
+  background-color: #212529 !important;
+  color: #fff;
+}
+header #Nav1 .bootstrap-select.show .btn-light.dropdown-toggle {
+  color: yellow;
+  background-color: #212529;
+  border-color: gray;
+}
+header #Nav1 .bootstrap-select.show .btn-light.dropdown-toggle:focus {
+  box-shadow: unset !important;
+}
+header #Nav1 #form {
+  position: absolute;
+  top: 60px;
+  right: 0;
+}
+header #Nav1 #form {
+  border: 1px solid #FDCC03;
+  border-radius: 10px;
+  padding: 20px;
+  width: 32rem;
+  color: #f3ebeb;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: 1;
+}
+header #Nav1 #form h5 {
+  color: #fff;
+}
+header #Nav1 #form #tab-btn {
+  border: 2px solid #404040;
+  border-radius: 50rem !important;
+}
+header #Nav1 #form .login-tab, header #Nav1 #form .register-tab {
+  text-decoration: none;
+  width: 100%;
+  text-align: center;
+  font-size: 17px;
+  padding: 6px;
+  color: #fff !important;
+}
+header #Nav1 #form .login-tab.active, header #Nav1 #form .register-tab.active {
+  background-color: #404040 !important;
+  border-radius: 50rem !important;
+}
+header #Nav1 #form .login-box, header #Nav1 #form .register-box {
+  width: 100%;
+  padding: 20px 30px 0px 30px;
+}
+header #Nav1 #form .login-box .form-control {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #fff;
+  box-shadow: none;
+  border-radius: 0;
+}
+header #Nav1 #form .login-box .form-control:focus {
+  box-shadow: none;
+}
+header #Nav1 #form .login-box .forgot {
+  text-decoration: none;
+  padding: 0.375rem 0.75rem;
+  color: #f3ebeb;
+}
+header #Nav1 #form .close-btn {
+  position: absolute;
+  left: 50%;
+  bottom: -15px;
+}
+header #Nav1 #form .close-btn button {
+  background-color: #FDCC03;
+  filter: inherit;
+  opacity: 1;
+}
+header #Nav1 .login-tab, header #Nav1 .register-tab {
+  transition: 0.15s ease-in-out;
+}
+header #Nav1 .login-tab.active, header #Nav1 .register-tab.active {
+  border-radius: 50rem !important;
+  transition: 0.15s ease-in-out;
+}
+header #Nav2 {
+  background-color: rgba(0, 0, 0, 0.7);
+  background-color: #000;
+}
+header #Nav2 .navbar {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+header #Nav2 ul li:not(.right-menu ul li) {
+  line-height: 43px;
+}
+header #Nav2 .nav-item .nav-link {
+  font-size: 13px;
+  white-space: nowrap;
+}
+header #Nav2 .nav-item .nav-link:hover {
+  color: #FDCC03 !important;
+}
+header #Nav2 .nav-item .nav-link.active-link {
+  color: #FDCC03 !important;
+}
+header #Nav2 .logo-dropdown {
+  padding: 12.5px 0px;
+}
+header #Nav2 .logo-dropdown .dropdown-menu {
+  position: absolute;
+  z-index: 1000;
+  display: none;
+  min-width: 15rem;
+  padding: 0.46rem !important;
+  margin: 0;
+  font-size: 1rem;
+  color: #212529;
+  text-align: left;
+  list-style: none;
+  box-shadow: #212529;
+  background-clip: padding-box;
+  border: 1px solid #000;
+  border-top: 2px solid #FDCC03;
+  background: rgba(0, 0, 0, 0.85);
+  border-radius: 10px;
+  top: 97%;
+}
+header #Nav2 .logo-dropdown:hover .logo-dropdown-menu {
+  display: block !important;
+}
+header #Nav2 .logo-dropdown:hover .logo-dropdown-menu::before {
+  content: "";
+  background: url("/src/assets/images/homepage/arrow.webp") 50% 0 no-repeat;
+  width: 9px;
+  height: 5px;
+  position: absolute;
+  top: -9%;
+  left: 50%;
+}
+header #Nav2 .left-menu .nav-item .dropdown-menu {
+  z-index: 1200;
+  width: 100%;
+  background-color: unset !important;
+  padding: 0.46rem 0 !important;
+  margin: 0 !important;
+}
+header #Nav2 .left-menu .nav-item .dropdown-menu.mega-dropdown-menu-one {
+  left: 0 !important;
+}
+header #Nav2 .left-menu .nav-item .dropdown-menu .mega-box {
+  background: rgba(0, 0, 0, 0.85);
+  margin-top: -8px;
+  padding: 1.5rem 2.5rem;
+  text-align: center;
+}
+header #Nav2 .left-menu .nav-item .dropdown-menu .mega-box img {
+  width: 60%;
+  display: block;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+header #Nav2 .left-menu .nav-item .dropdown-menu .mega-box a {
+  text-decoration: none;
+  color: #fff;
+}
+header #Nav2 .left-menu .nav-item .dropdown-menu .mega-box a:hover {
+  color: #FDCC03;
+}
+header #Nav2 .left-menu .nav-item.mega-dropdown-one:hover .mega-dropdown-menu-one {
+  display: block !important;
+}
+header #Nav2 .left-menu .nav-item.mega-dropdown-two:hover .mega-dropdown-menu-two {
+  display: block !important;
+}
+header #Nav2 .left-menu .nav-item .nav-link:hover {
+  border-bottom: 1.5px solid #FDCC03;
+}
+header #Nav2 .left-menu .nav-item .nav-link.active-link {
+  border-bottom: 1.5px solid #FDCC03;
+}
+header #Nav2 .right-menu ul li a span {
+  height: 20px;
+  display: block;
+}
+header #Nav2 .right-menu ul li a:hover span {
+  background-position: 50% 100% !important;
+}
+
+#content1 .carousel-indicators button {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.Marquee {
+  background-color: #000;
+  border-bottom: 0.5px solid gray;
+}
+.Marquee marquee p {
+  display: inline;
+}
+
+#content2 {
+  background-color: #000;
+  padding: 0 3% 0 3%;
+}
+#content2 #platform #item1 .text {
+  background: url("/src/assets/images/homepage/first_casino_photobg.webp") no-repeat;
+  position: absolute;
+  bottom: 111px;
+  background-size: 100% 100%;
+}
+#content2 #platform #item2 .jackpot {
+  padding: 0 14px;
+}
+#content2 #platform #item2 .jackpot .jp-group {
+  border: 2px solid #fdcc03;
+  border-radius: 10px;
+}
+#content2 #platform #item2 .jackpot .jp-span {
+  background-color: #fdcc03;
+  border: 3px solid #fdcc18;
+  border-radius: 5px 0 0 5px;
+}
+#content2 #platform #item2 .jackpot .jp-span div {
+  font-size: 18px;
+  color: #000;
+  font-weight: bold;
+  margin-top: 8px;
+}
+#content2 #platform #item2 .jackpot p {
+  color: #fff;
+  font-size: 25px;
+  margin-top: 20px;
+}
+#content2 #platform #item2 .game-list a {
+  background-size: 100% 100% !important;
+  width: 100%;
+  display: block;
+  height: 200px;
+}
+#content2 .fish-card-game .card {
+  background-color: transparent;
+}
+#content2 .fish-card-game .fish-game,
+#content2 .fish-card-game .card-game {
+  border: 1px solid gray;
+  width: 48.625%;
+}
+#content2 .fish-card-game .fish-game .card .header img,
+#content2 .fish-card-game .card-game .card .header img {
+  margin-top: -17px;
+  height: 272px;
+}
+#content2 .fish-card-game .fish-game .card .header .right-item .top h6,
+#content2 .fish-card-game .card-game .card .header .right-item .top h6 {
+  padding-top: 32px;
+  font-size: 40px;
+  color: #fff;
+}
+#content2 .fish-card-game .fish-game .card .header .right-item p,
+#content2 .fish-card-game .card-game .card .header .right-item p {
+  font-size: 20px;
+}
+#content2 .fish-card-game .fish-game .card .card-body a,
+#content2 .fish-card-game .card-game .card .card-body a {
+  color: #adadad;
+  line-height: 28px;
+  text-align: center;
+  text-decoration: none;
+  display: block;
+}
+#content2 .fish-card-game .fish-game .card .card-body a:hover,
+#content2 .fish-card-game .card-game .card .card-body a:hover {
+  color: #fdcc03;
+}
+#content2 .fish-card-game .fish-game .card .card-body a span,
+#content2 .fish-card-game .card-game .card .card-body a span {
+  font-size: 12px;
+}
+#content2 .fish-card-game .fish-game .card .card-body .figure,
+#content2 .fish-card-game .card-game .card .card-body .figure {
+  position: relative !important;
+  overflow: hidden !important;
+}
+#content2 .fish-card-game .fish-game .card .card-body .game-type,
+#content2 .fish-card-game .card-game .card .card-body .game-type {
+  position: absolute;
+  top: 87px !important;
+  left: 1px !important;
+  right: 2px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.747), transparent);
+  color: white;
+  font-weight: 500;
+  padding: 8px;
+  border-radius: 20px;
+  font-size: 15px;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#content2 .fish-card-game .fish-game .card .card-body .game-type-two,
+#content2 .fish-card-game .card-game .card .card-body .game-type-two {
+  position: absolute;
+  top: 87px !important;
+  left: 1px !important;
+  right: 2px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.747), transparent);
+  color: white;
+  font-weight: 500;
+  padding: 8px;
+  border-radius: 20px;
+  font-size: 15px;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#content2 .fish-card-game .fish-game .card .header .right-item .top {
+  background: url("/src/assets/images/homepage/fish_card_game/fish_title.webp") 0 0 no-repeat;
+  background-size: auto 100%;
+  margin-top: 9%;
+}
+#content2 .fish-card-game .fish-game .card .header .right-item .start-btn {
+  background: url("/src/assets/images/homepage/fish_card_game/btn01.webp") 50% 0 no-repeat;
+  background-size: 100%;
+  display: block;
+  width: 187px;
+  height: 56px;
+}
+#content2 .fish-card-game .fish-game .card .card-body {
+  background-color: #0f0f0f;
+}
+#content2 .fish-card-game .card-game .card .header .right-item .top {
+  background: url("/src/assets/images/homepage/fish_card_game/card_title.webp") 0 0 no-repeat;
+  background-size: auto 100%;
+  margin-top: 9%;
+}
+#content2 .fish-card-game .card-game .card .header .right-item .start-btn {
+  background: url("/src/assets/images/homepage/fish_card_game/btn02.webp") 50% 0 no-repeat;
+  background-size: 100%;
+  display: block;
+  width: 187px;
+  height: 56px;
+}
+#content2 .fish-card-game .card-game .card .card-body {
+  background-color: #0f0f0f;
+}
+
+#content3 {
+  background-color: #0f0f0f;
+  padding: 2% 3%;
+}
+#content3 .game-list {
+  position: relative;
+  margin-top: 5%;
+}
+#content3 .game-list .nav-pills {
+  row-gap: 25px;
+  -moz-column-gap: 20%;
+       column-gap: 20%;
+}
+#content3 .game-list .nav-pills .nav-item {
+  flex-basis: 33%;
+  cursor: pointer;
+}
+#content3 .game-list .nav-pills .nav-item .game-icon {
+  height: 64px;
+}
+#content3 .game-list .nav-pills .nav-item:hover .game-icon {
+  background-position: 50% 100% !important;
+}
+#content3 .game-list .nav-pills .nav-item .nav-link {
+  color: #adadad;
+  border: 1.5px solid gray;
+  border-radius: 0 !important;
+}
+#content3 .game-list .nav-pills .nav-item .nav-link:hover {
+  border: 1.5px solid #fdcc18;
+}
+#content3 .game-list .nav-pills .nav-item .nav-link.active {
+  background-color: transparent !important;
+  border: 1.5px solid #fdcc18;
+}
+#content3 .game-list .nav-pills .nav-item .nav-link h6 {
+  color: #fff;
+  font-weight: bold;
+}
+#content3 .game-list .tab-content {
+  background: url("/src/assets/images/homepage/popular_game/content-bg.webp") 100% 100% no-repeat;
+  background-size: 100% 100%;
+}
+#content3 .game-list .tab-content h6 {
+  font-weight: bold;
+  color: #fff;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+#content3 .game-list .tab-content .center_img {
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  transform: translateX(-50%);
+  width: 60%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
+}
+#content3 .game-list .tab-content .game-link {
+  display: flex;
+  justify-content: start;
+  flex-grow: 1 !important;
+  -moz-column-gap: 15px;
+       column-gap: 15px;
+}
+#content3 .game-list .tab-content .game-link a {
+  color: #adadad;
+  text-decoration: none;
+}
+#content3 .game-list .tab-content .game-link a:hover {
+  color: #fdcc18;
+}
+#content3 .game-list .tab-content #casino .game-icon::before {
+  background: url("/src/assets/images/homepage/popular_game/first_live_icon.webp") 0 0 no-repeat;
+  content: "";
+  display: block;
+  width: 80px;
+  height: 80px;
+  margin-bottom: 5px;
+}
+#content3 .game-list .tab-content #casino .game-icon.link-02::before {
+  background-position-x: -80px;
+}
+#content3 .game-list .tab-content #casino .game-icon.link-03::before {
+  background-position-x: -160px;
+}
+#content3 .game-list .tab-content #casino .game-icon.link-04::before {
+  background-position-x: -240px;
+}
+#content3 .game-list .tab-content #lottery .game-icon::before {
+  background: url("/src/assets/images/homepage/popular_game/first_lottery_icon.webp") 0 0 no-repeat;
+  content: "";
+  display: block;
+  width: 80px;
+  height: 80px;
+  margin-bottom: 5px;
+}
+#content3 .game-list .tab-content #lottery .game-icon.link-02::before {
+  background-position-x: -80px;
+}
+#content3 .game-list .tab-content #lottery .game-icon.link-03::before {
+  background-position-x: -160px;
+}
+#content3 .game-list .tab-content #lottery .game-icon.link-04::before {
+  background-position-x: -240px;
+}
+#content3 .game-list .tab-content #sport .game-icon::before {
+  background: url("/src/assets/images/homepage/popular_game/first_sports_icon.webp") 0 0 no-repeat;
+  content: "";
+  display: block;
+  width: 80px;
+  height: 80px;
+  margin-bottom: 5px;
+}
+#content3 .game-list .tab-content #sport .game-icon.link-02::before {
+  background-position-x: -80px;
+}
+#content3 .game-list .tab-content #sport .game-icon.link-03::before {
+  background-position-x: -160px;
+}
+#content3 .game-list .tab-content #sport .game-icon.link-04::before {
+  background-position-x: -240px;
+}
+#content3 .game-list .tab-content #e-sport .game-icon::before {
+  background: url("/src/assets/images/homepage/popular_game/first_e_sport_icon.webp") 0 0 no-repeat;
+  content: "";
+  display: block;
+  width: 80px;
+  height: 80px;
+  margin-bottom: 5px;
+}
+#content3 .game-list .tab-content #e-sport .game-icon.link-02::before {
+  background-position-x: -80px;
+}
+#content3 .game-list .tab-content #e-sport .game-icon.link-03::before {
+  background-position-x: -160px;
+}
+#content3 .game-list .tab-content #e-sport .game-icon.link-04::before {
+  background-position-x: -240px;
+}
+
+#content4 {
+  background: #000;
+  padding: 2% 3%;
+}
+#content4 .qr-body {
+  position: relative;
+}
+#content4 .qr-body .game-content {
+  margin: 0 auto;
+  padding: 0 20px;
+  max-width: 648px;
+}
+#content4 .qr-body .game-content-text {
+  line-height: 29px;
+  font-size: 14px;
+  text-indent: 2em;
+  margin-bottom: 28px;
+  color: #adadad;
+}
+#content4 .qr-body .game-bg {
+  background: url("/src/assets/images/homepage/app-section/bg-game.webp") 100% 0 no-repeat;
+  padding-top: 64px;
+  height: 100%;
+  background-size: 100% 100%;
+}
+#content4 .qr-body .game-bg img {
+  margin-left: 60px;
+}
+#content4 .qr-body .qr-text-body {
+  margin-top: 60px;
+  margin-bottom: 60px;
+}
+#content4 .qr-body .qr-text-body .download-content {
+  display: flex;
+  justify-content: space-evenly;
+}
+#content4 .qr-body .qr-text-body .download-content .mobile-download-left {
+  text-align: center;
+  width: 30%;
+  float: left;
+}
+#content4 .qr-body .qr-text-body .download-content .mobile-download-left .qrcode-suport-text {
+  margin-top: 15px;
+  width: 220px;
+  border-radius: 25px;
+  background: #171717;
+  font-size: 14px;
+  line-height: 50px;
+  box-sizing: border-box;
+  color: #adadad;
+  margin: 10px auto 0 auto;
+}
+#content4 .qr-body .qr-text-body .download-content .mobile-download-left .qrcode-suport-text span {
+  color: #fdcc03;
+}
+#content4 .qr-body .qr-text-body .download-content .mobile-download-left .qrcode-box {
+  background: url("/src/assets/images/homepage/app-section/QR_Scan_Photo.webp") 50% 0 no-repeat;
+  padding: 10px 0;
+}
+#content4 .qr-body .qr-text-body .download-content .mobile-download-left .qrcode-box img {
+  width: 100%;
+  height: 100%;
+}
+#content4 .qr-body .qr-text-body .download-content .mobile-download-left .qrcode-box .qrcode-wrap {
+  display: inline-block;
+  background: transparent;
+}
+#content4 .qr-body .qr-text-body .download-content .mobile-download-left .qrcode-box .qrcode-wrap .qrcode-img {
+  width: 132px;
+  height: 132px;
+}
+#content4 .qr-body .qr-text-body .download-content .mobile-download-left .qrcode-box-text {
+  padding-top: 20px;
+  color: #adadad;
+}
+#content4 .qr-body .qr-text-body .download-content .mobile-download-right {
+  width: 30%;
+  text-align: center;
+}
+#content4 .qr-body .qr-text-body .download-content .mobile-download-right .html5-box-text {
+  line-height: 29px;
+  padding-top: 20px;
+  color: #adadad;
+}
+#content4 .qr-body .qr-text-body .download-content .mobile-download-right .html5-box-text-second {
+  color: #adadad;
+  line-height: 29px;
+}
+#content4 .qr-body .qr-text-body .download-content .mobile-download-right .html5-box-text-url {
+  max-width: 154px;
+  color: #fdcc03;
+  overflow: hidden;
+  text-align: right;
+}
+#content4 .qr-body .ad-slider {
+  background: url("/src/assets/images/homepage/app-section/ak-phone-cover.webp") 50% 0 no-repeat;
+  width: 208px;
+  height: 452px;
+  float: left;
+  bottom: 29rem;
+  left: 14rem;
+}
+#content4 .qr-body .game-bg-wrap {
+  position: relative;
+  margin: 0 auto;
+  padding: 13px 165px 0;
+  width: 535px;
+  height: 479px;
+  background: url("/src/assets/images/homepage/app-section/Photo2.webp") 50% 0 no-repeat;
+  box-sizing: border-box;
+}
+#content4 .qr-body .qr-phone {
+  margin: 0;
+}
+#content4 .qr-body .qr-phone-bg {
+  margin: 0;
+  padding: 0;
+}
+
+.Article {
+  background-color: #0f0f0f;
+  padding: 2% 3%;
+  color: #fff;
+}
+.Article .article-item {
+  background: url("/src/assets/images/homepage/article/first_info_bg01.webp") no-repeat;
+  min-height: 370px;
+  background-size: 100% 100%;
+  padding: 15px;
+}
+.Article .article-item:hover {
+  background: url("/src/assets/images/homepage/article/first_info_bg02.webp") 50% 0 no-repeat;
+  background-size: 100% 100%;
+}
+.Article .article-item .article-head {
+  margin-top: 30px;
+  text-align: center;
+}
+.Article .article-item .article-head h5 {
+  margin-top: 10px;
+  font-weight: bold;
+}
+.Article .article-item .article-head p {
+  font-size: 22px;
+  text-transform: uppercase;
+}
+.Article .article-item .article-body {
+  margin-top: 10px;
+}
+
+footer {
+  background-color: #000;
+  padding: 2% 3% 0 3%;
+  border-top: 0.3px solid gray;
+}
+footer h5 {
+  color: #fff;
+}
+footer ul li a {
+  text-decoration: none;
+  color: #ADADAD;
+}
+footer ul li a:hover {
+  color: #fff;
+}
+footer .footer-top .service-list {
+  position: relative;
+  margin: 0 0 19px 13px;
+}
+footer .footer-top .service-list .service-item {
+  border: 2px solid transparent;
+  border-radius: 21px;
+  width: 0;
+  height: 40px;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+}
+footer .footer-top .service-list .service-item.item1:hover {
+  width: 200px;
+  border-color: #FC0;
+  padding-left: 38px;
+  background: #000;
+}
+footer .footer-top .service-list .service-item.item1 .icon {
+  background: url("/src/assets/images/homepage/footer/ph_icon.webp") 50% 0 no-repeat;
+}
+footer .footer-top .service-list .service-item.item2:hover {
+  width: 220px;
+  border-color: #FC0;
+  padding-left: 38px;
+  background: #000;
+}
+footer .footer-top .service-list .service-item.item2 .icon {
+  background: url("/src/assets/images/homepage/footer/mail_icon.webp") 50% 0 no-repeat;
+}
+footer .footer-top .service-list .service-item.item3:hover {
+  width: 290px;
+  border-color: #FC0;
+  padding-left: 38px;
+  background: #000;
+}
+footer .footer-top .service-list .service-item.item3 .icon {
+  background: url("/src/assets/images/homepage/footer/cus_icon.webp") 50% 0 no-repeat;
+}
+footer .footer-top .service-list .service-item.item3 a {
+  text-decoration: none;
+  color: #fff;
+}
+footer .footer-top .service-list .service-item .icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+}
+footer .footer-top .service-list .service-item:hover .icon {
+  background-position: 50% 100%;
+}
+footer .footer-top .service-list .service-item .service-text {
+  display: block;
+  line-height: 36px;
+  text-align: center;
+  overflow: hidden;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+  color: #fff;
+}
+footer .footer-top .license-list .license-item p {
+  color: #fff;
+}
+footer .footer-top .license-list .license-item span {
+  text-transform: uppercase;
+  color: #ADADAD;
+  font-size: 12px;
+}
+footer .footer-top .license-list .license-item.item1 .bg-img {
+  background: url("/src/assets/images/homepage/footer/flower.webp") no-repeat;
+  width: 90px;
+  height: 90px;
+}
+footer .footer-top .license-list .license-item.item2 .bg-img {
+  background: url("/src/assets/images/homepage/footer/icon22.webp") no-repeat;
+  width: 90px;
+  height: 90px;
+}
+footer .footer-top .license-list .license-item.item3 .bg-img {
+  background: url("/src/assets/images/homepage/footer/flower.webp") no-repeat;
+  width: 90px;
+  height: 90px;
+}
+footer .footer-top .license-list .license-item .license-text {
+  text-align: center;
+  line-height: 10px;
+}
+footer .footer-top .text-spacing {
+  line-height: 38px;
+}
+footer .footer-middle {
+  border-top: 1px solid;
+  border-bottom: 1px solid;
+}
+footer .footer-middle .logo-list {
+  height: 37px;
+  width: 58px;
+}
+footer .footer-middle .logo-list:hover {
+  background-position: 50% 100% !important;
+}
+footer .footer-middle .logo-list.logo1 {
+  background: url("/src/assets/images/homepage/footer/footer_icon01.webp") 50% 0 no-repeat;
+  width: 37px;
+}
+footer .footer-middle .logo-list.logo2 {
+  background: url("/src/assets/images/homepage/footer/footer_icon02.webp") 50% 0 no-repeat;
+}
+footer .footer-middle .logo-list.logo3 {
+  background: url("/src/assets/images/homepage/footer/footer_icon03.webp") 50% 0 no-repeat;
+}
+footer .footer-middle .logo-list.logo4 {
+  background: url("/src/assets/images/homepage/footer/footer_icon01.webp") 50% 0 no-repeat;
+}
+footer .footer-middle .logo-list.logo5 {
+  background: url("/src/assets/images/homepage/footer/footer_icon02.webp") 50% 0 no-repeat;
+}
+footer .footer-middle .logo-list.logo6 {
+  background: url("/src/assets/images/homepage/footer/footer_icon03.webp") 50% 0 no-repeat;
+}
+
+#back-to-top {
+  display: inline-block;
+  background-color: #ff9800;
+  width: 50px;
+  height: 50px;
+  text-align: center;
+  border-radius: 4px;
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  transition: background-color 0.3s, opacity 0.5s, visibility 0.5s;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 1000;
+  text-decoration: none;
+}
+#back-to-top .bi-chevron-double-up::before {
+  margin-top: 15px;
+  color: #000;
+}
+#back-to-top:hover {
+  cursor: pointer;
+  background-color: #333;
+}
+#back-to-top:hover .bi-chevron-double-up::before {
+  color: #fdcc18;
+}
+#back-to-top:active {
+  background-color: #555;
+}
+#back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (min-width: 992px) {
+  header #Nav2 .navbar-nav .nav-link {
+    padding-left: 0 !important;
+  }
+  .Article .article-item {
+    width: 23.185118%;
+    margin: 4px 9px;
+  }
+}
+@media (min-width: 1400px) {
+  header #Nav2 ul li:not(.right-menu ul li) {
+    line-height: 72px;
+  }
+  #content2 {
+    background-color: #000;
+    padding: 0 4%;
+  }
+  #content2 #platform #item1 .text {
+    bottom: 63px !important;
+  }
+  .Article {
+    padding: 2% 4%;
+  }
+  #content3 {
+    padding: 2% 4%;
+  }
+  #content3 {
+    padding: 2% 4%;
+  }
+  footer {
+    padding: 2% 4% 0 4%;
+  }
+}
+@media (min-width: 1370px) {
+  #content3 .game-list .tab-content img {
+    width: 387px;
+    bottom: 68px;
+  }
+}
+@media (max-width: 1300px) {
+  header #Nav2 .logo {
+    width: 100px;
+  }
+}/*# sourceMappingURL=style.css.map */

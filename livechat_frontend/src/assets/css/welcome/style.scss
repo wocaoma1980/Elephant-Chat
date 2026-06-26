@@ -1,0 +1,125 @@
+html,body{
+    margin: 0;
+    padding: 0;
+}
+
+/* Left Box */
+.left-box{
+    background-image: url('/src/assets/images/welcome/bg02.webp');
+    background-size: cover;
+    background-repeat: no-repeat;
+    .d-grid{
+        gap: 150px;
+    }
+}
+
+/* Right Box */
+.right-box{
+    right: 0;
+    top: 0;
+
+    .box-one{
+        /* Box one */
+        background-color: #000;
+        padding: 2%;
+        .box{
+            border: 1px solid #292929;
+            padding: 20px;
+        }
+    }
+    /* Box two */
+    .box-two{
+        .row{
+            padding: 2%;
+            background-color: #0f0f0f;
+
+        }
+        ul{
+            #li{
+                border: 1px solid #292929;
+
+                &:hover{
+                    background-color: #fdcc03;
+                }
+            }
+            li{
+                cursor: pointer;
+                &:hover{
+                     img:not(.arrow img , .arrow-icon, #gif img ,.img-btn) {
+                        filter: brightness(5%);
+                    }
+                    span {
+                        color: #000;
+                    }
+                }
+                #gif{
+                    left: 65%;
+                    top: 10%;
+                }
+                span {
+                    color: white;
+                }
+
+                /* Dropup Menu */
+                &.dropup{
+                    &:hover{
+                        .dropdown-menu {
+                            display: block;
+                            background-color: rgba(0,0,0,0.3);
+                        }
+                    }
+                }
+                .dropdown-menu{
+                    display: none;
+                    padding: 11px 0px;
+                    width: 29rem;
+                    top: -17.2rem;
+                    .border-warning{
+                        border: 1px solid #fdcc03;
+                    }
+                    .arrow{
+                        position: absolute;
+                        bottom: -1px;
+                        left: 50%;
+                    }
+                    ul{
+                        li{
+                            border: 0 !important;
+                            margin: 18px 0px;
+                            font-size: 14px;
+                            a{
+                                text-decoration: none;
+                                color: #000;
+                                font-weight: bold;
+                                &:hover{
+                                    -webkit-filter: brightness(130%);
+                                    filter: brightness(130%);
+                                }
+                            }
+                        }
+                    }
+                }
+                .dropdown-menu-two{
+                    display: none;
+                    padding: 7px 0px;
+                    width: 19rem;
+                    top: -9.8rem;
+                    .arrow{
+                        bottom: -5px;
+                    }
+                }
+            }
+
+        }
+
+    }
+}
+
+
+
+
+
+
+
+
+

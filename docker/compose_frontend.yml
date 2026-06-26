@@ -1,0 +1,23 @@
+services:
+  livechat-frontend:
+    build:
+      context: ../livechat_frontend
+      dockerfile: Dockerfile
+    image: livechat_frontend:latest
+    environment:
+      # Values are provided via `deploy/env/{dev,qa,prod}.env` when starting compose
+      CUSTOMER_SERVICE_URL: "${CUSTOMER_SERVICE_URL}"
+      CUSTOMER_SERVICE_SOCKET_URL: "${CUSTOMER_SERVICE_SOCKET_URL}"
+      CUSTOMER_SEND_MESSAGE_URL: "${CUSTOMER_SEND_MESSAGE_URL}"
+      CUSTOMER_MYIP_URL: "${CUSTOMER_MYIP_URL:-}"
+      CUSTOMER_SERVICE_FRONTEND_URL: "${CUSTOMER_SERVICE_FRONTEND_URL:-}"
+      CUSTOMER_SERVICE_FRONTEND_URL_GATEWAY: "${CUSTOMER_SERVICE_FRONTEND_URL_GATEWAY:-}"
+    ports:
+      - "9090:80"
+    networks: [backend]
+    restart: unless-stopped
+
+networks:
+  backend:
+    external: true
+    name: docker_backend

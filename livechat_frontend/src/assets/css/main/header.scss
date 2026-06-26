@@ -1,0 +1,199 @@
+
+@font-face {
+    font-family: 'PT Serif', serif;
+    src: url('~@/assets/fonts/PTSerif-Bold.ttf') format('truetype');
+    /* You can add more font files and formats here, such as woff or woff2 */
+}
+html,body{
+    margin: 0;
+    padding: 0;
+    color: #ADADAD;
+    font-family: 'PT Serif', serif;
+}
+
+header{
+
+    #Nav1{
+        background-color: black;
+        .bootstrap-select{
+             &:not([class*="col-"]):not([class*="form-control"]):not(.input-group-btn){
+                 width: 138px;
+             }
+             img{
+                 width: 25px;
+             }
+             .btn-light {
+                 color: #fff;
+                 background-color: #212529;
+                 border-color:gray;
+                 border-radius: 20px;
+                 &:focus{
+                     background-color: #212529 !important;
+                     color: #fff;
+                 }
+             }
+             &.show {
+                 .btn-light{
+                     &.dropdown-toggle{
+                         color: yellow;
+                         background-color: #212529;
+                         border-color:gray;
+                         &:focus{
+                             box-shadow: unset !important;
+                         }
+                     }
+                 }
+             }
+        }
+
+        #form{
+            position: absolute;
+            top: 60px;
+            right: 0;
+        }
+    }
+    @import '../login_register/style.scss';
+
+    #Nav2{
+        background-color: rgba(0, 0, 0, 0.7);
+        background-color: #000;
+        .navbar{
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+        }
+        ul{
+            li:not(.right-menu ul li){
+                line-height: 43px;
+            }
+        }
+        .nav-item{
+            .nav-link {
+                font-size: 13px;
+                white-space: nowrap;
+                &:hover{
+                    color: #FDCC03 !important;
+                }
+                &.active-link {
+                    color: #FDCC03 !important;
+                }
+            }
+        }
+        .logo-dropdown{
+            padding: 12.5px 0px;
+            .dropdown-menu{
+                position: absolute;
+                z-index: 1000;
+                display: none;
+                min-width: 15rem;
+                padding: 0.46rem !important;
+                margin: 0;
+                font-size: 1rem;
+                color: #212529;
+                text-align: left;
+                list-style: none;
+                box-shadow: #212529;
+                background-clip: padding-box;
+                border: 1px solid #000;
+                border-top: 2px solid #FDCC03;
+                background: rgba(0,0,0,.85);
+                border-radius: 10px;
+                top: 97%;
+
+            }
+            &:hover{
+                .logo-dropdown-menu{
+                    display: block !important;
+                    &::before{
+                        content: "";
+                        background: url("/src/assets/images/homepage/arrow.webp") 50% 0 no-repeat;
+                        width: 9px;
+                        height: 5px;
+                        position: absolute;
+                        top: -9%;
+                        left: 50%;
+                    }
+                }
+            }
+        }
+        .left-menu{
+            .nav-item{
+
+                .dropdown-menu{
+                    z-index: 1200;
+                    width: 100%;
+                    background-color: unset !important;
+                    padding: 0.46rem 0 !important;
+                    margin: 0 !important;
+                    &.mega-dropdown-menu-one{
+                        left: 0 !important;
+
+
+                    }
+                    .mega-box{
+                        background: rgba(0,0,0,0.85);
+                        margin-top: -8px;
+                        padding: 1.5rem 2.5rem;
+                        text-align: center;
+                        img{
+                            width: 60%;
+                            display: block;
+                            margin:  0 auto;
+                            border-radius: 12px;
+                        }
+                        a{
+                            text-decoration: none;
+                            color: #fff;
+                            &:hover{
+                                color: #FDCC03;
+                            }
+                        }
+                    }
+                }
+                &.mega-dropdown-one{
+                    &:hover{
+                        .mega-dropdown-menu-one{
+                            display: block !important;
+
+                        }
+                    }
+                }
+                &.mega-dropdown-two{
+                    &:hover{
+                        .mega-dropdown-menu-two{
+                            display: block !important;
+
+                        }
+                    }
+                }
+                .nav-link{
+                    &:hover {
+                        border-bottom: 1.5px solid #FDCC03;
+                    }
+                    &.active-link{
+                        border-bottom: 1.5px solid #FDCC03 ;
+                    }
+                }
+            }
+        }
+        .right-menu {
+            ul{
+                li{
+                    a{
+                        span{
+                            height: 20px;
+                            display: block;
+                        }
+                        &:hover {
+                            span{
+                                background-position: 50% 100% !important;
+                            }
+                        }
+
+                    }
+                }
+
+            }
+        }
+    }
+
+}

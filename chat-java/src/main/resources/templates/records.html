@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>记录</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="/webjars/bootstrap/css/bootstrap.min.css"
+    />
+    <script src="https://cdn.staticfile.org/jquery/1.10.2/jquery.min.js"></script>
+   <!-- <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/fontawesome.min.css"
+    /> -->
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/records.css" />
+    <!--<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/js/all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/js/fontawesome.min.js"></script>
+    <script
+      type="text/javascript"
+      src="/webjars/bootstrap/js/bootstrap.min.js"
+    ></script> -->
+    <!--    Light Box-->
+    <link rel="stylesheet" href="/css/lightbox.min.css" />
+    <script src="/js/lightbox-plus-jquery.min.js"></script>
+	<!--<script src="https://cdn.jsdelivr.net/npm/pako@1.0.11/dist/pako.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script> -->
+	<script src="/js/protobuf.js"></script>
+	<script src="/js/pako.min.js"></script>
+		<script src="/js/crypto-js.min.js"></script>
+    <script type="text/javascript">
+		var aestoken;
+		var aessecret;
+		var channelId;
+		var cusId;
+		const startChannel = new Map();
+      function listClick(customerid) {
+		
+		channelId = startChannel.get(customerid);
+        cusId = customerid;
+		console.log("clicked customerid " + customerid)
+		console.log(cusId)
+
+        // Set all list to white
+        var lists = document.getElementsByTagName("li");
+        for (var i = 0; i < lists.length; i++) {
+          lists[i].style.backgroundColor = "#fff";
+        }
+        // Set Color to list
+        var lst = document.getElementById(customerid);
+        lst.style.backgroundColor = "lightgreen";
+
+		$.ajax({
+								 type: "GET",
+								 dataType: "json",
+								 url: '/sessions?customerid=' +	customerid ,
+							success:function(json){
+								console.log("before map")
+								console.log($.parseJSON(json.aestoken))
+								aestoken = 	JSON.parse(json.aestoken);
+								console.log("map")
+								console.log(aestoken)
+								chatinputmessage(customerid);
+								
+								            //calling detailinfomessage
+								detailinfomessage(customerid);
+											
+								            // Set all records to seen
+							    //setSeenToRecords(customerid);			
+												
+								}
+						});
+        //calling chatinputmessage
+        //chatinputmessage(customerid);
+
+        //calling detailinfomessage
+        //detailinfomessage(customerid);
+      }
+
+      function decompressString(compressedStr) {
+					    // 将Base64字符串转换回Uint8Array
+					    const strData = atob(compressedStr);
+					    const charData = strData.split('').map(function(x) { return x.charCodeAt(0); });
+					    const binData = new Uint8Array(charData);
+					    // 使用pako进行gzip解压
+					    const decompressed = pako.ungzip(binData);
+					    // 将解压后的Uint8Array转换回字符串
+					    return new TextDecoder().decode(decompressed);
+					}
+		function encrypt(data, key) {
+				 return CryptoJS.AES.encrypt(data, key).toString();
+			}
+							
+							       // Decrypt function
+		function decrypt(encryptedData, key) {
+				console.log(encryptedData)
+				console.log(key)
+				const bytes = CryptoJS.AES.decrypt(encryptedData, key);
+				const after = bytes.toString(CryptoJS.enc.Utf8);
+				console.log(after)
+				return after
+		}
+      function chatinputmessage(customerid) {
+        msg = $("#message-text");
+        log = $("#chat-messages");
+        $.ajax({
+          type: "GET",
+          dataType: "json",
+          url: "/recordinformationformanager?customerid=" + customerid,
+          success: function (jsondata) {
+			var json = jsondata.msgRecords;
+            $("#chat-messages").empty();
+            $("#chat-input").css({
+              visibility: "visible",
+            });
+            if (json != null) {
+				const imagearray = [];
+              $.each(json, function (index, element) {
+                // Regular expression to match emoji
+                const regexExp =
+                  /(\u00a9|\u00ae|[\u2000-\u3300]|\ud83c[\ud000-\udfff]|\ud83d[\ud000-\udfff]|\ud83e[\ud000-\udfff])/gi;
+                if (element.receive === 0) {
+                  if (element.type === "message") {
+                  //element.content = decompressString(element.content)
+				  aessecret = aestoken[channelId];
+				  console.log("element message cs service 0")
+				  console.log(element.sender)
+				 // element.content = decompressString(decrypt(element.content, aessecret))
+				 element.content = decompressString(element.content)
+                    if (regexExp.test(element.content)) {
+                      appendLog(
+                        $('<li class="myself"/>').append(
+                          
+                          '<span style="" class="message-span">' +
+                            
+                            element.content +
+                            "<br/>" +
+                            '<span class="time">' +
+                            element.chattime +
+                            "</span>" +
+                            "<br/>" +
+                            '<span class="time">' +
+                            
+                            element.sender +
+                            "</span>" +
+                            "</span>"
+                        )
+                      );
+                    } else {
+						
+                      appendLog(
+                        $('<li class="myself"/>').append(
+                          
+                          '<span class="message-span">' +
+                           
+                            element.content +
+                            "<br/>" +
+                            '<span class="time">' +
+                            element.chattime +
+                            "</span>" +
+                             "<br/>" +
+                            '<span class="time">' +
+                            
+                            element.sender +
+                            "</span>" +
+                            "</span>"
+                        )
+                      );
+                    }
+                  } else {
+					imagearray.push(element.content)
+                    appendLog(
+                     $('<li class="myself"/>').append(
+  '<span class="image-span">' +
+    '<a class="example-image-link" id="href' + element.content + '" href="../images/akmain.jpg" data-lightbox="example-set">' +
+      '<img id="img' + element.content + '" src="../images/akmain.jpg" alt="" class="example-image">' +
+    '</a><br/>' +
+    '<span class="time" style="padding-right: 3em">' + element.chattime + '</span><br/>' +
+    '<span class="time">' + element.sender + '</span>' +
+  '</span>'
+)
+                    );
+
+                  }
+                } else if (element.receive === 1) {
+                  if (element.type === "message") {
+					aessecret = aestoken[channelId];
+									  console.log("element message cs service")
+									// console.log(element.sender)
+					//element.content = decompressString(decrypt(element.content, aessecret))
+					element.content = decompressString(element.content)
+                    if (regexExp.test(element.content)) {
+                      appendLog(
+                        $('<li class="customer-service"/>').append(
+                          "<span>"+element.sender+"</span>"+
+                          '<span  style="" class="message-span">' +
+                            element.content +
+                            "<br/>" +
+                            '<span class="time">' +
+                            element.chattime +
+                            "</span>" +
+                            
+                            "</span>"
+                        )
+                      );
+                    } else {
+                      appendLog(
+                        $('<li class="customer-service"/>').append(
+                          "<span>"+element.sender+"</span>"+
+                          '<span class="message-span">' +
+                            element.content +
+                            "<br/>" +
+                            '<span class="time">' +
+                            element.chattime +
+                            "</span>" +
+                            "</span>"
+                        )
+                      );
+                    }
+                  } else {
+					imagearray.push(element.content)
+                    appendLog(
+                      $('<li class="customer-service"/>').append(
+                        '<span class="image-span"><a class="example-image-link" id = "href'+element.content+'" href="../images/akmain.jpg" data-lightbox="example-set" ><img id = "img'+element.content+'" src="../images/akmain.jpg" alt="" class="example-image"> </a><br/><span class="time" style="padding-left: 3em">' +
+                          element.chattime +
+                          "</span></span>"
+                      )
+                    );
+                  }
+                }
+              });
+			  imagearray.forEach((element) => downloadphoto(element));
+            }
+          },
+          error: function (XMLHttpRequest, textStatus, errorThrown) {
+            console.log(textStatus);
+          },
+        });
+      }
+	  function downloadphoto(content){
+	  			//const photoContainer = document.getElementById('photoContainer'+content);
+	          	//const loadingIndicator = document.getElementById('loading'+content);
+	          	//const photo = document.getElementById('photo'+content);
+	          	//const downloadBtn = document.getElementById('downloadBtn'+content);
+	  			//downloadBtn.style.display = 'none';
+	  
+	  			// Show loading indicator
+	  //			loadingIndicator.style.display = 'block';
+	  			var hrefsrc = document.getElementById("href"+content);
+	  			var imgsrc = document.getElementById("img"+content);
+	  			var image = localStorage.getItem(content)
+	  			if(image != undefined){
+	  				hrefsrc.href = image;
+	  				imgsrc.src = image;
+	  			}else{
+	  			$.ajax({
+	  							type: "GET",
+	  							url: 'getimage?msid=' + content,
+	  							success: function (json) {
+	  								hrefsrc = document.getElementById("href"+content);
+	  								imgsrc = document.getElementById("img"+content);
+	  								hrefsrc.href = json;
+	  								imgsrc.src = json;
+									
+									try {
+									    // Attempt to add data to LocalStorage
+										localStorage.setItem(content, json);
+									  } catch (e) {
+									    if (e.code === 22 || e.name === 'QuotaExceededError') {
+									      console.warn('LocalStorage is full. Clearing old data...');
+									      clearLocalStorage(); // Clear data (or implement a custom strategy)
+										  localStorage.setItem(content, json); // Retry after clearing
+									    } else {
+									      console.error('Error saving to LocalStorage:', e);
+									    }
+									  }
+	  
+	  								//appendLog($('<li class="customer-service"/>').append('<span class="image-span"><a class="example-image-link" href="' + json + '" data-lightbox="example-set" ><img src="' + json + '"alt="" class="example-image"></a><br/><span class="time" style="padding-left: 3em">' + obj.chattime + '</span></span>'), true);
+	  
+	  							},
+	  							error: function (XMLHttpRequest, textStatus, errorThrown) {
+	  								console.log(textStatus);
+	  							}
+	  						});
+					}
+	  		}
+      var conn;
+      var msg;
+      var log;
+
+      function appendLog(msg) {
+        var d = log[0];
+        var doScroll = d.scrollTop == d.scrollHeight - d.clientHeight;
+        msg.appendTo(log);
+        if (doScroll) {
+          d.scrollTop = d.scrollHeight - d.clientHeight;
+        }
+      }
+
+     function detailinfomessage(customerid) {
+    $.ajax({
+        type: "GET",
+        dataType: "json",
+        url: "/customerinformation?customerid=" + customerid,
+        success: function (json) {
+            var userName = json.name ? json.name : "Someone";
+            $("#detail_info").empty();
+            $("#detail_info").append(
+                "<li>" + "名字: " + userName + "</li><br>"
+            );
+
+            if (json.chargeName != null) {
+                $("#detail_info").append(
+                    "<li>" + json.chargeName + ": " + json.chargeAmt + "</li><br>"
+                );
+            }
+
+            // Now fetch the saved reason/value from your backend
+            $.ajax({
+                type: "GET",
+                dataType: "json",
+                url: "/api/customer/" + customerid, // your curl equivalent
+                success: function(customerData) {
+                    // Use customerData.value as the input value
+                    $("#detail_info").append(
+                      "<li id='reason_display_" + customerid + "'>" +  // 👈 unique ID for the display
+                        (customerData.value || "") +
+                        "</li>" +
+                        "<br>" +
+                        "<li>" +
+                        " <input type='text' id='reason_input_" + customerid + "' " +
+                        "value='' placeholder='请输入备注'>" +
+                        " <button onclick='submitReason(\"" + customerid + "\")'>保存</button>" +
+                        "</li>" +
+                        "<br>" +
+                        "<li>" +
+                        "城市：" + json.city +
+                        "</li>" +
+                        "<br>" +
+                        "<li>" +
+                        "首次访问：" + json.createdat +
+                        "</li>" +
+                        "<br>" +
+                        "<li>" +
+                        "最后访问: " + json.createdat +
+                        "</li>" +
+                        "<br>" +
+                        "<li>" +
+                        "状态: " + json.active +
+                        "</li>" +
+                        "<br>" +
+                        "<li>" +
+                        "Visit Url:" + json.url +
+                        "</li>" +
+                        "<br>" +
+                        "<li>" +
+                        "原因: " + (customerData.value || "") +
+                        "</li>"
+                    );
+                },
+                error: function(xhr) {
+        if (xhr.status === 404) {
+            // No customer found, show empty input
+            $("#reason_input_" + customerid).val("");
+        }
+    }
+            });
+        },
+        error: function (XMLHttpRequest, textStatus, errorThrown) {
+            console.log(textStatus);
+        },
+    });
+}
+
+
+      function submitReason(id) {
+    const reason = $("#reason_input_" + id).val();
+    $("#reason_display_" + id).text(reason);
+    console.log("Submitted reason for user", id, ":", reason);
+
+    // Send to backend via AJAX POST
+    $.ajax({
+        url: "/api/customer", // your Spring Boot POST endpoint
+        type: "POST",
+        contentType: "application/json",
+        data: JSON.stringify({
+            customerId: id,   // use the id from your input or user
+            value: reason     // the value entered in input
+        }),
+        success: function(response) {
+            console.log("Server response:", response);
+            alert("Saved successfully!");
+        },
+        error: function(xhr, status, error) {
+            console.error("Error:", error);
+            alert("Failed to save. See console for details.");
+        }
+    });
+}
+
+	  function deletechat(){
+		console.log("")
+	  	$.ajax({
+	  	                  type: "DELETE",
+	  	                  
+	  	                  url: "/manager/deletechat?customerid="+cusId,
+	  	                  success: function (s) {
+							var myobj = document.getElementById(cusId);
+							if (myobj) {
+									myobj.remove();
+									$("#chat-input").css({
+											visibility: "hidden"
+									});
+									$("#detail_info").empty();
+							}
+							console.log(s)
+	  					}
+					})
+	  	                     
+	    }
+    </script>
+    <script>
+      var uid= [[${csid}]];
+	  var cusid;
+      $(document).ready(function () {
+		console.log("start all")
+          var start = 0; var end = 20;
+          getQueueHistory("");
+          function getQueueHistory(s) {
+              var urls = '/customerrecord?csid='+uid+'&start='+start+'&end='+end
+              // remove all list if search
+              if(s){
+                  urls += '&s='+s
+              }
+              $.ajax({
+                  type: "GET",
+                  dataType: "json",
+                  url: urls,
+                  success: function (json) {
+					
+                      //console.log(json);
+                      if(!s & Object.keys(json).length < 20){
+                          end = 0;
+                      }
+					 // + " " + element.country + element.province + element.city + element.isp + 
+                      $.each(json,  function(index, element){
+                          var userName = element.name? element.name : "Someone";
+						  startChannel.set(element.customerid, element.channelId);
+                          $('#list-queue').append('<li onclick="listClick(\'' + element.customerid + '\')" id="'+element.customerid+'"><img src="/images/touxiang.jpeg" />' + userName + '</li>');
+                      });
+
+                  },
+                  error: function(XMLHttpRequest, textStatus, errorThrown) {
+                      console.log(textStatus);
+                  }
+              });
+          }
+          $('#online-users').on('scroll', function() {
+              var scrollTop = $(this).scrollTop();
+              if (scrollTop + $(this).innerHeight() >= this.scrollHeight) {
+                  start += end;
+                  if (end !=0) getQueueHistory("");
+              }
+          });
+          $('#search').on("input", function () {
+              start = 0;
+              end = 20;
+              $('#list-queue').empty()
+              getQueueHistory($(this).val());
+          });
+      })
+	 
+    </script>
+  </head>
+  <body>
+    <div class="modal-content">
+      <div class="row modal-header">
+        <div class="col-lg-6 col-md-6 col-sm-6 col-6">
+			
+          <a href="/backend"
+            ><span class="modal-title" style="padding-right: 3em" th:text="${title}"
+              ></span
+            ></a
+          >
+          <a href="/records"><span class="modal-title" th:text="${record}" ></span></a>
+		  
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-6 col-6" style="text-align: right">
+          <span class="modal-title" th:text="${userName}" />
+          <form
+            th:action="@{/logout}"
+            method="post"
+            style="display: inline; margin-left: 10px"
+          >
+            <input type="submit" th:value="${logout}" />
+          </form>
+        </div>
+      </div>
+      <!-- 网页头部结束 -->
+      <!-- 网页内容开始 -->
+      <main id="content" class="heng">
+        <!-- 在线用户开始 -->
+        <aside id="online-users" style="width: 24%;">
+			<div style="text-align:left">
+			    <input type="button" value="返回" onclick="history.back()" style="margin-left: 5px;" class="back">
+            <h4 th:text="${online}"> </h4>
+           <!-- <input type="text" placeholder="Search..." id="search" /> -->
+          </div>
+          
+
+          <ul id="list-queue"></ul>
+        </aside>
+        <!-- 在线用户结束 -->
+        <!-- 聊天内容开始 -->
+        <section id="chat">
+          <div id="chat-input" style="visibility: hidden">
+            <!--                输入框-->
+
+            <!-- 网站头部 header //start -->
+            <header id="chat-design">
+			<div class="row">
+			  <div class="col-lg-6 col-md-6 col-sm-6 col-6">
+              <img src="../images/akmain.jpg" />
+              <span style="color: #ffd478; font-size: 18px; font-weight: bold; margin-left: 2px;" th:text="${innertitle}"></span>
+			</div>
+			<div class="col-lg-6 col-md-6 col-sm-6 col-6" style="text-align:right;">
+				<input type="button" th:value="${endchat}" onclick="deletechat()" class="kickout">
+				
+			</div>
+									</div>
+              <!--<span>当前等待还有<strong>5</strong>个人</span>-->
+            </header>
+            <!-- 网站尾部 header //end -->
+            <!-- 聊天部分 chat //start -->
+            <main id="log">
+              <h3 th:text="${warningtext}"> </h3>
+              <ul id="chat-messages"></ul>
+            </main>
+            <!-- 聊天部分 chat //end -->
+          </div>
+          <!-- 输入框 结束 -->
+        </section>
+        <!-- 聊天内容结束 -->
+        <!-- 访客信息开始 -->
+        <aside id="one-user">
+          <!-- 用户信息 开始 -->
+          <div id="user-info">
+            <ul id="detail_info"></ul>
+          </div>
+        </aside>
+        <!-- 访客信息结束 -->
+      </main>
+      <!-- 网页内容结束 -->
+    </div>
+  </body>
+</html>

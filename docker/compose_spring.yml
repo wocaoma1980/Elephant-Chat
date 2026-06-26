@@ -1,0 +1,92 @@
+services:
+  spring:
+    build:
+      context: ../chat-java
+      dockerfile: Dockerfile
+    image: customerservice/spring-app:dev
+    container_name: spring-app
+    depends_on:
+      redis:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+      # Waits for keyspace/table setup (see compose_infra cassandra-init)
+      cassandra-init:
+        condition: service_completed_successfully
+      rmq-broker:
+        condition: service_healthy
+      # Ensures topics/groups exist before Spring consumers start (compose_infra rmq-init)
+      rmq-init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:22599:22599"
+    environment:
+      # ---- Thymeleaf from mounted folders (no profiles)
+      - SPRING_THYMELEAF_PREFIX=file:/opt/app/templates/
+      - SPRING_THYMELEAF_CACHE=false
+      - SPRING_THYMELEAF_TEMPLATE_RESOLVER_ORDER=0   # ensure file resolver beats JAR
+      - SPRING_WEB_RESOURCES_STATIC_LOCATIONS=file:/opt/app/static/,classpath:/static/
+
+      # ---- App config via env (match your application.properties placeholders)
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-change-me}
+      - REDIS_DB=8
+      - REDIS_TIMEOUT=2000
+
+      - GEO_HOST=ipservice
+      - GEO_PORT=4545
+
+      # - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/chat
+      # - SPRING_DATASOURCE_USERNAME=appuser
+      # - SPRING_DATASOURCE_PASSWORD=appuserpass
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_USER=${MYSQL_USER:-appuser}
+      - DB_PASSWORD=${MYSQL_PASSWORD:-change-me}
+      - DB_NAME=${MYSQL_DATABASE:-chat}
+
+      # Cassandra (adjust to your setup)
+      - CASSANDRA_HOST=cassandra
+      - CASSANDRA_PORT=9042
+      - CASSANDRA_DC=datacenter1
+      - CASSANDRA_KEYSPACE=chat
+      - CASSANDRA_USER=cassandra
+      - CASSANDRA_PASS=cassandra
+
+      # RocketMQ / MinIO if your app uses them
+      - ROCKETMQ_NAME_SERVER=rmq-namesrv:9876
+      - MINIO_ENDPOINT=http://minio:9000
+      - MINIO_ACCESS_KEY=${MINIO_ROOT_USER:-minio}
+      - MINIO_SECRET_KEY=${MINIO_ROOT_PASSWORD:-change-me}
+
+      - CENTRIFUGE_SOCKET_URL=ws://chat-go:8865/connection/websocket
+      # Browser connection endpoint (used by the Spring app to build frontend/socket URLs)
+      - CENTRIFUGE_BROWSER_SOCKET_URL=${CENTRIFUGE_BROWSER_SOCKET_URL}
+      - APP_API_BASE=${APP_API_BASE}
+
+      - ROCKETMQ_CLIENT_LOG_ROOT=/tmp/rocketmqlogs
+      - JAVA_TOOL_OPTIONS=-Drocketmq.client.logRoot=/tmp/rocketmqlogs
+ 
+      
+    volumes:
+      # mount templates & static so frontend can edit then `docker compose restart spring`
+      - ../chat-java/src/main/resources/templates:/opt/app/templates
+      - ../chat-java/src/main/resources/static:/opt/app/static
+      # persist application logs on host
+      - ../chat-java/logs:/opt/app/logs
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 2 bash -c '</dev/tcp/127.0.0.1/22599' || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks: [backend]
+    restart: unless-stopped
+
+networks:
+  backend:
+    external: true
+    # rename to your actual infra network name (check with `docker network ls`)
+    name: docker_backend

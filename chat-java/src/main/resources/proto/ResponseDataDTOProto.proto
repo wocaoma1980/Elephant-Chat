@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+option java_package = "com.dv16888.www.proto";
+option java_outer_classname = "ResponseDTOProto";
+
+message ResponseDataDTOProto{
+  optional  string httpstatus =1;
+  optional string messagecode =2;
+  optional string message =3;
+  optional string solution =4;
+  optional string error = 5;
+  optional bytes data =6;
+  optional string accesstoken = 7;
+  optional string apiname = 8;
+
+
+}

@@ -1,0 +1,78 @@
+"filename", "language", "Go", "Properties", "Go Module File", "HTML", "Go Checksum File", "JSON", "Protocol Buffers", "comment", "blank", "total"
+"/home/projects/kline_apigateway/.env", "Properties", 0, 6, 0, 0, 0, 0, 0, 7, 0, 13
+"/home/projects/kline_apigateway/db/redis.go", "Go", 30, 0, 0, 0, 0, 0, 0, 1, 5, 36
+"/home/projects/kline_apigateway/db/rocketmq.go", "Go", 73, 0, 0, 0, 0, 0, 0, 28, 9, 110
+"/home/projects/kline_apigateway/go.mod", "Go Module File", 0, 0, 70, 0, 0, 0, 0, 0, 5, 75
+"/home/projects/kline_apigateway/go.sum", "Go Checksum File", 0, 0, 0, 0, 246, 0, 0, 0, 1, 247
+"/home/projects/kline_apigateway/handler/chat.go", "Go", 305, 0, 0, 0, 0, 0, 0, 42, 10, 357
+"/home/projects/kline_apigateway/handler/chatinputcheck.go", "Go", 105, 0, 0, 0, 0, 0, 0, 7, 5, 117
+"/home/projects/kline_apigateway/handler/friend.go", "Go", 386, 0, 0, 0, 0, 0, 0, 32, 12, 430
+"/home/projects/kline_apigateway/handler/friendinputcheck.go", "Go", 28, 0, 0, 0, 0, 0, 0, 6, 4, 38
+"/home/projects/kline_apigateway/handler/global.go", "Go", 28, 0, 0, 0, 0, 0, 0, 1, 2, 31
+"/home/projects/kline_apigateway/handler/group.go", "Go", 589, 0, 0, 0, 0, 0, 0, 71, 12, 672
+"/home/projects/kline_apigateway/handler/groupinputcheck.go", "Go", 72, 0, 0, 0, 0, 0, 0, 11, 8, 91
+"/home/projects/kline_apigateway/handler/inputcheck.go", "Go", 266, 0, 0, 0, 0, 0, 0, 24, 12, 302
+"/home/projects/kline_apigateway/handler/notification.go", "Go", 63, 0, 0, 0, 0, 0, 0, 10, 6, 79
+"/home/projects/kline_apigateway/handler/tokenandidcheck.go", "Go", 20, 0, 0, 0, 0, 0, 0, 7, 5, 32
+"/home/projects/kline_apigateway/handler/user.go", "Go", 661, 0, 0, 0, 0, 0, 0, 103, 20, 784
+"/home/projects/kline_apigateway/main.go", "Go", 24, 0, 0, 0, 0, 0, 0, 29, 6, 59
+"/home/projects/kline_apigateway/message/message.go", "Go", 41, 0, 0, 0, 0, 0, 0, 5, 5, 51
+"/home/projects/kline_apigateway/middleware/404Handler.go", "Go", 25, 0, 0, 0, 0, 0, 0, 1, 4, 30
+"/home/projects/kline_apigateway/middleware/authMiddleware.go", "Go", 46, 0, 0, 0, 0, 0, 0, 3, 5, 54
+"/home/projects/kline_apigateway/resources/en.json", "JSON", 0, 0, 0, 0, 0, 48, 0, 0, 0, 48
+"/home/projects/kline_apigateway/resources/zh.json", "JSON", 0, 0, 0, 0, 0, 47, 0, 0, 0, 47
+"/home/projects/kline_apigateway/routers/routers.go", "Go", 52, 0, 0, 0, 0, 0, 0, 9, 10, 71
+"/home/projects/kline_apigateway/server/producers/producer.go", "Go", 21, 0, 0, 0, 0, 0, 0, 6, 6, 33
+"/home/projects/kline_apigateway/server/websocket/websocket.go", "Go", 54, 0, 0, 0, 0, 0, 0, 5, 9, 68
+"/home/projects/kline_apigateway/service/rocketservice.go", "Go", 39, 0, 0, 0, 0, 0, 0, 8, 7, 54
+"/home/projects/kline_apigateway/service/userservice.go", "Go", 139, 0, 0, 0, 0, 0, 0, 10, 18, 167
+"/home/projects/kline_apigateway/spec/addmemberintogrouprequest.pb.go", "Go", 127, 0, 0, 0, 0, 0, 0, 8, 19, 154
+"/home/projects/kline_apigateway/spec/addmemberintogrouprequest.proto", "Protocol Buffers", 0, 0, 0, 0, 0, 0, 6, 0, 3, 9
+"/home/projects/kline_apigateway/spec/chat.proto", "Protocol Buffers", 0, 0, 0, 0, 0, 0, 26, 0, 4, 30
+"/home/projects/kline_apigateway/spec/chatroom.proto", "Protocol Buffers", 0, 0, 0, 0, 0, 0, 9, 0, 3, 12
+"/home/projects/kline_apigateway/spec/creategrouprequest.pb.go", "Go", 135, 0, 0, 0, 0, 0, 0, 8, 20, 163
+"/home/projects/kline_apigateway/spec/creategrouprequest.proto", "Protocol Buffers", 0, 0, 0, 0, 0, 0, 7, 0, 3, 10
+"/home/projects/kline_apigateway/spec/createupdateprofilerequest.pb.go", "Go", 206, 0, 0, 0, 0, 0, 0, 8, 28, 242
+"/home/projects/kline_apigateway/spec/createupdateprofilerequest.proto", "Protocol Buffers", 0, 0, 0, 0, 0, 0, 15, 0, 3, 18
+"/home/projects/kline_apigateway/spec/deletegrouprequest.pb.go", "Go", 118, 0, 0, 0, 0, 0, 0, 8, 18, 144
+"/home/projects/kline_apigateway/spec/deletegrouprequest.proto", "Protocol Buffers", 0, 0, 0, 0, 0, 0, 5, 0, 3, 8
+"/home/projects/kline_apigateway/spec/getgroupinfo.pb.go", "Go", 118, 0, 0, 0, 0, 0, 0, 8, 18, 144
+"/home/projects/kline_apigateway/spec/getgroupinfo.proto", "Protocol Buffers", 0, 0, 0, 0, 0, 0, 5, 0, 3, 8
+"/home/projects/kline_apigateway/spec/inputcheckerror.pb.go", "Go", 182, 0, 0, 0, 0, 0, 0, 9, 27, 218
+"/home/projects/kline_apigateway/spec/inputcheckerror.proto", "Protocol Buffers", 0, 0, 0, 0, 0, 0, 9, 0, 4, 13
+"/home/projects/kline_apigateway/spec/joinorleavegroup.pb.go", "Go", 127, 0, 0, 0, 0, 0, 0, 8, 19, 154
+"/home/projects/kline_apigateway/spec/joinorleavegroup.proto", "Protocol Buffers", 0, 0, 0, 0, 0, 0, 6, 0, 1, 7
+"/home/projects/kline_apigateway/spec/loginregisterrequest.pb.go", "Go", 188, 0, 0, 0, 0, 0, 0, 8, 26, 222
+"/home/projects/kline_apigateway/spec/loginregisterrequest.proto", "Protocol Buffers", 0, 0, 0, 0, 0, 0, 13, 0, 3, 16
+"/home/projects/kline_apigateway/spec/makefriendrequest.pb.go", "Go", 136, 0, 0, 0, 0, 0, 0, 8, 20, 164
+"/home/projects/kline_apigateway/spec/makefriendrequest.proto", "Protocol Buffers", 0, 0, 0, 0, 0, 0, 7, 0, 2, 9
+"/home/projects/kline_apigateway/spec/message.pb.go", "Go", 278, 0, 0, 0, 0, 0, 0, 9, 38, 325
+"/home/projects/kline_apigateway/spec/message.proto", "Protocol Buffers", 0, 0, 0, 0, 0, 0, 20, 0, 2, 22
+"/home/projects/kline_apigateway/spec/person.proto", "Protocol Buffers", 0, 0, 0, 0, 0, 0, 17, 0, 7, 24
+"/home/projects/kline_apigateway/spec/post.proto", "Protocol Buffers", 0, 0, 0, 0, 0, 0, 16, 0, 2, 18
+"/home/projects/kline_apigateway/spec/removegroupmember.pb.go", "Go", 126, 0, 0, 0, 0, 0, 0, 8, 19, 153
+"/home/projects/kline_apigateway/spec/removegroupmember.proto", "Protocol Buffers", 0, 0, 0, 0, 0, 0, 6, 0, 3, 9
+"/home/projects/kline_apigateway/spec/response.pb.go", "Go", 186, 0, 0, 0, 0, 0, 0, 8, 26, 220
+"/home/projects/kline_apigateway/spec/response.proto", "Protocol Buffers", 0, 0, 0, 0, 0, 0, 13, 0, 1, 14
+"/home/projects/kline_apigateway/spec/rocketmqmessage.pb.go", "Go", 224, 0, 0, 0, 0, 0, 0, 8, 30, 262
+"/home/projects/kline_apigateway/spec/rocketmqmessage.proto", "Protocol Buffers", 0, 0, 0, 0, 0, 0, 17, 0, 3, 20
+"/home/projects/kline_apigateway/spec/setgroupforbidden.pb.go", "Go", 128, 0, 0, 0, 0, 0, 0, 8, 19, 155
+"/home/projects/kline_apigateway/spec/setgroupforbidden.proto", "Protocol Buffers", 0, 0, 0, 0, 0, 0, 6, 0, 3, 9
+"/home/projects/kline_apigateway/spec/setgroupname.pb.go", "Go", 126, 0, 0, 0, 0, 0, 0, 8, 19, 153
+"/home/projects/kline_apigateway/spec/setgroupname.proto", "Protocol Buffers", 0, 0, 0, 0, 0, 0, 6, 0, 3, 9
+"/home/projects/kline_apigateway/spec/user.pb.go", "Go", 863, 0, 0, 0, 0, 0, 0, 14, 114, 991
+"/home/projects/kline_apigateway/spec/user.proto", "Protocol Buffers", 0, 0, 0, 0, 0, 0, 71, 0, 9, 80
+"/home/projects/kline_apigateway/utility/aes256.go", "Go", 59, 0, 0, 0, 0, 0, 0, 2, 17, 78
+"/home/projects/kline_apigateway/utility/authenticationutil.go", "Go", 31, 0, 0, 0, 0, 0, 0, 3, 7, 41
+"/home/projects/kline_apigateway/utility/datetimeutil.go", "Go", 20, 0, 0, 0, 0, 0, 0, 2, 5, 27
+"/home/projects/kline_apigateway/utility/fileutil.go", "Go", 41, 0, 0, 0, 0, 0, 0, 21, 5, 67
+"/home/projects/kline_apigateway/utility/i18n.go", "Go", 24, 0, 0, 0, 0, 0, 0, 3, 7, 34
+"/home/projects/kline_apigateway/utility/inputcheckutil.go", "Go", 120, 0, 0, 0, 0, 0, 0, 35, 18, 173
+"/home/projects/kline_apigateway/utility/md5hashing.go", "Go", 26, 0, 0, 0, 0, 0, 0, 0, 6, 32
+"/home/projects/kline_apigateway/utility/passwordutil.go", "Go", 60, 0, 0, 0, 0, 0, 0, 11, 11, 82
+"/home/projects/kline_apigateway/utility/requestWriter.go", "Go", 27, 0, 0, 0, 0, 0, 0, 2, 6, 35
+"/home/projects/kline_apigateway/views/chat.html", "HTML", 0, 0, 0, 53, 0, 0, 0, 0, 3, 56
+"/home/projects/kline_apigateway/views/login.html", "HTML", 0, 0, 0, 99, 0, 0, 0, 0, 9, 108
+"/home/projects/kline_apigateway/views/logintest.html", "HTML", 0, 0, 0, 73, 0, 0, 0, 0, 6, 79
+"/home/projects/kline_apigateway/views/register.html", "HTML", 0, 0, 0, 99, 0, 0, 0, 0, 9, 108
+"Total", "-", 6743, 6, 70, 324, 246, 95, 280, 641, 820, 9225

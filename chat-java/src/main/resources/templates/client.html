@@ -1,0 +1,405 @@
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="#{main-title}"></title>
+    <!--<script src="/js/jquery.min.js"></script>-->
+    <script src="https://cdn.staticfile.org/jquery/1.10.2/jquery.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" charset="UTF-8" />
+    <link href="/css/chat.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
+
+    <!-- Begin emoji-picker Stylesheets -->
+    <link href="/css/emoji.css" rel="stylesheet">
+    <!--    Light Box-->
+    <link rel="stylesheet" href="/css/lightbox.min.css">
+    <script src="/js/lightbox-plus-jquery.min.js"></script>
+    <script th:inline="javascript">
+
+        window.addEventListener('beforeunload', function (e) {
+            fetch('/setInactive')
+                .then(res => res.json())
+                .then(console.log);
+            // e.preventDefault();
+            // for (var i = 0; i < 5000; i++) { }
+            e.returnValue = '';
+        });
+
+        $(function() {
+            var conn;
+            var msg = $("#message-text");
+            var log = $("#chat-messages");
+            var uid= [[${uid}]];
+            var to_uid= [[${touid}]];
+            var isTyping = 0;
+
+            // Enter Event
+            var input = document.getElementById("text-paragraph");
+            // Execute a function when the user releases a key on the keyboard
+            input.addEventListener("keyup", function(event) {
+                // Trigger the button element with a click
+                var message = document.getElementById("message-text").value;
+                message = message? message : input.innerText;
+                // Number 13 is the "Enter" key on the keyboard
+                if (event.keyCode === 13 && message.length>3) {
+                    // Cancel the default action, if needed
+                    event.preventDefault();
+                    // Trigger the button element with a click
+                    sendajax(message)
+                }else{
+                    if(message.length>=1 && isTyping === 0){
+                        isTyping = 1;
+                        sendStatus();
+                    }else if(message.length<=1 && isTyping ===1){
+                        isTyping = 0;
+                        sendStatus();
+                    }
+                }
+            });
+
+            // Get old records
+            $.ajax({
+                type: "GET",
+                dataType: "json",
+                url: '/recordinformation?customerid=' + uid,
+                success:function(json){
+                    if(json.length !== 0){
+                        $.each(json, function(index, element){
+                            // Regular expression to match emoji
+                            const regexExp = /(\u00a9|\u00ae|[\u2000-\u3300]|\ud83c[\ud000-\udfff]|\ud83d[\ud000-\udfff]|\ud83e[\ud000-\udfff])/gi;
+                            if(element.receive === 1)
+                            {
+                                if(element.type == "message"){
+                                // Regular expression to match emoji
+                                if(regexExp.test(element.content)) {
+                                    appendLog($('<li class="myself"/>').append('<span class="message" style="font-size: 30px">' + element.content + '<br/>' + '<span class="time">' + element.chattime + '</span>'+ '</span>'));
+                                }else {
+                                    appendLog($('<li class="myself"/>').append('<span class="message">' + element.content + '<br/>' + '<span class="time">' + element.chattime + '</span>' + '</span>'));
+                                }
+                                msg.val("");
+                            }else{
+                                appendLog($('<li class="myself"/>').append('<span class="image-span"><a class="example-image-link" href="' + element.content + '" data-lightbox="example-set" ><img src="' + element.content + '"alt="" class="example-image"> </a><br/><span class="time" style="padding-right: 3em">'+element.chattime+'</span></span>'));
+                            }
+
+                            }
+                            else if(element.receive === 0)
+                            {
+                                if(element.type === "message")
+                                {
+                                    if(regexExp.test(element.content)){
+                                        appendLog($('<li class="customer-service"/>').append('<span class="message" style="font-size: 30px">' + element.content + '<br/>' + '<span class="time">' + element.chattime + '</span>'+ '</span>'));
+                                    }else{
+                                        appendLog($('<li class="customer-service"/>').append('<span class="message">' + element.content + '<br/>' + '<span class="time">' + element.chattime + '</span>'+ '</span>'));
+                                    }
+                                }
+                                else {
+                                    appendLog($('<li class="customer-service"/>').append('<span class="image-span"><a class="example-image-link" href="' + element.content + '" data-lightbox="example-set" ><img src="' + element.content + '"alt="" class="example-image"> </a><br/><span class="time" style="padding-left: 3em">'+ element.chattime +'</span></span>'));
+                                }
+                            }
+                        });
+                    }
+                },
+                error: function(XMLHttpRequest,textStatus, errorThrown){
+                    console.log(testStatus);
+                }
+            });
+
+            // Check Queue
+            $.ajax({
+                type: "GET",
+                dataType: "json",
+                url: "/checkqueue?customerid="+uid,
+                success: function (json) {
+                    if(json.message === "Inactive"){
+                        location.replace("/");
+                    }
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(textStatus);
+                }
+            });
+
+            function appendLog(msg) {
+                var d = log[0]
+                var doScroll = d.scrollTop == d.scrollHeight - d.clientHeight;
+                msg.appendTo(log)
+                if (doScroll) {
+                    d.scrollTop = d.scrollHeight - d.clientHeight;
+                }
+            }
+
+            //发送消息
+            function sendajax(message)
+            {
+                if (!conn) {
+                    return false;
+                }
+                if($('.container').length >= 1){
+                    $(".expandedImg").each(function() {
+                        imgsrc = this.src;
+                        sendMessage(imgsrc , "image")
+                    });
+                    $("#image-row").empty();
+                    $('#chat-messages').css("height", "95%");
+                }else if (msg.val() || message != '') {
+                    sendMessage(message == ''? msg.val() : message, "message");
+                }
+
+            }
+
+            function sendMessage(message, type) {
+                $.ajax({
+                    type: "POST",
+                    dataType: "json",
+                    url: '/sendmessage',
+                    contentType: "application/json",
+                    data:JSON.stringify({
+                        "uid": uid,
+                        "touid": to_uid,
+                        "content": message,
+                        "receive": 1,
+                        "type": type,
+                    }),
+                    success: function (json) {
+                        if(type == "message"){
+                            // Regular expression to match emoji
+                            const regexExp = /(\u00a9|\u00ae|[\u2000-\u3300]|\ud83c[\ud000-\udfff]|\ud83d[\ud000-\udfff]|\ud83e[\ud000-\udfff])/gi;
+                            if(regexExp.test(json.content)) {
+                                appendLog($('<li class="myself"/>').append('<span class="message" style="font-size: 30px">' + json.content + '<br/>' + '<span class="time">' + json.chattime + '</span>'+ '</span>'));
+                            }else {
+                                appendLog($('<li class="myself"/>').append('<span class="message">' + json.content + '<br/>' + '<span class="time">' + json.chattime + '</span>'+ '</span>'));
+                            }
+                            msg.val("");
+                        }else{
+                            appendLog($('<li class="myself"/>').append('<span class="image-span"><a class="example-image-link" href="' + json.content + '" data-lightbox="example-set" ><img src="' + json.content + '"alt="" class="example-image"> </a><br/><span class="time" style="padding-right: 3em">'+ json.chattime +'</span></span>'));
+                        }
+                    },
+                    error: function(XMLHttpRequest, textStatus, errorThrown) {
+                        appendLog($('<li class="myself"/>').append('<span style="color:yellow;" class="message">请求失败: ' + textStatus + '</span>'));
+                    }
+                });
+                $(".emoji-wysiwyg-editor").empty();
+            }
+
+            function setInactive(){
+                $.ajax({
+                    type: "GET",
+                    dataType: "json",
+                    url: '/setInactive',
+                    success: function (json) {
+                        // console.log("Updated "+json);
+                    },
+                    error: function(XMLHttpRequest, textStatus, errorThrown) {
+                        console.log(textStatus);
+                    }
+                });
+            }
+
+            //发送
+            $("#btn").click(function() {
+                sendajax('');
+                return false;
+            });
+
+            // websocket for chat
+            if (window["WebSocket"]) {
+                var socketUrl = [[${socketUrl}]];
+                conn = new WebSocket(socketUrl.toString());
+                conn.onclose = function(evt) {
+                    appendLog($('<li class="customer-service"/>').append('<span style="color:yellow;">您的连接丢失，请刷新并检查网络</span>'));
+                    // console.log('连接关闭');
+                    setInactive();
+                }
+                // Equivalent to connection on
+                conn.onopen = function (ev) {
+                    conn.send(
+                        JSON.stringify({
+                            // The connection succeeds. The user ID is passed to the server
+                            uid: uid
+                        })
+                    );
+                }
+                conn.onmessage = function(evt) {
+                    // console.log(evt.data);
+                    var obj = JSON.parse(evt.data);
+                    if(obj.message === "kick"){
+                        location.replace("/");
+                    }else if(obj.message == "typing"){
+                        if(obj.status === 0) {
+                            $('#wave').remove()
+                        }else {
+                            if($('#wave')) $('#wave').remove();
+                            appendLog($('<li class="customer-service"/>').append(
+                                '<div class="message" id="wave">' +
+                                '<span id="typing">对方正在输入</span>' +
+                                '<span class="dot"></span>' +
+                                '<span class="dot"></span>' +
+                                '<span class="dot"></span>' +
+                                '</div>'
+                            ));
+                        }
+                    }else{
+                        if($('#wave')) $('#wave').remove()
+                        // Regular expression to match emoji
+                        const regexExp = /(\u00a9|\u00ae|[\u2000-\u3300]|\ud83c[\ud000-\udfff]|\ud83d[\ud000-\udfff]|\ud83e[\ud000-\udfff])/gi;
+                        if(obj.type === "message")
+                        {
+                            if(regexExp.test(obj.content)){
+                                appendLog($('<li class="customer-service"/>').append('<span class="message" style="font-size: 30px">' + obj.content + '<br/>' + '<span class="time">' + obj.chattime + '</span>'+ '</span>'));
+                            }else{
+                                appendLog($('<li class="customer-service"/>').append('<span class="message">' + obj.content+ '<br/>' + '<span class="time">' + obj.chattime + '</span>' + '</span>'));
+                            }
+                        }
+                        else {
+                            appendLog($('<li class="customer-service"/>').append('<span class="image-span"><a class="example-image-link" href="' + obj.content + '" data-lightbox="example-set" ><img src="' + obj.content + '"alt="" class="example-image"> </a><br/><span class="time" style="padding-left: 3em">'+obj.chattime+'</span></span>'));
+                        }
+
+                    }
+                }
+            } else {
+                appendLog($("<div><b>不支持WebSockets</b></div>"))
+            }
+
+            // Send User Status
+            function sendStatus() {
+                conn.send(
+                    JSON.stringify(
+                        {
+                            senderid: uid,
+                            touid: to_uid,
+                            message: "typing",
+                            status: isTyping,
+                        }
+                    )
+                );
+            }
+        });
+
+        //For uploadimage
+        $(document).ready(function(){
+
+            // Image Send function
+            $('#fileSelecter').change(function(event){
+                //获取文件对象
+                var file = event.target.files[0];
+
+                //创建reader对象
+                var reader = new FileReader();
+
+                //读取完成后触发
+                reader.onload = function(ev){
+                    // 获取图片的url
+                    var base64 = ev.target.result;
+                    if($('.container').length < 7){
+                        showImage(base64);
+                    }
+                }
+                //获取到数据的url 图片将转成 base64 格式
+                reader.readAsDataURL(file);
+            });
+        });
+
+    </script>
+</head>
+<body>
+<div class="chat-client">
+    <!-- 网站头部 header //start -->
+    <header id="chat-title">
+        <img src="../images/akmain.jpg" />
+        <p th:text="#{chat-title}"/>
+        <!--<span>当前等待还有<strong>5</strong>个人</span>-->
+    </header>
+    <!-- 网站尾部 header //end -->
+    <!-- 聊天部分 chat //start -->
+    <main id="log">
+        <h3 th:text="#{remind}"></h3>
+        <ul id="chat-messages">
+
+        </ul>
+        <!--        For Image Append            -->
+        <div class="row" id="image-row"></div>
+    </main>
+    <!-- 聊天部分 chat //end -->
+    <!-- 输入部分 text input //start -->
+    <footer id="message-input">
+        <div id="fileSelecter">
+            <button type="button" class="btn btn-default" style="color:white;">
+                <i class="fa fa-paperclip" aria-hidden="true" id="attachimage"></i></button>
+            <input name="img" type="file" accept="image/*" />
+        </div>
+        <p class="lead emoji-picker-container" style="width: 100%;" id="text-paragraph">
+            <input type="text" id="message-text" data-emojiable="true"/>
+        </p>
+        <button type="submit" id="btn">
+            <img src="../images/button.png" />
+        </button>
+    </footer>
+    <!-- 输入部分 text input //end -->
+</div>
+<!-- Begin emoji-picker JavaScript -->
+<script src="/js/config.js"></script>
+<script src="/js/util.js"></script>
+<script src="/js/jquery.emojiarea.js"></script>
+<script src="/js/emoji-picker.js"></script>
+<!-- End emoji-picker JavaScript -->
+<script type="text/javascript">
+    document.onpaste = function(event){
+        var items = (event.clipboardData || event.originalEvent.clipboardData).items;
+        for (index in items) {
+            var item = items[index];
+            if (item.kind === 'file' && $('.container').length < 7) {
+                var blob = item.getAsFile();
+                var reader = new FileReader();
+                reader.onload = function(event){
+                    // console.log("result ",event.target.result)
+                    if(event.target.result.includes("image")){
+                        showImage(event.target.result);
+                    }
+                }; // data url!
+                reader.readAsDataURL(blob);
+            }
+        }
+    }
+    function closeFunction(closebtn){
+        if($('.container').length == 1) $('#chat-messages').css("height", "95%");
+        // closebtn.parentElement.style.display='none';
+        closebtn.parentElement.remove()
+    }
+
+    function showImage(base64img){
+        var logHi = $('#log').height();
+        // Set Message Height to 86
+        $('#chat-messages').css('height', logHi - 140 +"px")
+        var expandImg = document.getElementById("image-row");
+        expandImg.innerHTML += `<div class="container">
+            <span onclick="closeFunction(this)" class="closebtn">&times;</span>
+            <img class="expandedImg" src=`+base64img+` style="width:100%; height: 100% ">
+            </div>`;
+    }
+</script>
+<script>
+    $(function() {
+        // Initializes and creates emoji set from sprite sheet
+        window.emojiPicker = new EmojiPicker({
+            emojiable_selector: '[data-emojiable=true]',
+            assetsPath: '/images',
+            popupButtonClasses: 'fa fa-smile-o'
+        });
+        // Finds all elements with `emojiable_selector` and converts them to rich emoji input fields
+        // You may want to delay this step if you have dynamically created input fields that appear later in the loading process
+        // It can be called as many times as necessary; previously converted input fields will not be converted again
+        window.emojiPicker.discover();
+    });
+</script>
+<script>
+    // Google Analytics
+    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+        m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+    ga('create', 'UA-49610253-3', 'auto');
+    ga('send', 'pageview');
+</script>
+</body>
+</html>

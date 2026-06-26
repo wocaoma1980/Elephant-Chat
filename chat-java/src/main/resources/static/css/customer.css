@@ -1,0 +1,196 @@
+html, body
+{
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+body
+{
+    background-color: rgba(0, 0, 0, .9);
+    overflow: hidden;   /* 溢出隐藏， 去掉滚动条 */
+    /*border: 1px #6e5b4d solid;
+    border-radius: 50px;*/
+}
+
+.modal-content
+{
+    width: 100%;
+    height: 100%;
+}
+
+.modal-header
+{
+    border-bottom: 1px #6e5b4d solid;
+    height: 3.5rem;
+    padding-top: 10px;
+    background-color: black;
+}
+
+.modal-title {
+    text-align: center;
+    color: #ffd478;
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+#content
+{
+    width: 100%;
+    height: calc( 100% - 2.5rem - 10px );
+    display: flex;
+    background-color: black;
+}
+#content .left-menu
+{
+    width: 50%;
+    border-right:1px solid  #6e5b4d;
+    text-align: center;
+    color: #ffd478;
+    padding-top: 4rem;
+    font-size: 1.5rem;
+}
+#content .left-menu img
+{
+    width: 45%;
+}
+#content .rigth-menu
+{
+    width: 50%;
+    padding-left: 6%;
+    padding-right: 5%;
+}
+#content .rigth-menu ul
+{
+    margin-top: 2rem;
+    padding: 0;
+}
+#content .rigth-menu ul li
+{
+    margin-top: 1.2rem;
+    list-style-type: none;
+    color: white;
+    font-size: 1.3rem;
+}
+#content .rigth-menu ul li label
+{
+    color: #f4c463;
+}
+#content .rigth-menu ul li.second
+{
+    /*margin-top: 4rem;*/
+    color: white;
+}
+#content .rigth-menu ul li.item,  .required
+{
+    color: #ae2e2e;
+}
+#content .rigth-menu ul li.item.checked
+{
+    color: #f4c463;
+}
+#content .rigth-menu ul li span.username
+{
+    margin-left: 10px;
+    font-weight: bold;
+    color:#ffb005;
+}
+
+#footer{
+    text-align: right;
+}
+#footer .start
+{
+    width: 46%;
+    height: 2rem;
+    background-image: linear-gradient(to right, #ffca6d, #f3913a);
+    color: black;
+    padding: 0 .7rem;
+    border: none;
+    border-radius: 20px;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+button:focus {
+    outline: none;
+}
+
+input:focus {
+    outline: none;
+}
+
+@media screen and (max-width: 746px) {
+    #content .rigth-menu ul li{
+        font-size: 0.8em;
+    }
+
+    #footer .start{
+        font-size: 0.8em;
+    }
+
+    #real-name{
+        height: 1em;
+        width: 7em;
+        margin-left: 1em;
+    }
+    #mobile{
+        height: 1em;
+        width: 7em;
+    }
+}
+
+@media screen and (max-width: 869px){
+    #others{
+        height: 1em;
+        width: 6em;
+    }
+}
+
+@media screen and (max-width: 586px) {
+    #content .rigth-menu ul li{
+        font-size: 0.8em;
+    }
+
+    #footer .start{
+        font-size: 0.8em;
+    }
+
+    #real-name{
+        height: 1em;
+        width: 4.5em;
+        margin-left: 0.8em;
+    }
+    #mobile{
+        height: 1em;
+        width: 4.5em;
+    }
+    #others{
+        height: 1em;
+        width: 4.5em;
+    }
+}
+
+@media screen and (max-width: 414px) {
+    #content .rigth-menu ul li{
+        font-size: 0.8em;
+    }
+
+    #footer .start{
+        font-size: 0.8em;
+    }
+
+    #real-name{
+        height: 1em;
+        width: 3.5em;
+        margin-left: 0.6em;
+    }
+    #mobile{
+        height: 1em;
+        width: 3.5em;
+    }
+    #others{
+        height: 1em;
+        width: 3.5em;
+    }
+}

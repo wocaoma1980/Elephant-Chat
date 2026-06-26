@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <title>System Management</title>
+    <!-- Core theme CSS (includes Bootstrap)-->
+	
+	
+    <link href="/css/styles.css" rel="stylesheet" />
+    <style>
+      #sidebar-wrapper .sidebar-heading {
+        padding: 0.875rem 1.25rem !important;
+        font-size: 1.2rem !important;
+      }
+
+      #sidebar-wrapper {
+        min-width: 12% !important;
+      }
+
+      .list-group-item {
+        position: relative;
+        display: block;
+        padding: 0.5rem 1rem;
+        color: #212529;
+        text-decoration: none;
+        background-color: #fff;
+        border: none !important;
+      }
+
+      .border-end {
+        border-right: none !important;
+      }
+	  .switch {
+	      position: relative;
+	      display: inline-block;
+	      width: 60px;
+	      height: 34px;
+	  }
+	  
+	  .switch input {
+	      opacity: 0;
+	      width: 0;
+	      height: 0;
+	  }
+	  
+	  .slider {
+	      position: absolute;
+	      cursor: pointer;
+	      top: 0;
+	      left: 0;
+	      right: 0;
+	      bottom: 0;
+	      background-color: #ccc; /* Default color */
+	      transition: background-color 0.4s; /* Smooth background transition */
+	      border-radius: 34px;
+	  }
+	  
+	  .slider:before {
+	      position: absolute;
+	      content: "";
+	      height: 26px;
+	      width: 26px;
+	      left: 4px; /* Position when unchecked */
+	      bottom: 4px;
+	      background-color: white;
+	      transition: transform 0.4s; /* Smooth transform transition */
+	      border-radius: 50%;
+	  }
+
+	  input:checked + input + .slider {
+	    background-color: #2196F3;
+	  }
+	  
+	  input:checked + input + .slider:before {
+	    transform: translateX(26px);
+	  }
+	  
+    </style>
+  </head>
+  <body>
+    <div class="d-flex" id="wrapper">
+      <!-- Sidebar-->
+      <div class="border-end bg-white" id="sidebar-wrapper">
+        <div class="sidebar-heading border-bottom bg-light">
+         在线客服系统 华龙客服
+        </div>
+        <div class="list-group list-group-flush">
+			<a
+			            class="list-group-item list-group-item-action list-group-item-light p-3"
+			            href="/quickreply_view/list" th:text="${quickreply}"
+			            >
+			            </a
+			          >
+			          <!-- <a
+			            class="list-group-item list-group-item-action list-group-item-light p-3"
+			            href="/questions/list"
+			            >问题</a
+			          > -->
+			          <a
+			            class="list-group-item list-group-item-action list-group-item-light p-3 active"
+			            href="/user/list" th:text="${qrusername}"
+			            ></a
+			          >
+			          <a
+			            class="list-group-item list-group-item-action list-group-item-light p-3"
+			            href="/system-title" th:text="${systemtitle}"
+			            >
+			            </a
+			          >
+			          
+			          <!-- <a
+			            class="list-group-item list-group-item-action list-group-item-light p-3"
+			            href="/customers"
+			            >分配客服</a
+			          > -->
+			          <a
+			            class="list-group-item list-group-item-action list-group-item-light p-3"
+			            href="/records" th:text="${record}"
+			            ></a
+			          >
+			          <a class="list-group-item list-group-item-action list-group-item-light p-3 "
+			          href="/manager/welcomepage" th:text="${welcomemessage}"></a>
+			          
+			          <form th:action="@{/logout}" method="post">
+			            <input
+			              class="list-group-item list-group-item-action list-group-item-light p-3"
+			              type="submit"
+			              th:value="${logout}"
+			            />
+			          </form>
+        </div>
+      </div>
+      <!-- Page content wrapper-->
+      <div id="page-content-wrapper">
+        <!-- Page content-->
+        <div class="container-fluid">
+          <div class="card" style="margin: 2em">
+            <div class="card-body">
+              <div class="col-md-10">
+                <form
+                  action="#"
+                  th:action="@{/user/add-update}"
+                  th:object="${user}"
+                  method="post"
+                >
+                  <div class="row">
+                    <div class="form-group col-md-8">
+                      <label for="username" class="col-form-label"
+                        >用户名</label
+                      >
+                      <input
+                        type="text"
+                        th:field="*{username}"
+                        class="form-control"
+                        id="username"
+                        placeholder="用户名"
+                        required
+                      />
+                      <span
+                        th:if="${#fields.hasErrors('username')}"
+                        th:errors="*{username}"
+                        class="text-danger"
+                      ></span>
+                    </div>
+                    <div
+                      th:if="${#strings.isEmpty(user.getPassword())}"
+                      class="form-group col-md-8"
+                    >
+                      <label for="password" class="col-form-label"
+                        >密码</label
+                      >
+                      <input
+                        type="password"
+                        th:field="*{password}"
+                        class="form-control"
+                        id="password"
+                        placeholder="密码"
+                        required
+                      />
+                      <span
+                        th:if="${#fields.hasErrors('password')}"
+                        th:errors="*{password}"
+                        class="text-danger"
+                      ></span>
+                    </div>
+                    
+                    <!--                                <div class="form-group col-md-8">-->
+                    <!--                                    <label for="active" class="col-form-label">Active</label>-->
+					
+                    <!--                                    <span th:if="${#fields.hasErrors('active')}" th:errors="*{active}" class="text-danger"></span>-->
+                    <!--                                </div>-->
+                    <div class="form-group col-md-8">
+                      <label for="realname" class="col-form-label"
+                        >实名</label
+                      >
+                      <input
+                        type="text"
+                        th:field="*{realname}"
+                        class="form-control"
+                        id="realname"
+                        placeholder="实名"
+                        required
+                      />
+                      <span
+                        th:if="${#fields.hasErrors('realname')}"
+                        th:errors="*{realname}"
+                        class="text-danger"
+                      ></span>
+                    </div>
+					
+				
+                    <div class="form-group col-md-8">
+                      <label for="role" class="col-form-label">角色</label>
+                      <select id="role" class="form-control" th:field="*{role}">
+                        <option
+                          th:each="rol : ${roles}"
+                          th:value="${rol.getId()}"
+                          th:text="${rol.getName()}"
+                        ></option>
+                        <!--                            <option value="1">MANAGER</option>-->
+                        <!--                            <option value="2">CSUSER</option>-->
+                      </select>
+                    </div>
+					<div class="form-group col-md-8">
+																
+											<label for="active">是/否:</label>
+											<label class="switch">
+												<input type="checkbox" id = "checked1" th:field="*{checked}" />
+											<span class="slider"></span>
+											</label>
+										</div>
+
+                    <div class="form-group col-md-8">
+                      <label for="client-list" class="col-form-label"
+                        >自己接受的客人</label
+                      ><br />
+                      <div id="client-list" style="display: inline">
+                        <div
+                          th:each="client, index:${client_lists}"
+                          th:switch="${client_lists.size()-1}"
+                          style="display: inline"
+                        >
+                          <span
+                            th:case="${index.index}"
+                            th:text="${client.getCustomerName()+'.'}"
+                          ></span>
+                          <span
+                            th:case="*"
+                            th:text="${client.getCustomerName()+', '}"
+                          ></span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <input
+                        type="submit"
+                        class="btn btn-primary"
+                        value=" 确定 "
+                      />
+                    </div>
+
+                    <input type="hidden" id="csid" th:field="*{csid}" />
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Bootstrap core JS-->
+    <!--<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>-->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"
+    />
+    <script
+      type="text/javascript"
+      th:src="@{/webjars/bootstrap/js/bootstrap.min.js}"
+    ></script>
+    <!-- Core theme JS-->
+    <script src="js/scripts.js"></script>
+	<script th:inline="javascript">
+		var user= [[${user}]];
+		console.log(user)
+		
+	</script>
+  </body>
+</html>

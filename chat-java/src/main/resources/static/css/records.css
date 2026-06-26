@@ -1,0 +1,281 @@
+@charset "utf-8";  /*  定义字符集 utf8 */
+html, body
+{
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+body
+{
+    background-color: rgba(255, 255, 255, .9);
+    overflow: hidden;   /* 溢出隐藏， 去掉滚动条 */
+    /*border: 1px #6e5b4d solid;
+    border-radius: 50px;*/
+}
+ul
+{
+    padding: 0;
+    margin: 0;
+}
+li
+{
+    list-style: none; /* 列表样式 无 */
+}
+
+.heng
+{
+    display: flex; /* 显示 flex */
+}
+
+.modal-content
+{
+    width: 100%;
+    height: 100%;
+}
+
+.modal-header
+{
+    border-bottom: 1px #6e5b4d solid; /* px像素 solid 实线 */
+    height: 2.5rem;
+    padding-top: 10px;
+    background-color: black;
+    padding-bottom: 3em;
+}
+
+.modal-title
+{
+    color: #ffd478;
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+#content
+{
+    width: 100%;
+    height: calc( 100% - 2.5rem );
+}
+
+/* 宽度 */
+#online-users
+{
+    width: 24%;
+    height: 100%;
+    overflow: scroll;
+}
+#chat
+{
+    width: 60%;
+    height: 100%;
+    padding: 10px 20px 0 20px;
+}
+#one-user
+{
+    width: 20%;
+    height: 100%;
+    background-color: gray;
+}
+
+/* 在线用户开始 */
+#online-users div h4
+{
+    margin: 0;
+    height: 3rem;
+    line-height: 3rem;
+    color: rgb(28, 156, 241);
+    display: inline;
+    padding-right: 15px;
+}
+
+#online-users div{
+    border-bottom: 2px solid #a59182;
+    text-align: center;
+}
+
+#online-users ul li
+{
+    height: 4rem;
+    line-height: 4rem;
+    border-bottom: 2px solid #a59182;
+    cursor: pointer;
+}
+#online-users ul li:hover
+{
+    color: darkgreen;
+    background-color: lightgreen;
+}
+#online-users ul li img
+{
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    float: left;
+    margin-right: 1rem;
+}
+/* 在线用户结束 */
+/* 聊天内容开始 */
+#chat-title
+{
+    width: 96%;
+    height: 3rem;
+    line-height: 3rem;
+    padding-left: 2rem;
+    color: darkgreen;
+    background-color: lightgreen;
+    border-radius: 10px;
+}
+
+/* 聊天内容结束 */
+#user-info
+{
+    width: 90%;
+    height: 100%;
+    background-color: white;
+    margin-left: 5%;
+    padding-left: 5%;
+}
+#user-info ul
+{
+    height: 100%;
+}
+#user-info ul li
+{
+    padding-top: 10%;
+    height: calc( 100% / 6 - 10% );
+}
+#fast-reply, #welcome-words
+{
+    width: 90%;
+    height: 18%;
+    background-color: white;
+    margin-top: 2%;
+    margin-left: 5%;
+}
+
+#chat-design {
+    line-height: 36px;
+    border-bottom: 1px solid #5a4a3e;
+    color: #ffd478;
+    font-size: 18px;
+    font-weight: bold;
+    padding-bottom: 4px; }
+#chat-design img {
+    height: 34px;
+    margin-right: 1rem;
+    float: left; }
+#chat-design span {
+    color: red;
+    font-weight: normal;
+    font-size: 14px;
+    margin-left: 4rem; }
+#chat-design span strong {
+    color: #ffd478; }
+
+#log {
+    width: calc( 100% - 2rem );
+    height: calc( 85% - 36px );
+    padding: 1rem; }
+#log h3 {
+    color: #ad4040;
+    font-size: 1rem;
+    margin: 0; }
+#log ul {
+    color: white;
+    height: 100%;
+    overflow-y: scroll;}
+#log ul li.customer-service {
+    text-align: left;
+    color: yellow;
+    clear: both; }
+#log ul li.customer-service span.message-span {
+    display: block;
+    border: 1px #2f2620 solid;
+    border-radius: 10px;
+    background-color: #2f2620;
+    padding: .3rem .6rem .3rem 2.5rem;
+    float: left;
+    background-image: url(../images/customer.png);
+    background-position: left;
+    background-repeat: no-repeat;
+    margin-top: 1em; }
+#log ul li.customer-service img {
+    display: block;
+    border: 1px #302417 solid;
+    border-radius: 10px;
+    background-color: #302417;
+    padding: .3rem .5rem .3rem 2rem;
+    float: left;
+    background-image: url(../images/customer.png);
+    background-position: left;
+    background-repeat: no-repeat;
+    margin-top: 1em;
+    width: 250px;
+    /*height: 250px;*/
+}
+#log ul li.myself {
+    text-align: right;
+    color: #ffd478;
+    clear: both; }
+#log ul li.myself span.message-span {
+    display: block;
+    border: 1px #302417 solid;
+    border-radius: 10px;
+    background-color: #302417;
+    padding: .3rem 2.5rem .3rem .6rem;
+    float: right;
+    background-image: url(../images/aksmall.jpg);
+    background-position: right;
+    background-repeat: no-repeat;
+    margin-top: 1em; }
+#log ul li.myself img {
+    display: block;
+    border: 1px #302417 solid;
+    border-radius: 10px;
+    background-color: #302417;
+    padding: .3rem 2.5rem .3rem .6rem;
+    float: right;
+    background-image: url(../images/aksmall.jpg);
+    background-position: right;
+    background-repeat: no-repeat;
+    margin-top: 1em;
+    width: 250px;
+    /*height: 250px;*/
+}
+
+#chat-input{
+    height: 100%;
+    margin-top: 1em;
+}
+
+a:hover{
+    text-decoration: none;
+}
+
+#detail_info{
+    overflow: scroll;
+}
+
+.time{
+    font-size: 12px;
+    color: #fff;
+}
+
+#log ul li.myself .image-span{
+    display: block;
+    border: 1px #302417 solid;
+    border-radius: 10px;
+    background-color: #302417;
+    padding: .3rem .5rem .3rem .6rem;
+    float: right;
+    margin-top: 1em;
+}
+
+#log ul li.customer-service .image-span{
+    display: block;
+    border: 1px #302417 solid;
+    border-radius: 10px;
+    background-color: #302417;
+    padding: .3rem .5rem .3rem .6rem;
+    float: left;
+    margin-top: 1em;
+}

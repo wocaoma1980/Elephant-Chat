@@ -1,0 +1,38 @@
+services:
+  chat-gateway:
+    build:
+      context: ../chat-gateway
+      dockerfile: Dockerfile
+    image: chat-gateway:latest
+    environment:
+      # Gateway runtime configuration
+      LOCAL_HOST: ":8866"
+      LOG_PATH: "gateway.log"
+      LOG_DIR: "/app/logs"
+      LOG_RETENTION_DAYS: "7"
+      LOG_MAX_SIZE_MB: "100"
+
+      # Redis (from infra stack)
+      REDIS_ADDR: "redis:6379"
+      REDIS_PASSWORD: "${REDIS_PASSWORD:-change-me}"
+      REDIS_DB: "8"
+      ROCKET_URL: "${ROCKET_URL}"
+
+      # Optional: comma-separated public URLs for /checkstatustwo (see routers.go)
+      CHECKSTATUS_APIS: "${CHECKSTATUS_APIS:-}"
+      CORS_ALLOWED_ORIGINS: "${CORS_ALLOWED_ORIGINS:-}"
+
+    ports:
+      - "8866:8866"
+
+    volumes:
+      - ../chat-gateway/logs:/app/logs
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks: [backend]
+    restart: unless-stopped
+
+networks:
+  backend:
+    external: true
+    name: docker_backend

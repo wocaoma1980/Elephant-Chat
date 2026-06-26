@@ -1,0 +1,212 @@
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+	<script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
+	<link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet">
+	
+	<style>
+	      #sidebar-wrapper .sidebar-heading {
+	        padding: 0.875rem 1.25rem !important;
+	        font-size: 1.2rem !important;
+	      }
+	
+	      #sidebar-wrapper {
+	        min-width: 12% !important;
+	      }
+	
+	      .list-group-item {
+	        position: relative;
+	        display: block;
+	        padding: 0.5rem 1rem;
+	        color: #212529;
+	        text-decoration: none;
+	        background-color: #fff;
+	        border: none !important;
+	      }
+	
+	      .border-end {
+	        border-right: none !important;
+	      }
+	    </style>
+</head>
+
+
+	<div class="d-flex" id="wrapper">
+	      <!-- Sidebar-->
+	      <div class="border-end bg-white" id="sidebar-wrapper">
+	        <div class="sidebar-heading border-bottom bg-light" th:text="${username}">
+
+	        </div>
+
+	        <div class="list-group list-group-flush">
+	          <a
+	            class="list-group-item list-group-item-action list-group-item-light p-3 "
+	            href="/quickreply_view/list" th:text="${quickreply}"
+	            ></a
+	          >
+	          <!-- <a
+	            class="list-group-item list-group-item-action list-group-item-light p-3"
+	            href="/questions/list"
+	            >问题</a
+	          > -->
+	          <a
+	            class="list-group-item list-group-item-action list-group-item-light p-3"
+	            href="/user/list" th:text="${qrusername}"
+	            ></a
+	          >
+	          <a
+	            class="list-group-item list-group-item-action list-group-item-light p-3"
+	            href="/system-title" th:text="${systemtitle}"
+	            ></a
+	          >
+	         
+	          <!-- <a
+	            class="list-group-item list-group-item-action list-group-item-light p-3"
+	            href="/customers"
+	            >分配客服</a
+	          > -->
+	          <a
+	            class="list-group-item list-group-item-action list-group-item-light p-3"
+	            href="/records" th:text="${record}"
+	            ></a
+	          >
+			  <a class="list-group-item list-group-item-action list-group-item-light p-3 active"
+			  href="/manager/welcomepage"  th:text="${welcomemessage}"></a>
+			  
+	          <form th:action="@{/logout}" method="post">
+	            <input
+	              class="list-group-item list-group-item-action list-group-item-light p-3"
+	              type="submit"
+				  th:value="${logout}"
+	            />
+	          </form>
+	        </div>
+	      </div>
+	      <!-- Page content wrapper-->
+	      <!--    <div id="page-content-wrapper">-->
+	      <!-- Page content-->
+	      <div class="container-fluid">
+	<form style="margin-top: 10px;"
+		         id = "formpost" 	
+				  action="#"
+	              th:action="@{/manager/welcome}"
+	              th:object="${welcome}"
+	              method="post">
+	  <div class="form-group row">
+	    <label for="staticEmail" class="col-sm-2 col-form-label">欢迎咨询</label>
+	    <div class="col-sm-10" id = "editor">
+	      <!--<input type="text" class="form-control" th:field="*{welcomemessage}" placeholder="welcome message">-->
+	    </div>
+	  </div>
+	  <div class="form-group row">
+	    	    <label for="inputPassword" class="col-sm-2 col-form-label">快速回复</label>
+	    	    <div class="col-sm-10">
+	    	      <input type="text" class="form-control quickreplies" th:field="*{quicks[0]}" placeholder="快速回复">
+	    	    </div>
+	    	  </div>
+	  <div class="form-group row">
+	  	    <label for="inputPassword" class="col-sm-2 col-form-label"></label>
+	  	    <div class="col-sm-10">
+	  	      <input type="text" class="form-control quickreplies" th:field="*{quicks[1]}" placeholder="快速回复">
+	  	    </div>
+	  	  </div>
+	  	  <div class="form-group row">
+	  	    <label for="inputPassword" class="col-sm-2 col-form-label"></label>
+	  	    <div class="col-sm-10">
+	  	      <input type="text" class="form-control quickreplies" th:field="*{quicks[2]}" placeholder="快速回复">
+	  	    </div>
+	  	  </div>
+	  	  <div class="form-group row">
+	  	    <label for="inputPassword" class="col-sm-2 col-form-label"></label>
+	  	    <div class="col-sm-10">
+	  	      <input type="text" class="form-control quickreplies" th:field="*{quicks[3]}"  placeholder="快速回复">
+	  	    </div>
+	  	  </div>
+	  	  
+	  	  <div class="form-group row">
+	  	    <label for="inputPassword" class="col-sm-2 col-form-label"></label>
+	  	    <div class="col-sm-10">
+	  	      <input type="text" class="form-control quickreplies" th:field="*{quicks[4]}"  placeholder="快速回复">
+	  	    </div>
+	  	  </div>
+	  	  <div class="form-group row">
+	  	    <label for="inputPassword" class="col-sm-2 col-form-label"></label>
+	  	    <div class="col-sm-10">
+	  	      <input type="text" class="form-control quickreplies" th:field="*{quicks[5]}" placeholder="快速回复">
+	  	    </div>
+	  	  </div>
+		  <div class="form-group row">
+		  	  	    <label for="inputPassword" class="col-sm-2 col-form-label"></label>
+		  	  	    <div class="col-sm-10">
+		  	  	      <input type="text" class="form-control quickreplies" th:field="*{quicks[6]}" placeholder="快速回复">
+		  	  	    </div>
+		  	  	  </div>
+				  <div class="form-group row">
+				  	  	    <label for="inputPassword" class="col-sm-2 col-form-label"></label>
+				  	  	    <div class="col-sm-10">
+				  	  	      <input type="text" class="form-control quickreplies" th:field="*{quicks[7]}" placeholder="快速回复">
+				  	  	    </div>
+				  	  	  </div>
+	
+	  <div class="container">
+	    <div class="row">
+	        <div class="col-md-12  text-right">
+	            <button type="button" class="btn btn-primary">重置</button>
+	            <button type="submit" class="btn btn-warning">确定</button>
+	        </div>
+	    </div>
+	</div>
+	</form>
+	      </div>
+		  </div>	
+	<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+	<script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+	<script th:inline="javascript">
+						
+			
+						
+						const quill = new Quill('#editor', {
+						  modules: {
+						    toolbar: [
+						      ['bold', 'italic'],
+						      ['link', 'blockquote', 'code-block', 'image'],
+						      [{ list: 'ordered' }, { list: 'bullet' }],
+						        [{ 'color': [] }, { 'background': [] }],
+						    ],
+						  },
+						  theme: 'snow' 	
+						});
+						
+						var welcomeobj = [[${welcome}]]
+						var channel = [[${channel}]]
+						quill.setContents(JSON.parse(welcomeobj.welcomemessage));
+						
+						
+					
+						//const form = document.querySelector('form');
+						const form = document.getElementById('formpost');
+						
+						form.addEventListener('formdata', (event) => {
+							
+							var tests = document.getElementsByClassName("quickreplies");
+							 for (let i = 0; i < tests.length; i++) {
+							    tests[i].value = tests[i].value.replace(/\s+/g, ' ')
+							    console.log(tests[i].value)
+								
+						  
+						  
+						};
+						event.formData.append('welcomemessage', JSON.stringify(quill.getContents().ops));
+						event.formData.append('channel', channel);
+						});
+						
+					</script>
+</body>
+
+</html>
+
+
+

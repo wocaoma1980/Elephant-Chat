@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="#{main-title}"> </title>
+    <link rel="stylesheet" type="text/css" href="/webjars/bootstrap/css/bootstrap.min.css" />
+    <script src="https://cdn.staticfile.org/jquery/1.10.2/jquery.min.js"></script>
+    <script type="text/javascript" src="/webjars/bootstrap/js/bootstrap.min.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="/css/customer.css"/>
+    <script th:inline="javascript">
+        $(function() {
+            var url = [[${url}]]
+            var username = [[${username}]]
+            var userId = [[${user_id}]]
+            $('#start').click(function(){
+				
+                //var name = $("input[name='real_name']").val()? $("input[name='real_name']").val() : username;
+
+              // if(!name){
+                //    $('#name-error').text("请输入用户名!")
+                  //  return;
+                //} 
+
+                var ss = $('#datas input, #datas select, #datas radio').serializeArray();
+                // if(name != '' && ss.length > 2 )
+                // {
+                   var datas = {};
+                    $.each(ss, function(index, ele){
+                        datas[ ele.name ] = ele.value;
+                    });
+                    datas["url"] = url;
+                    // datas["real_name"] = name;
+                    datas["user_id"] = userId;
+                    // console.log( datas, name, username );
+                    $.ajax({
+                        type: "POST",
+                        dataType: "json",
+                        url: '/join',
+                        contentType: "application/json",
+                        data:JSON.stringify(datas),
+                        success: function (json) {
+                            //跳转到 /waitqueue
+                            console.log(json);
+                            if(json.code=="1")
+                                window.location = "/waitqueue";
+                        },
+                        error: function(XMLHttpRequest, textStatus, errorThrown) {
+                            alert('请求失败: ' + textStatus );
+                        }
+                    });
+
+            });
+        });
+    </script>
+    <script>
+        // function stickyheaddsadaer(obj) {
+        //   if($(obj).is(":checked")){
+        //    document.getElementById("others").disabled = false;
+        //   }else{
+        //      document.getElementById("others").disabled = true;
+        //   }
+        // }
+        function chargeRadio(obj, enableId, disableId){
+            document.getElementById(enableId).disabled = false;
+            document.getElementById(disableId).disabled = true;
+        }
+    </script>
+</head>
+<body>
+
+<div class="modal-content">
+          <div class="row modal-header">
+              <div class="container-fluid">
+                  <div class="col-lg-12 col-md-12 col-sm-12 col-12">
+                      <div class="row">
+                          <div class="col-lg-6 col-md-6 col-sm-6 col-6">
+                              <span class="modal-title" th:text="#{main-header}"></span>
+                              &nbsp;&nbsp;
+                              <!-- <span class="modal-title" th:text="${title}"></span> -->
+
+                              <a href="/notebook" style="text-decoration: none; margin-left: 10px">
+                                  <span class="modal-title" th:text="#{board}"></span>
+                              </a>
+                          </div>
+                          <div class="col-lg-6 col-md-6 col-sm-6 col-6" style="text-align:right;">
+                              <a class="en" style="color:red;
+                            text-decoration: none"
+                                 th:text="#{eng-button}"
+                                 href="/?localeData=en"/>
+                              <span style="color: white">&nbsp;/&nbsp;</span>
+                              <a class="ch" style="color:red;
+                             text-decoration: none"
+                                 th:text="#{china-button}"
+                                 href="/?localeData=zh_CN"/>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+
+
+    <!-- Modal body -->
+    <div id="content">
+        <div class="left-menu">
+            <img src="images/akmain.jpg"></img>
+            <p th:text="#{group-name}"></p>
+            <p th:text="#{about-system}"></p>
+        </div>
+
+        <div class="rigth-menu">
+            <form action="#">
+                <ul id="datas">
+                   <!-- <div th:if="${#strings.isEmpty(username)}">
+                        <li class="item">
+                            <label  style="margin-right:1em;" th:text="#{user-name}"> </label><span class="required">*</span>
+                            <input id="real-name" type="text" name="real_name" />
+                        </li>
+                        <span id="name-error" class="text-danger" style="margin-left: 5em"></span>
+                    </div>-->
+
+<!--                    <li class="item">-->
+<!--                        <label th:text="#{phone}"></label><span class="required">*</span>-->
+<!--                        <input id="mobile" type="text" name="mobile" />-->
+<!--                    </li>-->
+                    <li class="second" th:text="#{select-title}">
+                    </li>
+                    <li class="item">
+                        <input type="radio" name="charge" value="1" onchange="chargeRadio(this, 'amount1', 'amount2')">
+                        <span>上分/充值</span>
+                        <input type="text" name="amount1" id="amount1" value="0" disabled/>
+                    </li>
+
+                    <li class="item">
+                        <input type="radio" name="charge" value="2" onchange="chargeRadio(this, 'amount2', 'amount1')">
+                        <span>下分/提现</span>
+                        <input type="text" name="amount2" id="amount2" value="0" disabled/>
+                    </li>
+                    <li th:each="question : ${questions}" class="item">
+                        <span th:if="${question.getQuestion_type() == 'text' && question.getWithtext() == 1}" th:text="${question.getForm_label()}"> </span>
+                        <input th:type="${question.getQuestion_type()}"
+                               th:name="${question.getForm_name()}"
+                               th:value="${question.getForm_value()}"
+                               th:required="${#strings.equals('1',question.getRequired())}">
+                        <span th:if="${question.getQuestion_type() != 'text' && question.getWithtext() == 1}" th:text="${question.getForm_label()}"> </span>
+                    </li>
+                </ul>
+                <footer id="footer">
+                    <button type="button" id="start" class="start" data-dismiss="modal" th:text="#{start-chat}"/>
+                </footer>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

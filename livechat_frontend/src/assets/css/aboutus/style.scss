@@ -1,0 +1,53 @@
+@import '../main/header';
+#main-body{
+    background: #000;
+}
+#aboutus{
+     background: #000;
+     padding-top: 155px;
+    .banner-about{
+        width:1000px;
+        height:331px;
+        margin:0 auto;
+        background: url("/src/assets/images/aboutus/about_banner.webp") 0% no-repeat;
+    }
+
+}
+#abouttab{
+    background: #000;
+    width:1000px;
+    margin:0 auto;
+    margin-top:40px;
+    margin-bottom:40px;
+    .nav-pills .nav-link.active, .nav-pills .show>.nav-link{
+        background-color: transparent;
+        color:#fcff02;
+
+    }
+    .nav-pills .nav-link{
+        color:#fff;
+    }
+    .about-text{
+        h5{
+            font-weight: 700;
+        }
+        p{
+            // line-height:9px;
+            font-size:12px;
+        }
+
+
+    }
+}
+.about-arrow{
+    // padding: 10px;
+    // background: #fff;
+    // border-radius: 20px;
+    // color: #000000;
+    // width: 35px;
+    // height: 35px;
+    // display: inline-block;
+    margin-left: 71px;
+}
+
+@import '../main/footer';

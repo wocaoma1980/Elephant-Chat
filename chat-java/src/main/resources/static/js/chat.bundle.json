@@ -1,0 +1,64 @@
+{
+  "nested": {
+    "chat": {
+      "nested": {
+        "v1": {
+          "nested": {
+            "ChatMessage": {
+              "fields": {
+                "uid": {
+                  "type": "string",
+                  "id": 1
+                },
+                "toUid": {
+                  "type": "string",
+                  "id": 2
+                },
+                "content": {
+                  "type": "string",
+                  "id": 3
+                },
+                "receive": {
+                  "type": "int32",
+                  "id": 4
+                },
+                "type": {
+                  "type": "string",
+                  "id": 5
+                },
+                "chatTime": {
+                  "type": "google.protobuf.Timestamp",
+                  "id": 6
+                },
+                "channelId": {
+                  "type": "string",
+                  "id": 7
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "google": {
+      "nested": {
+        "protobuf": {
+          "nested": {
+            "Timestamp": {
+              "fields": {
+                "seconds": {
+                  "type": "int64",
+                  "id": 1
+                },
+                "nanos": {
+                  "type": "int32",
+                  "id": 2
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

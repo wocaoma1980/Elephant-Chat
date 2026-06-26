@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <title>System Management</title>
+    <!-- Core theme CSS (includes Bootstrap)-->
+    <link href="css/styles.css" rel="stylesheet" />
+    <style>
+      #sidebar-wrapper .sidebar-heading {
+        padding: 0.875rem 1.25rem !important;
+        font-size: 1.2rem !important;
+      }
+
+      #sidebar-wrapper {
+        min-width: 12% !important;
+      }
+
+    .list-group-item {
+      position: relative;
+      display: block;
+      padding: 0.5rem 1rem;
+      color: #212529;
+      text-decoration: none;
+      background-color: #fff;
+      border: none!important;
+    }
+
+    .border-end {
+      border-right: none!important;
+    }
+	textarea {
+	     width: 300px; /* Fixed width */
+	     padding: 10px;
+	     font-size: 16px;
+	     resize: none; /* Disable manual resizing */
+	     overflow: hidden; /* Hide the scrollbar */
+	}
+
+  </style>
+</head>
+<body>
+<div class="d-flex" id="wrapper">
+  <!-- Sidebar-->
+  <div class="border-end bg-white" id="sidebar-wrapper">
+    <div class="sidebar-heading border-bottom bg-light">在线客服系统 华龙客服   </div>
+    <div class="list-group list-group-flush">
+		<a
+		            class="list-group-item list-group-item-action list-group-item-light p-3 active"
+		            href="/quickreply_view/list"  th:text="${quickreplyname}"
+		         
+		            ></a
+		          >
+		          
+		<!--          <a-->
+		<!--            class="list-group-item list-group-item-action list-group-item-light p-3"-->
+		<!--            href="/questions/list" -->
+		<!--            >问题</a-->
+		<!--          >-->
+		          <a
+		            class="list-group-item list-group-item-action list-group-item-light p-3"
+		            href="/user/list"  th:text="${qrusername}"
+		            ></a
+		          >
+		          <a
+		            class="list-group-item list-group-item-action list-group-item-light p-3"
+		            href="/system-title" th:text="${systemtitle}"
+		            ></a
+		          >
+		         
+		<!--          <a-->
+		<!--            class="list-group-item list-group-item-action list-group-item-light p-3"-->
+		<!--            href="/customers" -->
+		<!--            >分配客服</a-->
+		<!--          >-->
+		          <a
+		            class="list-group-item list-group-item-action list-group-item-light p-3"
+		            href="/records"  th:text="${record}"
+		            ></a
+		          
+		          >
+		          <a class="list-group-item list-group-item-action list-group-item-light p-3 "
+					  href="/manager/welcomepage" th:text="${welcomemessage}"></a>
+		
+		          <form th:action="@{/logout}" method="post">
+		            <input
+		              class="list-group-item list-group-item-action list-group-item-light p-3"
+		              type="submit"
+		              th:value="${logout}"
+		            />
+		          </form>
+    </div>
+  </div>
+  <!-- Page content wrapper-->
+<!--  <div id="page-content-wrapper">-->
+    <!-- Page content-->
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 col-md-3 col-sm-3 col-3">
+
+     
+          <div class="col-lg-6 col-md-6 col-sm-6 col-6">
+            <form
+              action="#"
+              th:action="@{/quickreply_view/save}"
+              th:object="${quickreply}"
+              method="post"
+            >
+              <div align="left">
+                <label class="col-form-label" style="margin-bottom: 2px"
+                  >编辑内容</label
+                >
+                <input type="hidden" th:field="*{qid}" />
+                <textarea
+                  id = "message"
+                  th:field="*{content}"
+                  
+                  placeholder="编辑内容"
+                  required
+                />
+              </div>
+              <button
+                type="submit"
+                class="btn btn-primary"
+                style="float: right; margin-top: 15px"
+              >
+                确定
+              </button>
+            </form>
+          </div>
+          <div class="col-lg-3 col-md-3 col-sm-3 col-3"></div>
+        </div>
+      </div>
+      <!--  </div>-->
+    </div>
+    <!-- Bootstrap core JS-->
+    <!--<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>-->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"
+    />
+    <script
+      type="text/javascript"
+      th:src="@{/webjars/bootstrap/js/bootstrap.min.js}"
+    >
+	
+	</script>
+    <!-- Core theme JS-->
+    <script src="js/scripts.js">
+		
+	</script>
+	<script th:inline="javascript">
+		const textarea = document.getElementById('message');
+					
+					  textarea.addEventListener('input', function() {
+					    // Reset the height so that it calculates the correct new height
+					    this.style.height = 'auto';
+					    // Set the new height based on the scroll height (content height)
+					    this.style.height = this.scrollHeight + 'px';
+					  });
+	</script>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+@import '../main/header';
+.activity-main{
+    background:#000;
+}
+#activity{
+    background:#000;
+    width:1000px;
+    margin:0px auto;
+   
+
+    .activity-body{
+        width: 100%;
+        display: flex;
+        flex-flow: wrap;
+        margin-left: -20px;
+        margin-top: 30px;
+
+         .activity-main{
+            width:100%;
+           
+         }
+         .activity-mainone{
+            width:50%;
+            float: left;
+         }
+         .activity-maintwo{
+            width:50%;
+            float: left;
+         }
+        
+        .activity-content{
+            // width: calc(50% - 40px);
+            border-radius: 20px;
+            margin: 0 20px 20px auto;
+            overflow: hidden;
+            .activity-fit{
+                position: relative;
+                object-fit: contain;
+                height: 310px;
+                img{
+                    width: 100%;
+                }
+                .activity-info{
+                    background:#fff!important;
+                    position: absolute;
+                    bottom: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 60px;
+                    justify-content: space-between;
+                    display: flex;
+                    color: #ff8839;
+                    font-size: 16px;
+                    align-items: center;
+                    padding: 0 20px;
+                    border: 0;
+                }
+            }
+        }
+        
+    }
+    
+   
+   
+    .nav-tabs .nav-link{
+        background:#1b2668;
+        margin-right: 6px;
+        color:#fff;
+        font-size:13px;
+
+    }
+    
+    .nav-tabs {
+        border-bottom: 3px solid #3d53cd;
+    }
+    .nav-tabs .nav-item.show .nav-link, .nav-tabs .nav-link.active{
+        border-color: transparent;
+        background:#3d53cd;
+    }
+
+
+
+  
+
+   
+}
+
+@import '../main/footer';

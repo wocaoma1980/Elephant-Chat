@@ -1,0 +1,13 @@
+# Runtime logs (locked or special on Windows; never needed in the image)
+logs/
+**/logs/
+*.log
+*.log.*
+
+.git/
+.gitignore
+.vscode/
+.idea/
+
+.env
+.env.*

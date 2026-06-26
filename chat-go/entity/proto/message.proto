@@ -1,0 +1,14 @@
+syntax = "proto3";
+package entity;
+option go_package = "/;entity";
+import "buf/validate/validate.proto";
+
+message ChatDTOProto {
+    optional string touid = 1;
+    optional string content = 2;
+    optional int32 receive = 3;
+    optional string uid = 4;
+    optional string type = 5;
+    optional string
+}
+

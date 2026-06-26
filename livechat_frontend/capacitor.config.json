@@ -1,0 +1,17 @@
+{
+  "appId": "com.akblack.app",
+  "appName": "华龙娱乐",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "bundledWebRuntime": false,
+  "plugins": {
+    "Browser": {
+      "launchMode": "singleTask"
+    },
+    "StatusBar": {
+      "backgroundColor": "#ffffff"
+    }
+  }
+}

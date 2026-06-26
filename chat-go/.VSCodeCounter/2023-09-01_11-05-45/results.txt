@@ -1,0 +1,120 @@
+Date : 2023-09-01 11:05:45
+Directory : /home/projects/kline_apigateway
+Total : 76 files,  7861 codes, 653 comments, 821 blanks, all 9335 lines
+
+Languages
++------------------+------------+------------+------------+------------+------------+
+| language         | files      | code       | comment    | blank      | total      |
++------------------+------------+------------+------------+------------+------------+
+| Go               |         47 |      6,837 |        646 |        723 |      8,206 |
+| HTML             |          4 |        324 |          0 |         27 |        351 |
+| Protocol Buffers |         20 |        280 |          0 |         65 |        345 |
+| Go Checksum File |          1 |        246 |          0 |          1 |        247 |
+| JSON             |          2 |         98 |          0 |          0 |         98 |
+| Go Module File   |          1 |         70 |          0 |          5 |         75 |
+| Properties       |          1 |          6 |          7 |          0 |         13 |
++------------------+------------+------------+------------+------------+------------+
+
+Directories
++-----------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| path                                                                  | files      | code       | comment    | blank      | total      |
++-----------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| .                                                                     |         76 |      7,861 |        653 |        821 |      9,335 |
+| . (Files)                                                             |          4 |        346 |         36 |         12 |        394 |
+| db                                                                    |          2 |        103 |         29 |         14 |        146 |
+| handler                                                               |         11 |      2,617 |        326 |         97 |      3,040 |
+| message                                                               |          1 |         41 |          5 |          5 |         51 |
+| middleware                                                            |          2 |         71 |          4 |          9 |         84 |
+| resources                                                             |          2 |         98 |          0 |          0 |         98 |
+| routers                                                               |          1 |         52 |          9 |         10 |         71 |
+| server                                                                |          2 |         75 |         11 |         15 |        101 |
+| server/producers                                                      |          1 |         21 |          6 |          6 |         33 |
+| server/websocket                                                      |          1 |         54 |          5 |          9 |         68 |
+| service                                                               |          2 |        178 |         18 |         25 |        221 |
+| spec                                                                  |         36 |      3,548 |        136 |        525 |      4,209 |
+| utility                                                               |          9 |        408 |         79 |         82 |        569 |
+| views                                                                 |          4 |        324 |          0 |         27 |        351 |
++-----------------------------------------------------------------------+------------+------------+------------+------------+------------+
+
+Files
++-----------------------------------------------------------------------+------------------+------------+------------+------------+------------+
+| filename                                                              | language         | code       | comment    | blank      | total      |
++-----------------------------------------------------------------------+------------------+------------+------------+------------+------------+
+| /home/projects/kline_apigateway/.env                                  | Properties       |          6 |          7 |          0 |         13 |
+| /home/projects/kline_apigateway/db/redis.go                           | Go               |         30 |          1 |          5 |         36 |
+| /home/projects/kline_apigateway/db/rocketmq.go                        | Go               |         73 |         28 |          9 |        110 |
+| /home/projects/kline_apigateway/go.mod                                | Go Module File   |         70 |          0 |          5 |         75 |
+| /home/projects/kline_apigateway/go.sum                                | Go Checksum File |        246 |          0 |          1 |        247 |
+| /home/projects/kline_apigateway/handler/chat.go                       | Go               |        305 |         42 |         10 |        357 |
+| /home/projects/kline_apigateway/handler/chatinputcheck.go             | Go               |        117 |         16 |          5 |        138 |
+| /home/projects/kline_apigateway/handler/friend.go                     | Go               |        386 |         32 |         12 |        430 |
+| /home/projects/kline_apigateway/handler/friendinputcheck.go           | Go               |         38 |          9 |          4 |         51 |
+| /home/projects/kline_apigateway/handler/global.go                     | Go               |         28 |          1 |          2 |         31 |
+| /home/projects/kline_apigateway/handler/group.go                      | Go               |        589 |         71 |         12 |        672 |
+| /home/projects/kline_apigateway/handler/groupinputcheck.go            | Go               |         80 |         11 |          8 |         99 |
+| /home/projects/kline_apigateway/handler/inputcheck.go                 | Go               |        330 |         24 |         13 |        367 |
+| /home/projects/kline_apigateway/handler/notification.go               | Go               |         63 |         10 |          6 |         79 |
+| /home/projects/kline_apigateway/handler/tokenandidcheck.go            | Go               |         20 |          7 |          5 |         32 |
+| /home/projects/kline_apigateway/handler/user.go                       | Go               |        661 |        103 |         20 |        784 |
+| /home/projects/kline_apigateway/main.go                               | Go               |         24 |         29 |          6 |         59 |
+| /home/projects/kline_apigateway/message/message.go                    | Go               |         41 |          5 |          5 |         51 |
+| /home/projects/kline_apigateway/middleware/404Handler.go              | Go               |         25 |          1 |          4 |         30 |
+| /home/projects/kline_apigateway/middleware/authMiddleware.go          | Go               |         46 |          3 |          5 |         54 |
+| /home/projects/kline_apigateway/resources/en.json                     | JSON             |         49 |          0 |          0 |         49 |
+| /home/projects/kline_apigateway/resources/zh.json                     | JSON             |         49 |          0 |          0 |         49 |
+| /home/projects/kline_apigateway/routers/routers.go                    | Go               |         52 |          9 |         10 |         71 |
+| /home/projects/kline_apigateway/server/producers/producer.go          | Go               |         21 |          6 |          6 |         33 |
+| /home/projects/kline_apigateway/server/websocket/websocket.go         | Go               |         54 |          5 |          9 |         68 |
+| /home/projects/kline_apigateway/service/rocketservice.go              | Go               |         39 |          8 |          7 |         54 |
+| /home/projects/kline_apigateway/service/userservice.go                | Go               |        139 |         10 |         18 |        167 |
+| /home/projects/kline_apigateway/spec/addmemberintogrouprequest.pb.go  | Go               |        127 |          8 |         19 |        154 |
+| /home/projects/kline_apigateway/spec/addmemberintogrouprequest.proto  | Protocol Buffers |          6 |          0 |          3 |          9 |
+| /home/projects/kline_apigateway/spec/chat.proto                       | Protocol Buffers |         26 |          0 |          4 |         30 |
+| /home/projects/kline_apigateway/spec/chatroom.proto                   | Protocol Buffers |          9 |          0 |          3 |         12 |
+| /home/projects/kline_apigateway/spec/creategrouprequest.pb.go         | Go               |        135 |          8 |         20 |        163 |
+| /home/projects/kline_apigateway/spec/creategrouprequest.proto         | Protocol Buffers |          7 |          0 |          3 |         10 |
+| /home/projects/kline_apigateway/spec/createupdateprofilerequest.pb.go | Go               |        206 |          8 |         28 |        242 |
+| /home/projects/kline_apigateway/spec/createupdateprofilerequest.proto | Protocol Buffers |         15 |          0 |          3 |         18 |
+| /home/projects/kline_apigateway/spec/deletegrouprequest.pb.go         | Go               |        118 |          8 |         18 |        144 |
+| /home/projects/kline_apigateway/spec/deletegrouprequest.proto         | Protocol Buffers |          5 |          0 |          3 |          8 |
+| /home/projects/kline_apigateway/spec/getgroupinfo.pb.go               | Go               |        118 |          8 |         18 |        144 |
+| /home/projects/kline_apigateway/spec/getgroupinfo.proto               | Protocol Buffers |          5 |          0 |          3 |          8 |
+| /home/projects/kline_apigateway/spec/inputcheckerror.pb.go            | Go               |        182 |          9 |         27 |        218 |
+| /home/projects/kline_apigateway/spec/inputcheckerror.proto            | Protocol Buffers |          9 |          0 |          4 |         13 |
+| /home/projects/kline_apigateway/spec/joinorleavegroup.pb.go           | Go               |        127 |          8 |         19 |        154 |
+| /home/projects/kline_apigateway/spec/joinorleavegroup.proto           | Protocol Buffers |          6 |          0 |          1 |          7 |
+| /home/projects/kline_apigateway/spec/loginregisterrequest.pb.go       | Go               |        188 |          8 |         26 |        222 |
+| /home/projects/kline_apigateway/spec/loginregisterrequest.proto       | Protocol Buffers |         13 |          0 |          3 |         16 |
+| /home/projects/kline_apigateway/spec/makefriendrequest.pb.go          | Go               |        136 |          8 |         20 |        164 |
+| /home/projects/kline_apigateway/spec/makefriendrequest.proto          | Protocol Buffers |          7 |          0 |          2 |          9 |
+| /home/projects/kline_apigateway/spec/message.pb.go                    | Go               |        278 |          9 |         38 |        325 |
+| /home/projects/kline_apigateway/spec/message.proto                    | Protocol Buffers |         20 |          0 |          2 |         22 |
+| /home/projects/kline_apigateway/spec/person.proto                     | Protocol Buffers |         17 |          0 |          7 |         24 |
+| /home/projects/kline_apigateway/spec/post.proto                       | Protocol Buffers |         16 |          0 |          2 |         18 |
+| /home/projects/kline_apigateway/spec/removegroupmember.pb.go          | Go               |        126 |          8 |         19 |        153 |
+| /home/projects/kline_apigateway/spec/removegroupmember.proto          | Protocol Buffers |          6 |          0 |          3 |          9 |
+| /home/projects/kline_apigateway/spec/response.pb.go                   | Go               |        186 |          8 |         26 |        220 |
+| /home/projects/kline_apigateway/spec/response.proto                   | Protocol Buffers |         13 |          0 |          1 |         14 |
+| /home/projects/kline_apigateway/spec/rocketmqmessage.pb.go            | Go               |        224 |          8 |         30 |        262 |
+| /home/projects/kline_apigateway/spec/rocketmqmessage.proto            | Protocol Buffers |         17 |          0 |          3 |         20 |
+| /home/projects/kline_apigateway/spec/setgroupforbidden.pb.go          | Go               |        128 |          8 |         19 |        155 |
+| /home/projects/kline_apigateway/spec/setgroupforbidden.proto          | Protocol Buffers |          6 |          0 |          3 |          9 |
+| /home/projects/kline_apigateway/spec/setgroupname.pb.go               | Go               |        126 |          8 |         19 |        153 |
+| /home/projects/kline_apigateway/spec/setgroupname.proto               | Protocol Buffers |          6 |          0 |          3 |          9 |
+| /home/projects/kline_apigateway/spec/user.pb.go                       | Go               |        863 |         14 |        114 |        991 |
+| /home/projects/kline_apigateway/spec/user.proto                       | Protocol Buffers |         71 |          0 |          9 |         80 |
+| /home/projects/kline_apigateway/utility/aes256.go                     | Go               |         59 |          2 |         17 |         78 |
+| /home/projects/kline_apigateway/utility/authenticationutil.go         | Go               |         31 |          3 |          7 |         41 |
+| /home/projects/kline_apigateway/utility/datetimeutil.go               | Go               |         20 |          2 |          5 |         27 |
+| /home/projects/kline_apigateway/utility/fileutil.go                   | Go               |         41 |         21 |          5 |         67 |
+| /home/projects/kline_apigateway/utility/i18n.go                       | Go               |         24 |          3 |          7 |         34 |
+| /home/projects/kline_apigateway/utility/inputcheckutil.go             | Go               |        120 |         35 |         18 |        173 |
+| /home/projects/kline_apigateway/utility/md5hashing.go                 | Go               |         26 |          0 |          6 |         32 |
+| /home/projects/kline_apigateway/utility/passwordutil.go               | Go               |         60 |         11 |         11 |         82 |
+| /home/projects/kline_apigateway/utility/requestWriter.go              | Go               |         27 |          2 |          6 |         35 |
+| /home/projects/kline_apigateway/views/chat.html                       | HTML             |         53 |          0 |          3 |         56 |
+| /home/projects/kline_apigateway/views/login.html                      | HTML             |         99 |          0 |          9 |        108 |
+| /home/projects/kline_apigateway/views/logintest.html                  | HTML             |         73 |          0 |          6 |         79 |
+| /home/projects/kline_apigateway/views/register.html                   | HTML             |         99 |          0 |          9 |        108 |
+| Total                                                                 |                  |      7,861 |        653 |        821 |      9,335 |
++-----------------------------------------------------------------------+------------------+------------+------------+------------+------------+

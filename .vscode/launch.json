@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Spring Boot (debug) — dev + Docker deps",
+      "request": "launch",
+      "mainClass": "com.dv16888.www.DemoApplication",
+      "projectName": "chat",
+      "cwd": "${workspaceFolder}/chat-java",
+      "envFile": "${workspaceFolder}/deploy/env/.vscode-spring-launch.dev.env",
+      "preLaunchTask": "deploy: export VS Code Spring env (dev)"
+    },
+    {
+      "type": "java",
+      "name": "Spring Boot (debug) — qa + Docker deps",
+      "request": "launch",
+      "mainClass": "com.dv16888.www.DemoApplication",
+      "projectName": "chat",
+      "cwd": "${workspaceFolder}/chat-java",
+      "envFile": "${workspaceFolder}/deploy/env/.vscode-spring-launch.qa.env",
+      "preLaunchTask": "deploy: export VS Code Spring env (qa)"
+    },
+    {
+      "type": "java",
+      "name": "Spring Boot (debug) — prod + Docker deps",
+      "request": "launch",
+      "mainClass": "com.dv16888.www.DemoApplication",
+      "projectName": "chat",
+      "cwd": "${workspaceFolder}/chat-java",
+      "envFile": "${workspaceFolder}/deploy/env/.vscode-spring-launch.prod.env",
+      "preLaunchTask": "deploy: export VS Code Spring env (prod)"
+    }
+  ]
+}

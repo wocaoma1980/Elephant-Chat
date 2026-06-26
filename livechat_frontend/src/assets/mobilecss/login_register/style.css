@@ -1,0 +1,115 @@
+.mobileLogin {
+  background-color: #000;
+}
+.mobileLogin ul, .mobileLogin li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mobileLogin a {
+  color: #ccccce;
+  text-decoration: none;
+}
+.mobileLogin #header, .mobileLogin #logo, .mobileLogin #tab-navigator, .mobileLogin #main-content, .mobileLogin #footer {
+  width: 100%;
+}
+.mobileLogin #header {
+  height: 42px;
+  line-height: 42px;
+  border-bottom: 1px solid #d6d5d2;
+  text-align: center;
+}
+.mobileLogin #header .back {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3rem;
+  height: 3rem;
+  background: url("/src/assets/mobile_images/btn_back.webp") 50% 50% no-repeat;
+  background-size: 0.625rem 1.125rem;
+}
+.mobileLogin #logo {
+  margin-top: 3rem;
+  text-align: center;
+}
+.mobileLogin #tab-navigator ul {
+  width: 80%;
+  margin: 1rem auto;
+  display: flex;
+}
+.mobileLogin #tab-navigator ul li {
+  width: 50%;
+  text-align: center;
+}
+.mobileLogin #tab-navigator ul li.active {
+  color: #ffe400;
+}
+.mobileLogin #form-data {
+  width: 80%;
+  margin: 0 auto;
+}
+.mobileLogin #form-data #login-frame, .mobileLogin #form-data #registration-frame {
+  width: 100%;
+  padding: 1rem;
+  left: 0;
+  top: 0;
+  border: 1px solid #fdcc03;
+  border-radius: 6px;
+  background: #131313;
+  display: none;
+}
+.mobileLogin #form-data #login-frame input, .mobileLogin #form-data #registration-frame input {
+  border: 1px solid #ccccce;
+  border-radius: 8px;
+  color: #ececf3;
+  background-color: #0e0e0e;
+  padding-left: 1.5rem;
+}
+.mobileLogin #form-data #login-frame .mb-3.username, .mobileLogin #form-data #registration-frame .mb-3.username {
+  position: relative;
+}
+.mobileLogin #form-data #login-frame .mb-3.username::before, .mobileLogin #form-data #registration-frame .mb-3.username::before {
+  position: absolute;
+  left: 5px;
+  top: 12px;
+  content: "";
+  vertical-align: middle;
+  background: url("/src/assets/mobile_images/icon_account.webp") 0 0 no-repeat;
+  width: 16px;
+  height: 16px;
+  background-size: cover;
+}
+.mobileLogin #form-data #login-frame .mb-3.password, .mobileLogin #form-data #login-frame .mb-3.validated, .mobileLogin #form-data #registration-frame .mb-3.password, .mobileLogin #form-data #registration-frame .mb-3.validated {
+  position: relative;
+}
+.mobileLogin #form-data #login-frame .mb-3.password::before, .mobileLogin #form-data #login-frame .mb-3.validated::before, .mobileLogin #form-data #registration-frame .mb-3.password::before, .mobileLogin #form-data #registration-frame .mb-3.validated::before {
+  position: absolute;
+  left: 5px;
+  top: 12px;
+  content: "";
+  vertical-align: middle;
+  background: url("/src/assets/mobile_images/icon_password.webp") 0 0 no-repeat;
+  width: 16px;
+  height: 16px;
+  background-size: cover;
+}
+.mobileLogin #form-data #login-frame.active, .mobileLogin #form-data #registration-frame.active {
+  display: block !important;
+}
+.mobileLogin #form-data #login-frame p {
+  text-align: right;
+}
+.mobileLogin #form-data #login-frame p a {
+  color: red;
+  text-decoration: underline;
+}
+.mobileLogin .yellow-btn {
+  width: 100%;
+  height: 2rem;
+  line-height: 2rem;
+  color: #0e0e0e;
+  background: #ffe400;
+  background: linear-gradient(#ffe400, #ffba00);
+  border-radius: 5px;
+  border: none;
+}/*# sourceMappingURL=style.css.map */

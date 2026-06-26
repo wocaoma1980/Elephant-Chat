@@ -1,0 +1,24 @@
+{
+  "nested": {
+    "chat": {
+      "nested": {
+        "v1": {
+          "nested": {
+            "ChatMessage": {
+              "fields": {
+                "payload": {
+                  "type": "string",
+                  "id": 1
+                },
+                "payloadsocket": {
+                  "type": "string",
+                  "id": 2
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

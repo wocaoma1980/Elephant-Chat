@@ -1,0 +1,34 @@
+# compose_nginx.yml (or wherever you run nginx)
+services:
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"           # uncomment when you add certs
+    environment:
+      UI_DOMAIN: "${UI_DOMAIN}"
+      CHAT_DOMAIN: "${CHAT_DOMAIN}"
+      CHATCS_DOMAIN: "${CHATCS_DOMAIN}"
+      API_DOMAIN: "${API_DOMAIN}"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/templates:/etc/nginx/templates:ro
+      - ./persist/nginx/cache:/var/cache/nginx/cache  
+      - ../livechat_frontend/dist:/home/livechat_frontend/dist:ro
+      # mount certs; pick ONE style and match your vhost paths:
+      # A) Let’s Encrypt:
+      # - /etc/letsencrypt:/etc/letsencrypt:ro
+      # B) Local ssl folder under vhost:
+      # - /etc/letsencrypt:/etc/letsencrypt:ro
+     
+      # static sites (example)
+      # - ./livechat_frontend/dist:/var/www/ui:ro
+      # certs (example)
+      # - /etc/letsencrypt:/etc/letsencrypt:ro
+    restart: unless-stopped
+    networks: [backend]
+
+networks:
+  backend:
+    external: true
+    name: docker_backend

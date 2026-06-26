@@ -1,0 +1,13 @@
+syntax = "proto3";
+package chat.v1;
+import "google/protobuf/timestamp.proto";
+
+message ChatMessage {
+  string uid        = 1; // sender
+  string to_uid     = 2; // was JSON: touid  (e.g. "channel:cusId")
+  string message_id = 3; // was JSON: content (json.messageid)
+  int32  receive    = 4; // was JSON: receive (0/1)
+  string type       = 5; // was JSON: type
+  google.protobuf.Timestamp chat_time = 6; // was JSON: chattime
+  string channel_id = 7; // was JSON: channelId (e.g. "channel:channelId")
+}

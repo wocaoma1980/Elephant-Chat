@@ -1,0 +1,177 @@
+footer{
+    background-color: #000;
+    padding: 2% 3% 0 3%;
+    border-top: 0.3px solid gray;
+    h5{
+        color: #fff;
+    }
+    ul{
+        li{
+            a{
+                text-decoration: none;
+                color: #ADADAD;
+                &:hover{
+                    color: #fff;
+                }
+            }
+        }
+    }
+    .footer-top{
+        .service-list{
+            position: relative;
+            margin: 0 0 19px 13px;
+            .service-item{
+                border: 2px solid transparent;
+                border-radius: 21px;
+                width: 0;
+                height: 40px;
+                overflow: hidden;
+                transition: all .3s ease-in-out;
+                &.item1{
+                    &:hover{
+                        width: 200px;
+                        border-color: #FC0;
+                        padding-left: 38px;
+                        background: #000;
+
+                    }
+                    .icon{
+                        background: url("/src/assets/images/homepage/footer/ph_icon.webp") 50% 0 no-repeat;
+
+                    }
+                }
+                &.item2{
+                    &:hover{
+                        width: 220px;
+                        border-color: #FC0;
+                        padding-left: 38px;
+                        background: #000;
+
+                    }
+                    .icon{
+                        background: url("/src/assets/images/homepage/footer/mail_icon.webp") 50% 0 no-repeat;
+
+                    }
+                }
+                &.item3{
+                    &:hover{
+                        width: 290px;
+                        border-color: #FC0;
+                        padding-left: 38px;
+                        background: #000;
+
+                    }
+                    .icon{
+                        background: url("/src/assets/images/homepage/footer/cus_icon.webp") 50% 0 no-repeat;
+
+                    }
+                    a{
+                        text-decoration: none;
+                        color: #fff;
+                    }
+                }
+
+                .icon{
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 40px;
+                    height: 40px;
+                }
+                &:hover{
+                    .icon {
+                        background-position: 50% 100%;
+                    }
+                }
+                .service-text{
+                    display: block;
+                    line-height: 36px;
+                    text-align: center;
+                    overflow: hidden;
+                    text-decoration: none;
+                    letter-spacing: .3px;
+                    color: #fff;
+                }
+            }
+
+        }
+        .license-list{
+            .license-item{
+
+                p{
+                    color: #fff;
+                }
+                span{
+                    text-transform: uppercase;
+                    color: #ADADAD;
+                    font-size:12px;
+                }
+                &.item1{
+                    .bg-img{
+                        background: url("/src/assets/images/homepage/footer/flower.webp") no-repeat;
+                        width: 90px;
+                        height: 90px;
+                    }
+                }
+
+                &.item2{
+                    .bg-img{
+                        background: url("/src/assets/images/homepage/footer/icon22.webp") no-repeat;
+                        width: 90px;
+                        height: 90px;
+                    }
+                }
+                &.item3{
+                    .bg-img{
+                        background: url("/src/assets/images/homepage/footer/flower.webp") no-repeat;
+                        width: 90px;
+                        height: 90px;
+                    }
+                }
+                .license-text{
+                    text-align:center;
+                    line-height:10px;
+                }
+            }
+        }
+        .text-spacing{
+            line-height:38px;
+        }
+
+
+    }
+    .footer-middle{
+        border-top: 1px solid;
+        border-bottom: 1px solid;
+        .logo-list{
+            height: 37px;
+            width: 58px;
+            &:hover{
+                background-position: 50% 100% !important;
+            }
+            &.logo1{
+                background:url("/src/assets/images/homepage/footer/footer_icon01.webp") 50% 0 no-repeat ;
+                width: 37px;
+            }
+            &.logo2{
+                background:url("/src/assets/images/homepage/footer/footer_icon02.webp") 50% 0 no-repeat ;
+
+            }
+            &.logo3{
+                background:url("/src/assets/images/homepage/footer/footer_icon03.webp") 50% 0 no-repeat ;
+
+            }
+            &.logo4{
+                background:url("/src/assets/images/homepage/footer/footer_icon01.webp") 50% 0 no-repeat ;
+            }
+            &.logo5{
+                background:url("/src/assets/images/homepage/footer/footer_icon02.webp") 50% 0 no-repeat ;
+
+            }
+            &.logo6{
+                background:url("/src/assets/images/homepage/footer/footer_icon03.webp") 50% 0 no-repeat ;
+
+            }
+        }
+    }
+}

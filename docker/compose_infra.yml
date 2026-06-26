@@ -1,0 +1,209 @@
+volumes:
+  mysql-data: 
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: >
+      redis-server
+      --save "" --appendonly no
+      --maxmemory 256mb --maxmemory-policy allkeys-lru
+      --requirepass ${REDIS_PASSWORD:-change-me}
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-change-me}", "PING"]
+      interval: 10s
+      timeout: 2s
+      retries: 5
+    
+    networks: [backend]
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.0
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:-change-me}"
+      MYSQL_DATABASE: "${MYSQL_DATABASE:-chat}"
+      MYSQL_USER: "${MYSQL_USER:-appuser}"
+      MYSQL_PASSWORD: "${MYSQL_PASSWORD:-change-me}"
+    command: --default-authentication-plugin=mysql_native_password
+    volumes:
+      - mysql-data:/var/lib/mysql  
+      - ./chat.sql:/docker-entrypoint-initdb.d/chat.sql
+      
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-p${MYSQL_ROOT_PASSWORD:-change-me}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    
+    networks: [backend]
+    restart: unless-stopped
+
+  cassandra:
+    image: cassandra:4.1
+    ports:
+      - "9042:9042"
+    environment:
+      CASSANDRA_CLUSTER_NAME: "Phase1Cluster"
+      CASSANDRA_START_RPC: "true"
+      CASSANDRA_AUTHENTICATOR: PasswordAuthenticator
+      CASSANDRA_NUM_TOKENS: 16
+      MAX_HEAP_SIZE: 512M
+      HEAP_NEWSIZE: 128M
+    volumes:
+      - ./persist/cassandra/data:/var/lib/cassandra/data
+    # Must match PasswordAuthenticator (same as cassandra-init / Spring CASSANDRA_USER/PASS).
+    # start_period allows first-time boot before failures count against retries.
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh localhost 9042 -u cassandra -p cassandra -e 'SELECT now() FROM system.local;' >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 15s
+      retries: 30
+      start_period: 120s
+    
+    networks: [backend]
+    restart: unless-stopped
+  # NEW: create keyspace chat after Cassandra is healthy
+    
+  # cassandra-init:
+  #   image: cassandra:4.1
+  #   depends_on:
+  #     cassandra:
+  #       condition: service_healthy
+  # # prefer command as an array: explicit sh -c plus one single-line script
+  #   command: ["sh","-c","until cqlsh cassandra 9042 -u cassandra -p cassandra -e \"CREATE KEYSPACE IF NOT EXISTS chat WITH replication = {'class':'SimpleStrategy','replication_factor':1};\" >/dev/null 2>&1; do echo waiting; sleep 3; done; echo 'Keyspace chat ready.'"]
+  #   networks: [backend]
+  #   restart: "no"
+  cassandra-init:
+    image: cassandra:4.1
+    depends_on:
+      cassandra:
+        condition: service_healthy
+    volumes:
+      - ./chat_records.csv:/init/chat_records.csv:ro
+    command:
+      - /bin/sh
+      - -c
+      - |
+        # wait until CQL responds
+        until cqlsh cassandra 9042 -u cassandra -p cassandra -e "SELECT now() FROM system.local;" >/dev/null 2>&1; do
+          sleep 3
+        done
+
+        # keyspace + table (idempotent)
+        cqlsh cassandra 9042 -u cassandra -p cassandra -e "CREATE KEYSPACE IF NOT EXISTS chat WITH replication = {'class':'SimpleStrategy','replication_factor':1};"
+        cqlsh cassandra 9042 -u cassandra -p cassandra -e "CREATE TABLE IF NOT EXISTS chat.chat_records (customerid text, rid timeuuid, chattime timestamp, content blob, csid int, identity_id uuid, ipaddress text, receive tinyint, seen tinyint, type text, PRIMARY KEY ((customerid), rid)) WITH CLUSTERING ORDER BY (rid DESC);"
+
+        # any rows already?
+        if cqlsh cassandra 9042 -u cassandra -p cassandra -e "SELECT * FROM chat.chat_records LIMIT 1;" | grep -q '(1 rows)'; then
+          echo "chat.chat_records already contains data — skipping import."
+        else
+          echo "Importing chat_records.csv (first run)…"
+          cqlsh cassandra 9042 -u cassandra -p cassandra -e "COPY chat.chat_records FROM '/init/chat_records.csv' WITH HEADER=TRUE;"
+        fi
+    networks: [backend]
+    restart: "no"
+
+
+
+
+  rmq-namesrv:
+    image: apache/rocketmq:4.9.7
+    container_name: rmq-namesrv
+    ports:
+      - "9876:9876"
+    command: >
+      sh -c "cd /home/rocketmq/rocketmq-4.9.7 &&
+             export JAVA_OPT_EXT='-Xms512m -Xmx512m -Xmn256m' &&
+             sh bin/mqnamesrv"
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 2 bash -c '</dev/tcp/127.0.0.1/9876' || exit 1"]
+    
+    networks: [backend]
+    restart: unless-stopped
+
+  rmq-broker:
+    image: apache/rocketmq:4.9.7
+    user: "root"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      NAMESRV_ADDR: rmq-namesrv:9876
+    command: ["sh","-c","mkdir -p /home/rocketmq/store /home/rocketmq/rocketmqlogs && chown -R rocketmq:rocketmq /home/rocketmq/store /home/rocketmq/rocketmqlogs && cd /home/rocketmq/rocketmq-4.9.7 && export JAVA_OPT_EXT='-Xms1024m -Xmx1024m -Xmn512m' && su -s /bin/sh -c 'sh bin/mqbroker -n rmq-namesrv:9876 -c conf/broker.conf' rocketmq"]
+    ports:
+      - "10911:10911"
+    volumes:
+      - ./rocketmq/broker.conf:/home/rocketmq/rocketmq-4.9.7/conf/broker.conf:ro
+      - ./persist/rocketmq/store:/home/rocketmq/store
+      - ./persist/rocketmq/logs:/home/rocketmq/rocketmqlogs
+    depends_on: [rmq-namesrv]
+    healthcheck:
+      test: ["CMD-SHELL","timeout 2 bash -c '</dev/tcp/127.0.0.1/10911' || exit 1"]
+    
+    networks: [backend]
+    restart: unless-stopped
+
+  rmq-init:
+    image: apache/rocketmq:4.9.7
+    depends_on:
+      rmq-broker:
+        condition: service_healthy
+    networks: [backend]
+    restart: "no"
+    command: >
+      sh -lc "
+        set -e;
+        cd /home/rocketmq/rocketmq-4.9.7;
+        sleep 3;
+
+        ./bin/mqadmin updateTopic   -n rmq-namesrv:9876 -t chat               -c DefaultCluster;
+        ./bin/mqadmin updateTopic   -n rmq-namesrv:9876 -t chatmessagesocket  -c DefaultCluster;
+        ./bin/mqadmin updateSubGroup -n rmq-namesrv:9876 -g chat-consumer-groups           -c DefaultCluster;
+        ./bin/mqadmin updateSubGroup -n rmq-namesrv:9876 -g chatmsgsocket-consumer-groups  -c DefaultCluster;
+
+        echo 'RocketMQ topics/groups initialized.'"
+
+  minio:
+    image: minio/minio:latest
+    container_name: minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: "${MINIO_ROOT_USER:-minio}"
+      MINIO_ROOT_PASSWORD: "${MINIO_ROOT_PASSWORD:-change-me}"
+    command: server /data --console-address ":9001"
+    volumes:
+      - ./persist/minio/data:/data
+    
+    networks: [backend]
+    restart: unless-stopped
+
+  minio-init:
+    image: minio/mc:latest
+    depends_on:
+      minio:
+        condition: service_started
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        echo "starting init..."
+        mc alias set local http://minio:9000 ${MINIO_ROOT_USER:-minio} ${MINIO_ROOT_PASSWORD:-change-me}
+        mc mb -p local/chat-pics || true
+        mc ls local
+        echo "✅ chat-pics bucket ready"
+    networks: [backend]
+    restart: "no"
+
+
+
+
+
+networks:
+  backend:
+    external: true
+    name: docker_backend
+

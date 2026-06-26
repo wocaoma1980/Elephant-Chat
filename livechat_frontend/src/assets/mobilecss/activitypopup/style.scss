@@ -1,0 +1,114 @@
+#mobileactivitypopup{
+    background:#000;
+    height: 100vh;
+    .modal-header{
+        border-bottom:transparent;
+        background-color: #FDCC03;
+        height: 107px;
+        border-top-left-radius:unset;
+        border-top-right-radius:unset;
+        h5{
+            color:#fff;
+            font-size:16px;
+            text-align: center;
+            margin-left:80px;
+            font-weight:600;
+            margin: 0 auto;
+        }
+    }
+    .modal-content {
+        border:unset;
+    }
+    .popuptopfix{
+        top: 0;
+        right: 0;
+        left: 0;
+        z-index: 50;
+        position: fixed;
+    }
+    
+    
+    .mobileactivity-body{
+        color:#000;
+        font-size:15px;
+        padding:15px;
+
+    }
+    .btn-yellow{
+       width:92%;
+        background:linear-gradient(90deg, rgba(250,245,143,1) 0%, rgba(238,233,120,1) 39%, rgba(229,223,97,1) 100%);
+        height: 40px;
+        border-radius:20px;
+        text-align:center;
+        color:#000;
+        border:1px solid #000;
+        margin:0 auto;
+        font-weight:600;
+        position:absolute;
+        z-index: 9999;
+        top:51px;
+    }
+    .background-white{
+        background-color:#fff;
+        height:34px;
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+        margin-top: -31px;
+        position:relative;
+    }
+    
+    .table td, .table th{
+        span{
+            background-color: #ff0000;
+            color: #000;
+        }
+
+        font-weight: 300;
+        text-align:center;
+      }
+      .activity-text{
+         p{
+            color:#000;
+            font-size:15px;
+         }
+      }
+      .modal-dialog{
+        width:100%;
+        margin:0;
+      }
+    .modal-body{
+       padding:0;
+    }
+    .activity-text{
+        padding-left:20px;
+        padding-right: 20px;
+    }
+    .bottom-popup{
+        background-color: #000;
+        height: 55px;
+        width: 100%;
+        position: fixed;
+        bottom: 0;
+    }
+    .close{
+        font-size:2rem;
+        color:#d5be30;
+        opacity: 1;
+        float:none;
+        margin-left: 180px;
+        margin-top: 10px;
+        text-shadow:none;
+        font-weight:normal;
+    
+
+    }
+    .second-bg-white{
+        background-color:#fff;
+        height:34px;
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+        margin-top: -31px;
+        position:relative;
+    }
+    
+}

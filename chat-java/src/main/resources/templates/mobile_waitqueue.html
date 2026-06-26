@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title th:text="#{main-title}" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://cdn.staticfile.org/jquery/1.10.2/jquery.min.js"></script>
+    <script th:inline="javascript">
+
+              $(function (){
+                  var customerid= [[${customerid}]];
+
+
+                 var msg = $("#message-text");
+                    $("#btn").click(function() {
+                        sendajax('');
+                        
+                        alert("message sent");
+                        var c = $('#message-text').val();
+                        var today = new Date();
+                        var date = today.getFullYear()+'-'+(today.getMonth()+1)+' '+today.getDate();
+
+			               // Current Time
+  			                var time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+  		
+			               // Current Date and Time
+  			               var dateTime = date+' '+time;
+  
+               $('.myself .message').html(c + "<br> <span class = 'time'>"+ dateTime +"</span>");
+                
+                $('#border-box').css('display', 'block');
+                $('#message-text').css('display', 'none');
+                current = $('#current');
+                current.text("0");
+                
+                $('#btn').css('display', 'none')
+                $('#the-count').css('display', 'none')
+                
+                return false;
+         });
+                    function sendajax(message)
+                    {
+            if (msg.val() || message != '') {
+                            sendMessage(message == ''? msg.val() : message, "message");
+                        }
+
+                    }
+                    function sendMessage(message, type) {
+                        $.ajax({
+                            type: "POST",
+                            dataType: "json",
+                            url: '/presend',
+                            contentType: "application/json",
+                            data:JSON.stringify({
+                                "uid": customerid,
+                                "content": message,
+
+                                "type": type,
+                            }),
+                      })
+                   }
+                  if (window["WebSocket"]) {
+                      var socketUrl = [[${socketUrl}]];
+                      conn = new WebSocket(socketUrl.toString());
+                      conn.onclose = function(evt) {
+                          setInactive();
+                      }
+                      // Equivalent to connection on
+                      conn.onopen = function (ev) {
+                          conn.send(
+                              JSON.stringify({
+                                  // The connection succeeds. The user ID is passed to the server
+                                  uid: customerid
+                              })
+                          );
+                      }
+                      conn.onmessage = function(evt) {
+                          var obj = JSON.parse(evt.data);
+                          if(obj.message === "start"){
+                              location.replace("/client?isMobile=true&uid="+customerid+"&touid="+obj.csid)
+                          }else if(obj.message === "kick"){
+                              location.replace("/?url=mobile");
+                          }
+                      }
+                  }
+
+                  // Check Queue
+                  $.ajax({
+                      type: "GET",
+                      dataType: "json",
+                      url: "/checkqueue?customerid="+customerid,
+                      success: function (json) {
+                          if(json.message === "Inactive"){
+                              location.replace("/?url=mobile");
+                          }
+                      },
+                      error: function(XMLHttpRequest, textStatus, errorThrown) {
+                          console.log(textStatus);
+                      }
+                  });
+
+                  function setInactive(){
+                      $.ajax({
+                          type: "GET",
+                          dataType: "json",
+                          url: '/setInactive',
+                          success: function (json) {
+                              console.log("Updated "+json);
+                          },
+                          error: function(XMLHttpRequest, textStatus, errorThrown) {
+                              console.log(textStatus);
+                          }
+                      });
+                  }
+                  $('textarea').keyup(function() {
+
+          var characterCount = $(this).val().length,
+          current = $('#current'),
+          maximum = $('#maximum'),
+          theCount = $('#the-count');
+
+          current.text(characterCount);
+
+
+      /*This isn't entirely necessary, just playin around*/
+          if (characterCount < 70) {
+             current.css('color', '#00ffff');
+             }
+      if (characterCount > 70 && characterCount < 90) {
+      current.css('color', '#6d5555');
+      }
+      if (characterCount > 90 && characterCount < 100) {
+      current.css('color', '#793535');
+      }
+      if (characterCount > 100 && characterCount < 120) {
+      current.css('color', '#841c1c');
+      }
+      if (characterCount > 120 && characterCount < 139) {
+      current.css('color', '#8f0001');
+      }
+
+      if (characterCount >= 140) {
+      maximum.css('color', '#8f0001');
+      current.css('color', '#8f0001');
+      theCount.css('font-weight','bold');
+      } else {
+      maximum.css('color','#666');
+      theCount.css('font-weight','normal');
+      }
+
+
+      });
+              });
+    </script>
+    <style>
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background-color: rgba(0, 0, 0, 0.9);
+        overflow: auto; /* 溢出隐藏， 去掉滚动条 */
+        /*border: 1px #6e5b4d solid;
+            border-radius: 50px;*/
+      }
+
+      .modal-content {
+        width: 100%;
+        height: 100%;
+      }
+
+      .modal-header {
+        border-bottom: 1px #6e5b4d solid;
+        height: 2.5rem;
+        padding-top: 10px;
+        background-color: black;
+      }
+
+      .modal-title {
+        text-align: center;
+        color: #ffd478;
+        font-size: 1.5rem;
+        margin: 0;
+      }
+
+      #content {
+        width: 100%;
+        height: calc(100% - 2.5rem - 10px);
+        display: flex;
+      }
+      #content .container {
+        width: 100%;
+        text-align: center;
+        color: #ffd478;
+        padding-top: 4rem;
+        font-size: 1.3rem;
+      }
+      #content .container img {
+        width: 25%;
+      }
+
+      #content .container ul {
+        /*margin-top: 2rem;*/
+        padding: 0;
+      }
+      #content .container ul li {
+        margin-top: 0.5rem;
+        list-style-type: none;
+        color: white;
+        font-size: 1.2rem;
+      }
+     .wrapper {
+       max-width: 75%;
+       margin: auto;
+      
+   }
+    #message-text{
+      margin-top: 50px;
+      width: 80%;
+      height: 150px;
+      border-radius: 5px;
+      outline: 1px solid #ffd478;
+   }
+   #the-count {
+      
+      padding: 0.1rem 0 0 0;
+      font-size: 0.875rem;
+      color: #00ffff;
+      width: 80%;
+      text-align: right;
+      margin: 0 auto;
+   }
+   #btn{
+      text-align: right;
+      background: none;
+      border: none;
+      border-radius: 17px;
+      padding: 0;
+      margin: 0;
+   }
+   #border-box{
+	  display: none;
+	  margin-top: 50px;
+      width: 100%;
+      height: 100%;
+      border-radius: 5px;
+      outline: 1px solid #ffd478;
+   }
+   #btn img{
+	   border-radius: 10px;
+      width: 100% !important;
+   }
+   .submit_cover{
+	   width: 80%;
+	   text-align: right;
+	  
+      margin: 0 auto;
+      margin-top: 15px;
+   }
+   .message {
+    
+    border: 1px #302417 solid;
+    border-radius: 10px;
+    background-color: #302417;
+    padding: .3rem 2.5rem .3rem .6rem;
+    float: right;
+    background-image: url(../images/customer.png);
+    background-position: right;
+    background-repeat: no-repeat;
+    margin-top: 30px;
+    width: 75%;
+    word-wrap: break-word;
+    font-size: small;
+    
+    
+    }
+    .myself {
+    text-align: right;
+    color: #ffd478;
+    clear: both;
+    }
+    .customer-service .message {
+    display: block;
+    border: 1px #2f2620 solid;
+    border-radius: 10px;
+    background-color: #2f2620;
+    padding: .3rem .6rem .3rem 2.5rem;
+    float: left;
+    background-image: url(../images/aksmall.jpg);
+    background-position: left;
+    background-repeat: no-repeat;
+    margin-top: 1em;
+    font-size: small;
+    text-align: start;
+    border-left: 10px;
+    
+}
+    </style>
+  </head>
+  <body>
+    <div class="modal-content">
+      <!-- Modal Header -->
+      <header class="modal-header">
+        <h6 class="modal-title" th:text="#{main-header}" />
+      </header>
+
+      <!-- Modal body -->
+      <div id="content">
+        <div class="container">
+          <img src="images/akmain.jpg" />
+          <p th:text="#{group-name}" />
+          <p th:text="#{about-system}" />
+          <ul>
+            <li class="item checked">
+              <span th:text="#{fore-queue}" />
+              <strong class="required" th:text="${countWaiting}" style = "color: red;";/>
+              <span th:text="#{behind-queue}" />
+            </li>
+
+            <li th:text="#{wait-message}">
+              <!--                    客服坐席忙。请耐心等待......-->
+            </li>
+            <div class="wrapper">
+              <p
+                class="lead emoji-picker-container"
+                style="width: 100%"
+                id="text-paragraph"
+              >
+                <textarea
+                  id="message-text"
+                  maxlength="300"
+                  data-emojiable="true"
+                  placeholder="客服： 请问您有什么需要的吗？"
+                ></textarea>
+              </p>
+              <div id="border-box">
+               <div id = "chat-message">
+                  <div class="myself">
+                      <span class = "message">
+                      
+                      <br>
+                      <span class = "time"> </span>
+                    </span>
+                    
+                  </div>
+                  <div class="customer-service">
+                     <span class = "message">
+                        请稍等，我们会尽快回复您
+                     <br>
+                     <span class = "time"> </span>
+                   </span>
+                   
+                 </div>
+               </div>
+            </div>
+              <div id="the-count">
+                <span id="current">0</span>
+                <span id="maximum">/ 300</span>
+              </div>
+              <div class = "submit_cover">
+                  <button type="submit" id="btn">
+                     <img src="../images/button.png" />
+                  </button>
+            </div>
+            </div>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

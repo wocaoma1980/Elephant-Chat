@@ -1,0 +1,64 @@
+#Nav1 #form {
+  border: 1px solid #FDCC03;
+  border-radius: 10px;
+  padding: 20px;
+  width: 32rem;
+  color: #f3ebeb;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: 1;
+}
+#Nav1 #form h5 {
+  color: #fff;
+}
+#Nav1 #form #tab-btn {
+  border: 2px solid #404040;
+  border-radius: 50rem !important;
+}
+#Nav1 #form .login-tab, #Nav1 #form .register-tab {
+  text-decoration: none;
+  width: 100%;
+  text-align: center;
+  font-size: 17px;
+  padding: 6px;
+  color: #fff !important;
+}
+#Nav1 #form .login-tab.active, #Nav1 #form .register-tab.active {
+  background-color: #404040 !important;
+  border-radius: 50rem !important;
+}
+#Nav1 #form .login-box, #Nav1 #form .register-box {
+  width: 100%;
+  padding: 20px 30px 0px 30px;
+}
+#Nav1 #form .login-box .form-control {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #fff;
+  box-shadow: none;
+  border-radius: 0;
+}
+#Nav1 #form .login-box .form-control:focus {
+  box-shadow: none;
+}
+#Nav1 #form .login-box .forgot {
+  text-decoration: none;
+  padding: 0.375rem 0.75rem;
+  color: #f3ebeb;
+}
+#Nav1 #form .close-btn {
+  position: absolute;
+  left: 50%;
+  bottom: -15px;
+}
+#Nav1 #form .close-btn button {
+  background-color: #FDCC03;
+  filter: inherit;
+  opacity: 1;
+}
+#Nav1 .login-tab, #Nav1 .register-tab {
+  transition: 0.15s ease-in-out;
+}
+#Nav1 .login-tab.active, #Nav1 .register-tab.active {
+  border-radius: 50rem !important;
+  transition: 0.15s ease-in-out;
+}/*# sourceMappingURL=style.css.map */

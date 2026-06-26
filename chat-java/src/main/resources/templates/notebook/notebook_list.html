@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <title>System Management</title>
+    <!-- Core theme CSS (includes Bootstrap)-->
+    <link href="css/styles.css" rel="stylesheet" />
+    <style>
+      .list-group-item {
+        position: relative;
+        display: block;
+        padding: 0.5rem 1rem;
+        color: #212529;
+        text-decoration: none;
+        background-color: #fff;
+        border: none !important;
+      }
+
+      .border-end {
+        border-right: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="d-flex" id="wrapper">
+      <!-- Sidebar-->
+      <div class="border-end bg-white" id="sidebar-wrapper">
+        <div class="sidebar-heading border-bottom bg-light" th:text="${username}">
+         
+        </div>
+        <div class="list-group list-group-flush">
+          <a
+            class="list-group-item list-group-item-action list-group-item-light p-3"
+            href="/quickreply_view/list" th:text="${quickreply}"
+            ></a
+          >
+          <!-- <a
+            class="list-group-item list-group-item-action list-group-item-light p-3"
+            href="/questions/list"
+            >问题</a
+          > -->
+          <a
+            class="list-group-item list-group-item-action list-group-item-light p-3"
+            href="/user/list" th:text="${qrusername}"
+            ></a
+          >
+          <a
+            class="list-group-item list-group-item-action list-group-item-light p-3"
+            href="/system-title" th:text="${systemtitle}"
+            ></a
+          >
+          <a
+            class="list-group-item list-group-item-action list-group-item-light p-3 active"
+            href="/notebook-list" th:text="${messageboard}"
+            ></a
+          >
+          <!-- <a
+            class="list-group-item list-group-item-action list-group-item-light p-3"
+            href="/customers"
+            >分配客服</a
+          > -->
+          <a
+            class="list-group-item list-group-item-action list-group-item-light p-3"
+            href="/records" th:text="${record}"
+            ></a
+          >
+          <a class="list-group-item list-group-item-action list-group-item-light p-3 "
+          href="/manager/welcomepage"  th:text="${welcomemessage}" ></a>
+          
+          <form th:action="@{/logout}" method="post">
+            <input
+              class="list-group-item list-group-item-action list-group-item-light p-3"
+              type="submit"
+              th:value="${logout}"
+            />
+          </form>
+        </div>
+      </div>
+      <!-- Page content wrapper-->
+      <div id="page-content-wrapper">
+        <!-- Page content-->
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="card">
+                <div class="card-header" style="color: #000000">
+                  <h4 class="card-title">留言板</h4>
+                </div>
+                <div class="card-body">
+                  <div class="table-responsive">
+                    <table class="table table-striped">
+                      <thead style="color: #000000">
+                        <th>User Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>QQ</th>
+                        <th>WeChat</th>
+                        <th>Action</th>
+                      </thead>
+                      <tbody>
+                        <tr th:each="noteBook, index : ${notebookList.page}">
+                          <td th:text="${noteBook.userName}"></td>
+                          <td th:text="${noteBook.phone}" />
+                          <td th:text="${noteBook.getEMail()}" />
+                          <td th:text="${noteBook.qq}" />
+                          <td th:text="${noteBook.wechat}"></td>
+                          <td>
+                            <a
+                              th:href="@{/notebook-view/{id}(id=${noteBook.nbid})}"
+                              class="btn btn-outline-primary btn-sm"
+                              >View</a
+                            >
+                            <a
+                              th:href="@{/notebook-delete/{id}(id=${noteBook.nbid})}"
+                              class="btn btn-outline-danger btn-sm"
+                              >Delete</a
+                            >
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <nav aria-label="Page navigation" class="paging">
+                      <ul
+                        class="pagination"
+                        th:if="${notebookList.page.totalPages > 1}"
+                      >
+                        <li
+                          class="page-item"
+                          th:classappend="${!notebookList.paging.isPrevEnabled()? 'disabled' : ''}"
+                        >
+                          <a
+                            class="page-link"
+                            th:href="@{'/notebook-list/?pageNumber=' + ${notebookList.paging.pageNumber - 1}}"
+                            tabindex="-1"
+                            >Previous</a
+                          >
+                        </li>
+                        <th:block
+                          th:each="item : ${notebookList.paging.getItems()}"
+                        >
+                          <li
+                            class="page-item"
+                            th:classappend="${item.index == notebookList.paging.pageNumber? 'active' : ''}"
+                            th:if="${item.pageItemType.name() == 'PAGE'}"
+                          >
+                            <a
+                              class="page-link"
+                              th:href="@{'/notebook-list/?pageNumber=' + ${item.index}}"
+                              th:text="${item.index}"
+                            ></a>
+                          </li>
+                          <li
+                            class="page-item disabled"
+                            th:if="${item.pageItemType.name() == 'DOTS'}"
+                          >
+                            <a class="page-link" href="#">...</a>
+                          </li>
+                        </th:block>
+                        <li
+                          class="page-item"
+                          th:classappend="${!notebookList.paging.isNextEnabled()? 'disabled' : ''}"
+                        >
+                          <a
+                            class="page-link"
+                            th:href="@{'/notebook-list/?pageNumber=' + ${notebookList.paging.pageNumber + 1}}"
+                            >Next</a
+                          >
+                        </li>
+                      </ul>
+                    </nav>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Bootstrap core JS-->
+    <!--<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>-->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"
+    />
+    <script
+      type="text/javascript"
+      th:src="@{/webjars/bootstrap/js/bootstrap.min.js}"
+    ></script>
+    <!-- Core theme JS-->
+    <script src="js/scripts.js"></script>
+  </body>
+</html>

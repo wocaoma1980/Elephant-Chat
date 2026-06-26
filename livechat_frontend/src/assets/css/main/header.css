@@ -1,0 +1,211 @@
+@font-face {
+  font-family: "PT Serif", serif;
+  src: url("~@/assets/fonts/PTSerif-Bold.ttf") format("truetype");
+  /* You can add more font files and formats here, such as woff or woff2 */
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #ADADAD;
+  font-family: "PT Serif", serif;
+}
+
+header #Nav1 {
+  background-color: black;
+}
+header #Nav1 .bootstrap-select:not([class*=col-]):not([class*=form-control]):not(.input-group-btn) {
+  width: 138px;
+}
+header #Nav1 .bootstrap-select img {
+  width: 25px;
+}
+header #Nav1 .bootstrap-select .btn-light {
+  color: #fff;
+  background-color: #212529;
+  border-color: gray;
+  border-radius: 20px;
+}
+header #Nav1 .bootstrap-select .btn-light:focus {
+  background-color: #212529 !important;
+  color: #fff;
+}
+header #Nav1 .bootstrap-select.show .btn-light.dropdown-toggle {
+  color: yellow;
+  background-color: #212529;
+  border-color: gray;
+}
+header #Nav1 .bootstrap-select.show .btn-light.dropdown-toggle:focus {
+  box-shadow: unset !important;
+}
+header #Nav1 #form {
+  position: absolute;
+  top: 60px;
+  right: 0;
+}
+header #Nav1 #form {
+  border: 1px solid #FDCC03;
+  border-radius: 10px;
+  padding: 20px;
+  width: 32rem;
+  color: #f3ebeb;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: 1;
+}
+header #Nav1 #form h5 {
+  color: #fff;
+}
+header #Nav1 #form #tab-btn {
+  border: 2px solid #404040;
+  border-radius: 50rem !important;
+}
+header #Nav1 #form .login-tab, header #Nav1 #form .register-tab {
+  text-decoration: none;
+  width: 100%;
+  text-align: center;
+  font-size: 17px;
+  padding: 6px;
+  color: #fff !important;
+}
+header #Nav1 #form .login-tab.active, header #Nav1 #form .register-tab.active {
+  background-color: #404040 !important;
+  border-radius: 50rem !important;
+}
+header #Nav1 #form .login-box, header #Nav1 #form .register-box {
+  width: 100%;
+  padding: 20px 30px 0px 30px;
+}
+header #Nav1 #form .login-box .form-control {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #fff;
+  box-shadow: none;
+  border-radius: 0;
+}
+header #Nav1 #form .login-box .form-control:focus {
+  box-shadow: none;
+}
+header #Nav1 #form .login-box .forgot {
+  text-decoration: none;
+  padding: 0.375rem 0.75rem;
+  color: #f3ebeb;
+}
+header #Nav1 #form .close-btn {
+  position: absolute;
+  left: 50%;
+  bottom: -15px;
+}
+header #Nav1 #form .close-btn button {
+  background-color: #FDCC03;
+  filter: inherit;
+  opacity: 1;
+}
+header #Nav1 .login-tab, header #Nav1 .register-tab {
+  transition: 0.15s ease-in-out;
+}
+header #Nav1 .login-tab.active, header #Nav1 .register-tab.active {
+  border-radius: 50rem !important;
+  transition: 0.15s ease-in-out;
+}
+header #Nav2 {
+  background-color: rgba(0, 0, 0, 0.7);
+  background-color: #000;
+}
+header #Nav2 .navbar {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+header #Nav2 ul li:not(.right-menu ul li) {
+  line-height: 43px;
+}
+header #Nav2 .nav-item .nav-link {
+  font-size: 13px;
+  white-space: nowrap;
+}
+header #Nav2 .nav-item .nav-link:hover {
+  color: #FDCC03 !important;
+}
+header #Nav2 .nav-item .nav-link.active-link {
+  color: #FDCC03 !important;
+}
+header #Nav2 .logo-dropdown {
+  padding: 12.5px 0px;
+}
+header #Nav2 .logo-dropdown .dropdown-menu {
+  position: absolute;
+  z-index: 1000;
+  display: none;
+  min-width: 15rem;
+  padding: 0.46rem !important;
+  margin: 0;
+  font-size: 1rem;
+  color: #212529;
+  text-align: left;
+  list-style: none;
+  box-shadow: #212529;
+  background-clip: padding-box;
+  border: 1px solid #000;
+  border-top: 2px solid #FDCC03;
+  background: rgba(0, 0, 0, 0.85);
+  border-radius: 10px;
+  top: 97%;
+}
+header #Nav2 .logo-dropdown:hover .logo-dropdown-menu {
+  display: block !important;
+}
+header #Nav2 .logo-dropdown:hover .logo-dropdown-menu::before {
+  content: "";
+  background: url("/src/assets/images/homepage/arrow.webp") 50% 0 no-repeat;
+  width: 9px;
+  height: 5px;
+  position: absolute;
+  top: -9%;
+  left: 50%;
+}
+header #Nav2 .left-menu .nav-item .dropdown-menu {
+  z-index: 1200;
+  width: 100%;
+  background-color: unset !important;
+  padding: 0.46rem 0 !important;
+  margin: 0 !important;
+}
+header #Nav2 .left-menu .nav-item .dropdown-menu.mega-dropdown-menu-one {
+  left: 0 !important;
+}
+header #Nav2 .left-menu .nav-item .dropdown-menu .mega-box {
+  background: rgba(0, 0, 0, 0.85);
+  margin-top: -8px;
+  padding: 1.5rem 2.5rem;
+  text-align: center;
+}
+header #Nav2 .left-menu .nav-item .dropdown-menu .mega-box img {
+  width: 60%;
+  display: block;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+header #Nav2 .left-menu .nav-item .dropdown-menu .mega-box a {
+  text-decoration: none;
+  color: #fff;
+}
+header #Nav2 .left-menu .nav-item .dropdown-menu .mega-box a:hover {
+  color: #FDCC03;
+}
+header #Nav2 .left-menu .nav-item.mega-dropdown-one:hover .mega-dropdown-menu-one {
+  display: block !important;
+}
+header #Nav2 .left-menu .nav-item.mega-dropdown-two:hover .mega-dropdown-menu-two {
+  display: block !important;
+}
+header #Nav2 .left-menu .nav-item .nav-link:hover {
+  border-bottom: 1.5px solid #FDCC03;
+}
+header #Nav2 .left-menu .nav-item .nav-link.active-link {
+  border-bottom: 1.5px solid #FDCC03;
+}
+header #Nav2 .right-menu ul li a span {
+  height: 20px;
+  display: block;
+}
+header #Nav2 .right-menu ul li a:hover span {
+  background-position: 50% 100% !important;
+}/*# sourceMappingURL=header.css.map */

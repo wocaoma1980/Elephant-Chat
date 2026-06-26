@@ -1,0 +1,23 @@
+services:
+  ipservice:
+    build:
+      context: ../ipservice
+      dockerfile: Dockerfile
+    image: ipservice:latest
+    
+    environment:
+      - GEOIP_DB_PATH=/app/GeoLite2-City.mmdb
+    volumes:
+      - ../ipservice/GeoLite2-City.mmdb:/app/GeoLite2-City.mmdb:ro
+    # Published for Spring Boot on the host (GEO_HOST=127.0.0.1, GEO_PORT=4545).
+    ports:
+      - "127.0.0.1:4545:4545"
+
+    restart: unless-stopped
+    networks:
+      - backend
+networks:
+  backend:
+    external: true
+    # rename to your actual infra network name (check with `docker network ls`)
+    name: docker_backend

@@ -1,0 +1,685 @@
+@import "../main/header";
+#content1 {
+  .carousel-indicators {
+    button {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+  }
+}
+@import "../main/marquee";
+#content2 {
+  background-color: #000;
+  padding: 0 3% 0 3%;
+  #platform {
+    #item1 {
+      .text {
+        background: url("/src/assets/images/homepage/first_casino_photobg.webp")
+          no-repeat;
+        position: absolute;
+        bottom: 111px;
+        background-size: 100% 100%;
+      }
+    }
+    #item2 {
+      .jackpot {
+        padding: 0 14px;
+        .jp-group {
+          border: 2px solid #fdcc03;
+          border-radius: 10px;
+        }
+        .jp-span {
+          background-color: #fdcc03;
+          border: 3px solid #fdcc18;
+          border-radius: 5px 0 0 5px;
+          div {
+            font-size: 18px;
+            color: #000;
+            font-weight: bold;
+            margin-top: 8px;
+          }
+        }
+        p {
+          color: #fff;
+          font-size: 25px;
+          margin-top: 20px;
+        }
+      }
+      .game-list {
+        a {
+          background-size: 100% 100% !important;
+          width: 100%;
+          display: block;
+          height: 200px;
+        }
+      }
+    }
+  }
+  .fish-card-game {
+    .card {
+      background-color: transparent;
+    }
+    .fish-game,
+    .card-game {
+      border: 1px solid gray;
+      width: 48.625%;
+      .card {
+        .header {
+          img {
+            margin-top: -17px;
+            height: 272px;
+          }
+          .right-item {
+            .top {
+              h6 {
+                padding-top: 32px;
+                font-size: 40px;
+                color: #fff;
+              }
+            }
+            p {
+              font-size: 20px;
+            }
+          }
+        }
+        .card-body {
+          a {
+            color: #adadad;
+            line-height: 28px;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            &:hover {
+              color: #fdcc03;
+            }
+            span {
+              font-size: 12px;
+            }
+          }
+          .figure{
+            position: relative!important;
+            overflow:hidden!important;
+          }
+
+          .game-type {
+            position: absolute;
+            // bottom: 35px;
+            top: 87px!important;
+            left: 1px!important;
+            right: 2px;
+            background: linear-gradient(
+              to bottom,
+              rgba(0, 0, 0, 0.747),
+              transparent
+            );
+            color: white;
+            font-weight: 500;
+            padding: 8px;
+            border-radius: 20px;
+            font-size: 15px;
+            text-align: center;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+
+          }
+          .game-type-two{
+            position: absolute;
+            // bottom: 35px;
+            top: 87px!important;
+            left: 1px!important;
+            right: 2px;
+            background: linear-gradient(
+              to bottom,
+              rgba(0, 0, 0, 0.747),
+              transparent
+            );
+            color: white;
+            font-weight: 500;
+            padding: 8px;
+            border-radius: 20px;
+            font-size: 15px;
+            text-align: center;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+
+
+          }
+
+        }
+      }
+    }
+    .fish-game {
+      .card {
+        .header {
+          .right-item {
+            .top {
+              background: url("/src/assets/images/homepage/fish_card_game/fish_title.webp")
+                0 0 no-repeat;
+              background-size: auto 100%;
+              margin-top: 9%;
+            }
+            .start-btn {
+              background: url("/src/assets/images/homepage/fish_card_game/btn01.webp")
+                50% 0 no-repeat;
+              background-size: 100%;
+              display: block;
+              width: 187px;
+              height: 56px;
+            }
+          }
+        }
+        .card-body {
+          background-color: #0f0f0f;
+        }
+      }
+    }
+    .card-game {
+      .card {
+        .header {
+          .right-item {
+            .top {
+              background: url("/src/assets/images/homepage/fish_card_game/card_title.webp")
+                0 0 no-repeat;
+              background-size: auto 100%;
+              margin-top: 9%;
+            }
+            .start-btn {
+              background: url("/src/assets/images/homepage/fish_card_game/btn02.webp")
+                50% 0 no-repeat;
+              background-size: 100%;
+              display: block;
+              width: 187px;
+              height: 56px;
+            }
+          }
+        }
+        .card-body {
+          background-color: #0f0f0f;
+        }
+      }
+    }
+  }
+}
+
+#content3 {
+  background-color: #0f0f0f;
+  padding: 2% 3%;
+
+  .game-list {
+    position: relative;
+    margin-top: 5%;
+    .nav-pills {
+      row-gap: 25px;
+      column-gap: 20%;
+      .nav-item {
+        flex-basis: 33%;
+
+        cursor: pointer;
+        .game-icon {
+          height: 64px;
+        }
+        &:hover {
+          .game-icon {
+            background-position: 50% 100% !important;
+          }
+        }
+        .nav-link {
+          color: #adadad;
+          border: 1.5px solid gray;
+          border-radius: 0 !important;
+          &:hover {
+            border: 1.5px solid #fdcc18;
+          }
+          &.active {
+            background-color: transparent !important;
+            border: 1.5px solid #fdcc18;
+          }
+
+          h6 {
+            color: #fff;
+            font-weight: bold;
+          }
+        }
+      }
+    }
+    .tab-content {
+      background: url("/src/assets/images/homepage/popular_game/content-bg.webp")
+        100% 100% no-repeat;
+      background-size: 100% 100%;
+
+      h6 {
+        font-weight: bold;
+        color: #fff;
+        font-size: 20px;
+        margin-bottom: 20px;
+      }
+      .center_img {
+        position: absolute;
+        left: 50%;
+        bottom: -1px;
+        transform: translateX(-50%);
+        width: 60%;
+        object-fit: cover;
+        display: block;
+      }
+      .game-link {
+        display: flex;
+        justify-content: start;
+        flex-grow: 1 !important;
+        column-gap: 15px;
+        a {
+          color: #adadad;
+          text-decoration: none;
+          &:hover {
+            color: #fdcc18;
+          }
+        }
+      }
+      #casino {
+        .game-icon {
+          &::before {
+            background: url("/src/assets/images/homepage/popular_game/first_live_icon.webp")
+              0 0 no-repeat;
+            content: "";
+            display: block;
+            width: 80px;
+            height: 80px;
+            margin-bottom: 5px;
+          }
+          &.link-02 {
+            &::before {
+              background-position-x: -80px;
+            }
+          }
+          &.link-03 {
+            &::before {
+              background-position-x: -160px;
+            }
+          }
+          &.link-04 {
+            &::before {
+              background-position-x: -240px;
+            }
+          }
+        }
+      }
+      #lottery {
+        .game-icon {
+          &::before {
+            background: url("/src/assets/images/homepage/popular_game/first_lottery_icon.webp")
+              0 0 no-repeat;
+            content: "";
+            display: block;
+            width: 80px;
+            height: 80px;
+            margin-bottom: 5px;
+          }
+          &.link-02 {
+            &::before {
+              background-position-x: -80px;
+            }
+          }
+          &.link-03 {
+            &::before {
+              background-position-x: -160px;
+            }
+          }
+          &.link-04 {
+            &::before {
+              background-position-x: -240px;
+            }
+          }
+        }
+      }
+
+      #sport {
+        .game-icon {
+          &::before {
+            background: url("/src/assets/images/homepage/popular_game/first_sports_icon.webp")
+              0 0 no-repeat;
+            content: "";
+            display: block;
+            width: 80px;
+            height: 80px;
+            margin-bottom: 5px;
+          }
+          &.link-02 {
+            &::before {
+              background-position-x: -80px;
+            }
+          }
+          &.link-03 {
+            &::before {
+              background-position-x: -160px;
+            }
+          }
+          &.link-04 {
+            &::before {
+              background-position-x: -240px;
+            }
+          }
+        }
+      }
+      #e-sport {
+        .game-icon {
+          &::before {
+            background: url("/src/assets/images/homepage/popular_game/first_e_sport_icon.webp")
+              0 0 no-repeat;
+            content: "";
+            display: block;
+            width: 80px;
+            height: 80px;
+            margin-bottom: 5px;
+          }
+          &.link-02 {
+            &::before {
+              background-position-x: -80px;
+            }
+          }
+          &.link-03 {
+            &::before {
+              background-position-x: -160px;
+            }
+          }
+          &.link-04 {
+            &::before {
+              background-position-x: -240px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+#content4 {
+  background: #000;
+  padding: 2% 3%;
+  .qr-body {
+    position: relative;
+    .game-content {
+      margin: 0 auto;
+      padding: 0 20px;
+      max-width: 648px;
+    }
+    .game-content-text {
+      line-height: 29px;
+      font-size: 14px;
+      text-indent: 2em;
+      margin-bottom: 28px;
+      color: #adadad;
+    }
+    .game-bg {
+      background: url("/src/assets/images/homepage/app-section/bg-game.webp")
+        100% 0 no-repeat;
+      padding-top: 64px;
+      height: 100%;
+      background-size: 100% 100%;
+      img {
+        margin-left: 60px;
+      }
+    }
+
+    .qr-text-body {
+      margin-top: 60px;
+      margin-bottom: 60px;
+
+      .download-content {
+        display: flex;
+        justify-content: space-evenly;
+
+        .mobile-download-left {
+          text-align: center;
+          width: 30%;
+          float: left;
+
+          .qrcode-suport-text {
+            margin-top: 15px;
+            width: 220px;
+            border-radius: 25px;
+            background: #171717;
+            font-size: 14px;
+            line-height: 50px;
+            box-sizing: border-box;
+            color: #adadad;
+            margin: 10px auto 0 auto;
+
+            span {
+              color: #fdcc03;
+            }
+          }
+          .qrcode-box {
+            background: url("/src/assets/images/homepage/app-section/QR_Scan_Photo.webp")
+              50% 0 no-repeat;
+            padding: 10px 0;
+            img {
+              width: 100%;
+              height: 100%;
+            }
+            .qrcode-wrap {
+              display: inline-block;
+              background: transparent;
+              .qrcode-img {
+                width: 132px;
+                height: 132px;
+              }
+            }
+          }
+          .qrcode-box-text {
+            padding-top: 20px;
+            color: #adadad;
+          }
+        }
+        .mobile-download-right {
+          width: 30%;
+          text-align: center;
+
+          .html5-box-text {
+            line-height: 29px;
+            padding-top: 20px;
+
+            color: #adadad;
+          }
+          .html5-box-text-second {
+            color: #adadad;
+
+            line-height: 29px;
+          }
+          .html5-box-text-url {
+            max-width: 154px;
+            color: #fdcc03;
+            overflow: hidden;
+            text-align: right;
+          }
+        }
+      }
+    }
+
+    .ad-slider {
+      background: url("/src/assets/images/homepage/app-section/ak-phone-cover.webp")
+        50% 0 no-repeat;
+      width: 208px;
+      height: 452px;
+      float: left;
+      bottom: 29rem;
+      left: 14rem;
+    }
+
+    .game-bg-wrap {
+      position: relative;
+      margin: 0 auto;
+      padding: 13px 165px 0;
+      width: 535px;
+      height: 479px;
+      background: url("/src/assets/images/homepage/app-section/Photo2.webp") 50%
+        0 no-repeat;
+      box-sizing: border-box;
+    }
+    .qr-phone {
+      margin: 0;
+    }
+    .qr-phone-bg {
+      margin: 0;
+      padding: 0;
+    }
+  }
+}
+
+.Article {
+  background-color: #0f0f0f;
+  padding: 2% 3%;
+  color: #fff;
+  .article-item {
+    background: url("/src/assets/images/homepage/article/first_info_bg01.webp")
+      no-repeat;
+    min-height: 370px;
+    background-size: 100% 100%;
+    padding: 15px;
+    &:hover {
+      background: url("/src/assets/images/homepage/article/first_info_bg02.webp")
+        50% 0 no-repeat;
+      background-size: 100% 100%;
+    }
+    .article-head {
+      margin-top: 30px;
+      text-align: center;
+      h5 {
+        margin-top: 10px;
+        font-weight: bold;
+      }
+      p {
+        font-size: 22px;
+        text-transform: uppercase;
+      }
+    }
+    .article-body {
+      margin-top: 10px;
+    }
+  }
+}
+
+@import "../main/footer";
+
+#back-to-top {
+  display: inline-block;
+  background-color: #ff9800;
+  width: 50px;
+  height: 50px;
+  text-align: center;
+  border-radius: 4px;
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  transition: background-color 0.3s, opacity 0.5s, visibility 0.5s;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 1000;
+  text-decoration: none;
+  .bi-chevron-double-up {
+    &::before {
+      margin-top: 15px;
+      color: #000;
+    }
+  }
+  &:hover {
+    .bi-chevron-double-up {
+      &::before {
+        color: #fdcc18;
+      }
+    }
+    cursor: pointer;
+    background-color: #333;
+  }
+  &:active {
+    background-color: #555;
+  }
+  &.show {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media (min-width: 992px) {
+  header {
+    #Nav2 {
+      .navbar-nav {
+        .nav-link {
+          padding-left: 0 !important;
+        }
+      }
+    }
+  }
+  .Article {
+    .article-item {
+      width: 23.185118%;
+      margin: 4px 9px;
+    }
+  }
+
+
+}
+
+@media (min-width: 1400px) {
+  header {
+    #Nav2 {
+      ul {
+        li:not(.right-menu ul li) {
+          line-height: 72px;
+        }
+      }
+    }
+  }
+  #content2 {
+    background-color: #000;
+    padding: 0 4%;
+    #platform {
+      #item1 {
+        .text {
+          bottom: 63px !important;
+        }
+      }
+    }
+  }
+  .Article {
+    padding: 2% 4%;
+  }
+  #content3 {
+    padding: 2% 4%;
+  }
+  #content3 {
+    padding: 2% 4%;
+  }
+  footer {
+    padding: 2% 4% 0 4%;
+  }
+}
+
+@media (min-width: 1370px) {
+  #content3 {
+    .game-list {
+      .tab-content {
+        img {
+          width: 387px;
+          bottom: 68px;
+        }
+      }
+    }
+  }
+
+}
+
+
+
+
+@media (max-width: 1300px) {
+  header {
+    #Nav2 {
+      .logo {
+        width: 100px;
+      }
+    }
+  }
+}

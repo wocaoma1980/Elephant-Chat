@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN" monitorInterval="30">
+
+    <Properties>
+        <Property name="LOG_DIR">logs</Property>
+        <Property name="RETENTION_DAYS">7</Property>
+        <Property name="MAX_FILE_SIZE">100 MB</Property>
+    </Properties>
+
+    <Appenders>
+
+        <!-- Console -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout
+                pattern="%d{yyyy-MM-dd HH:mm:ss.SSS}{Asia/Yangon} %-5level [%t] %c{1} - %m%ex%n"/>
+        </Console>
+
+        <!-- DEBUG -->
+        <RollingFile name="DebugFile"
+                     fileName="${LOG_DIR}/debug/chat-java-debug.log"
+                     filePattern="${LOG_DIR}/debug/chat-java-debug-%d{yyyy-MM-dd}-%i.log"
+                     createOnDemand="true">
+
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS}{Asia/Yangon} %-5level [%t] %c{1} - %m%ex%n"/>
+
+            <Filters>
+                <LevelRangeFilter minLevel="debug" maxLevel="debug" onMatch="ACCEPT" onMismatch="DENY"/>
+            </Filters>
+
+            <Policies>
+                <!-- THIS is the key -->
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+                <SizeBasedTriggeringPolicy size="${MAX_FILE_SIZE}"/>
+            </Policies>
+
+            <DefaultRolloverStrategy>
+                <Delete basePath="${LOG_DIR}/debug" maxDepth="1">
+                    <IfLastModified age="${RETENTION_DAYS}d"/>
+                </Delete>
+            </DefaultRolloverStrategy>
+        </RollingFile>
+
+        <!-- INFO -->
+        <RollingFile name="InfoFile"
+                     fileName="${LOG_DIR}/info/chat-java-info.log"
+                     filePattern="${LOG_DIR}/info/chat-java-info-%d{yyyy-MM-dd}-%i.log"
+                     createOnDemand="true">
+
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS}{Asia/Yangon} %-5level [%t] %c{1} - %m%ex%n"/>
+
+            <Filters>
+                <LevelRangeFilter minLevel="info" maxLevel="info" onMatch="ACCEPT" onMismatch="DENY"/>
+            </Filters>
+
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+                <SizeBasedTriggeringPolicy size="${MAX_FILE_SIZE}"/>
+            </Policies>
+
+            <DefaultRolloverStrategy>
+                <Delete basePath="${LOG_DIR}/info" maxDepth="1">
+                    <IfLastModified age="${RETENTION_DAYS}d"/>
+                </Delete>
+            </DefaultRolloverStrategy>
+        </RollingFile>
+
+        <!-- WARN -->
+        <RollingFile name="WarnFile"
+                     fileName="${LOG_DIR}/warn/chat-java-warn.log"
+                     filePattern="${LOG_DIR}/warn/chat-java-warn-%d{yyyy-MM-dd}-%i.log"
+                     createOnDemand="true">
+
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS}{Asia/Yangon} %-5level [%t] %c{1} - %m%ex%n"/>
+
+            <Filters>
+                <LevelRangeFilter minLevel="warn" maxLevel="warn" onMatch="ACCEPT" onMismatch="DENY"/>
+            </Filters>
+
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+                <SizeBasedTriggeringPolicy size="${MAX_FILE_SIZE}"/>
+            </Policies>
+
+            <DefaultRolloverStrategy>
+                <Delete basePath="${LOG_DIR}/warn" maxDepth="1">
+                    <IfLastModified age="${RETENTION_DAYS}d"/>
+                </Delete>
+            </DefaultRolloverStrategy>
+        </RollingFile>
+
+        <!-- ERROR -->
+        <RollingFile name="ErrorFile"
+                     fileName="${LOG_DIR}/error/chat-java-error.log"
+                     filePattern="${LOG_DIR}/error/chat-java-error-%d{yyyy-MM-dd}-%i.log"
+                     createOnDemand="true">
+
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS}{Asia/Yangon} %-5level [%t] %c{1} - %m%ex%n"/>
+
+            <Filters>
+                <LevelRangeFilter minLevel="error" maxLevel="fatal" onMatch="ACCEPT" onMismatch="DENY"/>
+            </Filters>
+
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+                <SizeBasedTriggeringPolicy size="${MAX_FILE_SIZE}"/>
+            </Policies>
+
+            <DefaultRolloverStrategy>
+                <Delete basePath="${LOG_DIR}/error" maxDepth="1">
+                    <IfLastModified age="${RETENTION_DAYS}d"/>
+                </Delete>
+            </DefaultRolloverStrategy>
+        </RollingFile>
+
+        <!-- CHAT -->
+        <RollingFile name="ChatMessageFile"
+                     fileName="${LOG_DIR}/chat/chat-message.log"
+                     filePattern="${LOG_DIR}/chat/chat-message-%d{yyyy-MM-dd}-%i.log"
+                     createOnDemand="true">
+
+            <PatternLayout
+                pattern="%d{yyyy-MM-dd HH:mm:ss.SSS}{Asia/Yangon} %-5level [%t] chat - %m%ex%n"/>
+
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+                <SizeBasedTriggeringPolicy size="${MAX_FILE_SIZE}"/>
+            </Policies>
+
+            <DefaultRolloverStrategy>
+                <Delete basePath="${LOG_DIR}/chat" maxDepth="1">
+                    <IfLastModified age="${RETENTION_DAYS}d"/>
+                </Delete>
+            </DefaultRolloverStrategy>
+        </RollingFile>
+
+    </Appenders>
+
+    <Loggers>
+
+        <Logger name="chat.user_message" level="info" additivity="false">
+            <AppenderRef ref="ChatMessageFile"/>
+        </Logger>
+
+        <Root level="debug">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="DebugFile"/>
+            <AppenderRef ref="InfoFile"/>
+            <AppenderRef ref="WarnFile"/>
+            <AppenderRef ref="ErrorFile"/>
+        </Root>
+
+    </Loggers>
+
+</Configuration>

@@ -1,0 +1,5 @@
+       order_no       | amount |                   bet_content                   | bet_time | count | journal | lose_refund | lottery_id | prebonus_lose | prebonus_tie | prebonus_win | rate  | refund_money | status | tie_refund | times | win_refund_money | lottery_lotteryid | playway_wayid |       user_userid        |  period_period_no  
+----------------------+--------+-------------------------------------------------+----------+-------+---------+-------------+------------+---------------+--------------+--------------+-------+--------------+--------+------------+-------+------------------+-------------------+---------------+--------------------------+--------------------
+ 1709282185-773545320 |    200 | {"pk": "champion", "bet": "big", "amount": 200} |          |     1 |       0 |           0 |          0 |           200 |            0 |          391 | 1.955 |            0 |      1 |          0 |       |              191 |                 1 |             1 | 65e04fd7a5c501b4f10bea12 | 20240301-undefined
+(1 row)
+

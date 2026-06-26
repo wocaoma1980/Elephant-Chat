@@ -1,0 +1,50 @@
+package message
+
+//User
+var I0001 = "Mobile no. is not registered!"
+var I0002 = "Password is not correct!"
+var S0001 = "Login success!"
+var TryLogin = "Enter login again!"
+var S0002 = "Logout success!"
+var S0003 = "User registration success!"
+var I0003 = "Email is not registered!"
+
+//var E0001 = "Mobile no. is already registered!"
+var E0002 = "Email is already registered!"
+var E0003 = "User registration failed!"
+var E0004 = "Session is time out or authentication access token is invalid."
+var E0005 = "User Profile creation failed!"
+var S0009 = "User Profile creation success!"
+var E0006 = "Sending otp to mobile failed!"
+var S0010 = "Sending otp to mobile success!"
+var E0007 = "Sending otp to mail failed!"
+var S0011 = "Sending otp to mail success!"
+var E0008 = "Otp code is wrong!"
+var S0012 = "Otp code is correct!"
+var S0013 = "Requesting otp.."
+var E0009 = "Requesting otp failed in connecting to a third party api."
+var E0010 = "Changing password failed!"
+var S0014 = "Changing password success!"
+var E0013 = "404 page not found."
+var E0011 = "Login failed."
+var I0009 = "Input items is invalid!"
+var I0011 = "User not found!"
+var S0015 = "Found user!"
+
+//Friend
+var I0004 = "Friends not found."
+var S0004 = "Found friends."
+var I0005 = "Friend invitations not found."
+var S0005 = "Found friend invitations."
+var I0006 = "Add friend error."
+var S0006 = "Add friend success."
+var I0007 = "Send friend request error."
+var S0007 = "Send friend request success."
+var I0008 = "Update friend status error."
+var S0008 = "Update friend status success."
+var I0010 = "No friend request sent."
+var S0016 = "Found friend request sent."
+var E0001 = "Incorrect data format or not enough input data."
+
+//Chat
+//Log

@@ -1,0 +1,15 @@
+# Runtime logs (locked or special on Windows; never needed in the image)
+logs/
+**/logs/
+*.log
+*.log.*
+
+# Git and IDE
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Env files (secrets belong in compose --env-file)
+.env
+.env.*

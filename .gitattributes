@@ -1,0 +1,2 @@
+# Shell scripts must use LF so Linux/macOS bash and GitHub Actions stay reliable
+deploy/*.sh text eol=lf

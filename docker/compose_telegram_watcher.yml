@@ -1,0 +1,39 @@
+# Optional Telegram alerts for new lines in Spring chat log (chat.user_message → logs/chat).
+# Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in deploy/env/<env>.env (or leave unset to idle).
+services:
+  telegram-log-watcher:
+    build:
+      context: ../telegram-log-watcher
+      dockerfile: Dockerfile
+    image: customerservice/telegram-log-watcher:dev
+    container_name: telegram-log-watcher
+    volumes:
+      # Same host tree as spring-app → /opt/app/logs (see compose_spring.yml)
+      - ../chat-java/logs:/logs:ro
+      - telegram-watcher-state:/state
+    environment:
+      - CHAT_LOG_DIR=/logs/chat
+      - STATE_PATH=/state/offsets.json
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+      # Filter on JSON "receive" in each log line (chat-java logs 0 or 1 per direction). Examples: 0 | 1 | 0,1 | all
+      - NOTIFY_RECEIVE_VALUES=${NOTIFY_RECEIVE_VALUES:-0}
+      # 1 = also notify when JSON has no "receive" (some WebSocket lines)
+      - NOTIFY_WHEN_NO_RECEIVE=${NOTIFY_WHEN_NO_RECEIVE:-0}
+      # 1 = notify non-JSON payloads after " chat - "
+      - INCLUDE_NON_JSON=${INCLUDE_NON_JSON:-0}
+      - TELEGRAM_API_URL=${TELEGRAM_API_URL:-https://api.telegram.org}
+      # human = labeled summary from chat JSON | raw = full JSON (debug)
+      - TELEGRAM_MESSAGE_FORMAT=${TELEGRAM_MESSAGE_FORMAT:-human}
+      # Re-scan *.log every N seconds; Docker Desktop Windows mounts often miss inotify. 0 = polling off (inotify only).
+      - LOG_POLL_INTERVAL_SEC=${LOG_POLL_INTERVAL_SEC:-2}
+    networks: [backend]
+    restart: unless-stopped
+
+volumes:
+  telegram-watcher-state:
+
+networks:
+  backend:
+    external: true
+    name: docker_backend
